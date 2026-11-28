@@ -49,23 +49,25 @@ button{font:inherit;border:1px solid var(--bd);background:var(--card);color:var(
   <div class="sv" id="sv"></div>
   <div id="main"></div>
   <div class="set">
-    <label>หมวด
+    <label>Category
       <select id="cat"></select>
     </label>
-    <label>ซ่อนคำเมื่อจำได้ติดต่อกัน
-      <select id="thr"><option value="1">1 ครั้ง</option><option value="2">2 ครั้ง</option><option value="3">3 ครั้ง</option></select>
+    <label>Hide words after
+      <select id="thr"><option value="1">1 time</option><option value="2">2 time</option><option value="3">3 time</option></select>
     </label>
-    <details id="ad"><summary>＋ เพิ่มคำใหม่</summary>
+    <details id="ad"><summary>+ Add New Word</summary>
       <div class="fm">
-        <input id="fw" placeholder="คำ (日本語) *">
-        <input id="fr" placeholder="คำอ่าน">
-        <input id="fm" placeholder="คำแปล *">
-        <input id="fe" placeholder="ประโยคตัวอย่าง (ไม่ใส่ก็ได้)">
-        <input id="fc" placeholder="หมวด (ไม่ใส่ = เพิ่มเอง)">
-        <button id="fa" class="big">เพิ่มคำ</button>
-        <label>หรือวางหลายคำ: 1 บรรทัด = 1 คำ คั่นด้วย Tab (วางจาก Excel ได้) หรือ |<br>ลำดับ: คำ | คำอ่าน | คำแปล | ประโยค | หมวด</label>
+        <input id="fw" placeholder="漢字">
+        <input id="fr" placeholder="読み方">
+        <input id="fm" placeholder="意味">
+        <input id="fe" placeholder="例：">
+        <input id="fc" placeholder="Category">
+        <button id="fa" class="big">Add</button>
+        <label>Paste multiple words: One word per line. Separate fields with a Tab (you can paste directly from Excel) or |.
+
+Column order: Word | Reading | Meaning | Example Sentence | Category</label>
         <textarea id="bt" rows="4"></textarea>
-        <button id="ba">นำเข้าหลายคำ</button>
+        <button id="ba">Add multiple words</button>
         <div id="am"></div>
         <div id="cl"></div>
       </div>
@@ -73,7 +75,7 @@ button{font:inherit;border:1px solid var(--bd);background:var(--card);color:var(
     <div class="row">
       <button id="ex">⬇ Export</button>
       <button id="im">⬆ Import</button>
-      <button id="rs">รีเซ็ต</button>
+      <button id="rs">Reset</button>
     </div>
     <input type="file" id="fi" accept=".json" class="hid">
   </div>
@@ -97,14 +99,14 @@ function save(){
 }
 function setSv(){
   const e=document.getElementById("sv");if(!e)return;const ok=okL||okD;
-  e.textContent=ok?"💾 บันทึกอัตโนมัติในเครื่องนี้":"⚠️ เบราว์เซอร์นี้บันทึกไม่ได้ (เปิดจากไฟล์/โหมดส่วนตัว/แอปที่จำกัด) กด Export เก็บไว้ หรือเปิดผ่านลิงก์เว็บ";
+  e.textContent=ok?"💾 Auto saved":"⚠️ ERROR *เบราว์เซอร์นี้บันทึกไม่ได้ (เปิดจากไฟล์/โหมดส่วนตัว/แอปที่จำกัด) กด Export เก็บไว้ หรือเปิดผ่านลิงก์เว็บ";
   e.className="sv"+(ok?"":" bad");
 }
 const $=id=>document.getElementById(id);
 function fillCats(){
   const cats=[...new Set(ALL().map(x=>x[0]))];
   if(S.cat&&!cats.includes(S.cat))S.cat="";
-  $("cat").innerHTML='<option value="">ทุกหมวด</option>'+cats.map(c=>`<option>${esc(c)}</option>`).join("");
+  $("cat").innerHTML='<option value="">All</option>'+cats.map(c=>`<option>${esc(c)}</option>`).join("");
   $("cat").value=S.cat;
 }
 fillCats();
@@ -124,25 +126,25 @@ function pick(){
 function stats(){
   const all=pool(),n=all.length;let m=0,g=0,u=0,sum=0;
   all.forEach(x=>{const p=P(x[1]);sum+=Math.min(p.k,S.thr);if(p.k>=S.thr)m++;else if(p.k>0)g++;else if(p.s)u++});
-  $("st").textContent=`จำครบ ${m} / ${n} คำ`;
+  $("st").textContent=` Learned${m} / ${n} words`;
   $("pc").textContent=n?Math.round(sum/(n*S.thr)*100)+"%":"";
   $("pb").style.width=(n?sum/(n*S.thr)*100:0)+"%";
-  $("dt").textContent=`กำลังจำ ${g} · ยังไม่จำ ${u} · ยังไม่เคยเจอ ${n-m-g-u}`;
+  $("dt").textContent=`กRemembered: ${g} · Not Remembered: ${u} · New: ${n-m-g-u}`;
 }
 function esc(s){return s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]))}
 function render(){
   stats();
   cur=pick();
   if(!cur){
-    $("main").innerHTML='<div class="done"><div style="font-size:48px">🎉</div><h2>จบแล้ว!</h2><p>จำครบทุกคำในหมวดนี้แล้ว</p><button class="big" id="again">ทบทวนใหม่ทั้งหมด</button></div>';
+    $("main").innerHTML='<div class="done"><div style="font-size:48px">🎉</div><h2>จบแล้ว!</h2><p>จำやったできた！</p><button class="big" id="again">ทบทวนใหม่ทั้งหมด</button></div>';
     $("again").onclick=()=>{pool().forEach(x=>{P(x[1]).k=0});save();render()};
     return;
   }
   const [c,w,r,m,e]=cur;
   $("main").innerHTML=`<div class="card"><div class="cat">${esc(c)}</div><div class="word">${esc(w)}</div>
   <div id="ans" class="hid"><div class="rd">${esc(r)} <button class="sp" id="spk">🔊</button></div><div class="mn">${esc(m)}</div>${e?`<div class="ex">${esc(e)}</div>`:""}</div></div>
-  <button class="big" id="show">แสดงคำ</button>
-  <div class="row hid" id="jb"><button class="no" id="bn">ยังไม่จำ ✗</button><button class="ok" id="by">จำได้ ✓</button></div>`;
+  <button class="big" id="show">Answer</button>
+  <div class="row hid" id="jb"><button class="no" id="bn">Don't Know ✗</button><button class="ok" id="by">I Know ✓</button></div>`;
   $("show").onclick=()=>{$("ans").classList.remove("hid");$("jb").classList.remove("hid");$("show").classList.add("hid")};
   $("spk").onclick=()=>{try{const u=new SpeechSynthesisUtterance(r||w);u.lang="ja-JP";speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}};
   $("by").onclick=()=>answer(true);
