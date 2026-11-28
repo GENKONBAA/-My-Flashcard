@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-title" content="My Flashcard">
 <title>My Flashcard</title>
 <style>
@@ -10,6 +10,7 @@
 @media(prefers-color-scheme:dark){:root{--bg:#1f1b1d;--card:#2b2629;--tx:#f5ecef;--mu:#a99ca1;--bd:#3d3538;--ac:#f4a0b3;--soft:#3b2b30;--ok:#6fd0b0;--no:#f29a9a;--oa:#2a1f22;--sh:0 12px 32px rgba(0,0,0,.4)}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 ui-rounded,"SF Pro Rounded","Hiragino Maru Gothic ProN",system-ui,"Noto Sans Thai",sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+html,body{touch-action:manipulation;-webkit-text-size-adjust:100%}
 .w{max-width:480px;margin:0 auto;padding:16px}
 header{display:flex;justify-content:space-between;align-items:center}
 h1{font-size:22px;margin:0;color:var(--ac)}
@@ -168,6 +169,8 @@ function decide(ok){
 function gestures(card){
   let sx=null,sy,hold,rev=false,fired=false,lastTap=0;
   card.oncontextmenu=e=>e.preventDefault();
+  let lastEnd=0;
+  card.addEventListener("touchend",e=>{const n=Date.now();if(n-lastEnd<350&&e.cancelable)e.preventDefault();lastEnd=n},{passive:false});
   card.onpointerdown=e=>{
     if(busy||e.target.closest(".spk"))return;
     sx=e.clientX;sy=e.clientY;fired=false;rev=false;
@@ -210,7 +213,7 @@ let delI=-1,dlg="del";
 $("dl").onclick=e=>{
   const b=e.target.closest&&e.target.closest("button");if(!b)return;
   dlg="del";$("dd").textContent="Delete";delI=+b.dataset.i;const d=S.d[delI];
-  $("dm").textContent='Delete "'+d.name+'" ('+d.rows.length+' words) and its progress? Type [ confirm ] to continue.';
+  $("dm").textContent='Delete "'+d.name+'" ('+d.rows.length+' words) and its progress? Type confirm to continue.';
   $("di").value="";$("dd").disabled=true;$("ov").classList.remove("hid");
 };
 $("di").oninput=()=>{$("dd").disabled=$("di").value.trim().toLowerCase()!=="confirm"};
@@ -317,7 +320,7 @@ $("fi").onchange=e=>{
   rd.onload=()=>{try{const o=JSON.parse(rd.result);if(!o.p||!o.d)throw 0;S=Object.assign({p:{},thr:2,deck:"",d:[],t:0},o);save();fillDecks();$("thr").value=S.thr;render();alert("Imported")}catch(x){alert("Invalid backup file")}};
   rd.readAsText(f);e.target.value="";
 };
-$("rs").onclick=()=>{dlg="reset";$("dm").textContent="Reset all progress? Your word sets are kept. Type [ confirm ] to continue.";$("dd").textContent="Reset";$("di").value="";$("dd").disabled=true;$("ov").classList.remove("hid")};
+$("rs").onclick=()=>{dlg="reset";$("dm").textContent="Reset all progress? Your word sets are kept. Type confirm to continue.";$("dd").textContent="Reset";$("di").value="";$("dd").disabled=true;$("ov").classList.remove("hid")};
 /* ---- theme & confetti ---- */
 const THEMES=[["sakura","Sakura","#e8788f"],["matcha","Matcha","#5f9b72"],["lavender","Lavender","#8b7bd8"],["peach","Peach","#f2955f"],["sky","Sky","#5aa9e6"],["mono","Mono","#3d3d3d"]];
 function applyTheme(){try{document.documentElement.setAttribute("data-theme",S.theme||"sakura")}catch(e){}}
@@ -329,6 +332,10 @@ function confetti(){
     x.style.left=Math.random()*100+"vw";x.style.animationDelay=Math.random()*1.2+"s";x.style.fontSize=14+Math.random()*16+"px";
     document.body.appendChild(x);setTimeout(()=>x.remove(),4800)}}catch(e){}
 }
+/* ---- block every kind of zoom ---- */
+["gesturestart","gesturechange","gestureend"].forEach(t=>document.addEventListener(t,e=>e.preventDefault()));
+document.addEventListener("touchmove",e=>{if(e.scale&&e.scale!==1&&e.cancelable)e.preventDefault()},{passive:false});
+document.addEventListener("dblclick",e=>e.preventDefault());
 /* ---- init ---- */
 okL=probeLS();
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
