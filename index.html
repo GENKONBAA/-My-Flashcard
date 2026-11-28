@@ -210,7 +210,7 @@ let delI=-1,dlg="del";
 $("dl").onclick=e=>{
   const b=e.target.closest&&e.target.closest("button");if(!b)return;
   dlg="del";$("dd").textContent="Delete";delI=+b.dataset.i;const d=S.d[delI];
-  $("dm").textContent='Delete "'+d.name+'" ('+d.rows.length+' words) and its progress? Type confirm to continue.';
+  $("dm").textContent='Delete "'+d.name+'" ('+d.rows.length+' words) and its progress? Type [ confirm ] to continue.';
   $("di").value="";$("dd").disabled=true;$("ov").classList.remove("hid");
 };
 $("di").oninput=()=>{$("dd").disabled=$("di").value.trim().toLowerCase()!=="confirm"};
@@ -317,7 +317,7 @@ $("fi").onchange=e=>{
   rd.onload=()=>{try{const o=JSON.parse(rd.result);if(!o.p||!o.d)throw 0;S=Object.assign({p:{},thr:2,deck:"",d:[],t:0},o);save();fillDecks();$("thr").value=S.thr;render();alert("Imported")}catch(x){alert("Invalid backup file")}};
   rd.readAsText(f);e.target.value="";
 };
-$("rs").onclick=()=>{dlg="reset";$("dm").textContent="Reset all progress? Your word sets are kept. Type confirm to continue.";$("dd").textContent="Reset";$("di").value="";$("dd").disabled=true;$("ov").classList.remove("hid")};
+$("rs").onclick=()=>{dlg="reset";$("dm").textContent="Reset all progress? Your word sets are kept. Type [ confirm ] to continue.";$("dd").textContent="Reset";$("di").value="";$("dd").disabled=true;$("ov").classList.remove("hid")};
 /* ---- theme & confetti ---- */
 const THEMES=[["sakura","Sakura","#e8788f"],["matcha","Matcha","#5f9b72"],["lavender","Lavender","#8b7bd8"],["peach","Peach","#f2955f"],["sky","Sky","#5aa9e6"],["mono","Mono","#3d3d3d"]];
 function applyTheme(){try{document.documentElement.setAttribute("data-theme",S.theme||"sakura")}catch(e){}}
