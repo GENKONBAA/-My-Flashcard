@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="th">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -136,7 +136,7 @@ function render(){
   stats();
   cur=pick();
   if(!cur){
-    $("main").innerHTML='<div class="done"><div style="font-size:48px">🎉</div><h2>จบแล้ว!</h2><p>จำやったできた！</p><button class="big" id="again">ทบทวนใหม่ทั้งหมด</button></div>';
+    $("main").innerHTML='<div class="done"><div style="font-size:48px">🎉</div><h2>All done!</h2><p>やった！</p><button class="big" id="again">Review all again</button></div>';
     $("again").onclick=()=>{pool().forEach(x=>{P(x[1]).k=0});save();render()};
     return;
   }
@@ -164,10 +164,10 @@ $("im").onclick=()=>$("fi").click();
 $("fi").onchange=e=>{
   const f=e.target.files[0];if(!f)return;
   const rd=new FileReader();
-  rd.onload=()=>{try{const o=JSON.parse(rd.result);if(!o.p)throw 0;S=Object.assign({p:{},thr:2,cat:""},o);save();fillCats();drawCl();$("thr").value=S.thr;render();alert("นำเข้าสำเร็จ")}catch(x){alert("ไฟล์ไม่ถูกต้อง")}};
+  rd.onload=()=>{try{const o=JSON.parse(rd.result);if(!o.p)throw 0;S=Object.assign({p:{},thr:2,cat:""},o);save();fillCats();drawCl();$("thr").value=S.thr;render();alert("Imported")}catch(x){alert("Invalid file")}};
   rd.readAsText(f);
 };
-$("rs").onclick=()=>{if(confirm("ล้างความคืบหน้าทั้งหมด?")){S.p={};save();last=null;render()}};
+$("rs").onclick=()=>{if(confirm("Clear all progress?")){S.p={};save();last=null;render()}};
 const clean=s=>(s||"").trim();
 function addWords(list){
   const have=new Set(ALL().map(x=>x[1]));
@@ -180,22 +180,22 @@ function addWords(list){
     have.add(w);S.c.push([clean(a[4])||"เพิ่มเอง",w,clean(a[1]),m,clean(a[3])]);ok++;
   });
   if(ok){save();fillCats();drawCl();last=null;render()}
-  return "เพิ่ม "+ok+" คำ"+(dup?" · ซ้ำ "+dup:"")+(bad?" · ข้อมูลไม่ครบ "+bad:"");
+  return "Added "+ok+" words"+(dup?" · duplicates "+dup:"")+(bad?" · incomplete "+bad:"");
 }
 function drawCl(){
   const c=S.c||[];
-  $("cl").innerHTML=c.length?"<label>คำที่เพิ่มเอง ("+c.length+")</label>"+c.map((x,i)=>`<div><span>${esc(x[1])} · ${esc(x[3])}</span><button class="cx" data-i="${i}">✕</button></div>`).join(""):"";
+  $("cl").innerHTML=c.length?"<label>addWords ("+c.length+")</label>"+c.map((x,i)=>`<div><span>${esc(x[1])} · ${esc(x[3])}</span><button class="cx" data-i="${i}">✕</button></div>`).join(""):"";
 }
 $("cl").onclick=e=>{
   const i=e.target.dataset&&e.target.dataset.i;if(i==null)return;
-  const x=S.c[+i];if(!x||!confirm("ลบ "+x[1]+" ?"))return;
+  const x=S.c[+i];if(!x||!confirm("Delete "+x[1]+" ?"))return;
   S.c.splice(+i,1);delete S.p[x[1]];save();fillCats();drawCl();last=null;render();
 };
 $("fa").onclick=()=>{
   const v=["fw","fr","fm","fe","fc"].map(i=>$(i).value);
   const msg=addWords([[v[0],v[1],v[2],v[3],v[4]]]);
   $("am").textContent=msg;
-  if(msg.startsWith("เพิ่ม 1 "))["fw","fr","fm","fe"].forEach(i=>$(i).value="");
+  if(msg.startsWith("Added 1 "))["fw","fr","fm","fe"].forEach(i=>$(i).value="");
 };
 $("ba").onclick=()=>{
   const rows=$("bt").value.split(/\r?\n/).filter(l=>l.trim()).map(l=>l.split(l.includes("\t")?"\t":"|"));
