@@ -7,7 +7,7 @@
   Copying, modifying, or redistributing them without prior written
   permission is prohibited.
 -->
-<script data-goatcounter="https://genkonbaa.goatcounter.com/count"
+  <script data-goatcounter="https://genkonbaa.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>  
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -81,7 +81,7 @@ select,input.fld{font:inherit;padding:10px;border-radius:12px;border:1px solid v
 .item{position:relative;display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:14px;margin-bottom:10px;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .item .itxt{flex:1;min-width:0}
 .item b{display:block;font-size:16px;font-weight:800}
-.item small{display:block;color:var(--mu);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item small{display:block;color:var(--mu);font-size:12px;overflow-wrap:anywhere}
 .chev{color:var(--mu);font-size:22px;line-height:1}
 .item.wd{border-radius:14px;padding:10px 14px;margin-bottom:8px;font-family:var(--fj)}
 .item.wd .itxt{display:flex;justify-content:space-between;gap:10px}
@@ -139,12 +139,612 @@ html[data-theme=mono]{--bg:#141414;--ac:#e8e8e8;--soft:#2a2a2a;--bd:#363636;--oa
 <input type="file" id="fx" accept=".xlsx,.csv,.tsv,.txt" multiple class="hid">
 <input type="file" id="fi" accept=".json" class="hid">
 <div class="ov hid" id="ov"><div class="dlg" id="dlgBody"></div></div>
-<script>(()=>{const ke=[["\u8CAF\u91D1","\u3061\u3087\u304D\u3093","savings","\u8C5A\u304C\u6BCE\u65E5\u3001\u8CAF\u91D1\u7BB1\u306B\u3061\u3087\u304D\u3093\u3068\u5165\u308C\u307E\u3059\u3002","\u9280\u884C"],["\u53E3\u5EA7","\u3053\u3046\u3056","bank account","\u30AB\u30A8\u30EB\u304C\u53E3\u5EA7\u3092\u4F5C\u3063\u3066\u3001\u5927\u559C\u3073\u3067\u3059\u3002","\u9280\u884C"],["\u5224\u5B50","\u306F\u3093\u3053","personal seal (hanko)","\u53E3\u5EA7\u3092\u4F5C\u308B\u3068\u304D\u3001\u5224\u5B50\u304C\u5FC5\u8981\u3067\u3059\u3002","\u9280\u884C"],["\u895F","\u3048\u308A","collar","\u895F\u306B\u3001\u30E9\u30FC\u30E1\u30F3\u306E\u6C41\u304C\u3064\u3044\u3066\u3057\u307E\u3044\u307E\u3057\u305F\u3002","\u8863\u670D"],["\u8896","\u305D\u3067","sleeve","\u8896\u304C\u9577\u3044\u3067\u3059","\u8863\u670D"],["\u91DD","\u306F\u308A","needle","\u91DD\u306B\u7CF8\u3092\u901A\u3059\u306E\u304C\u96E3\u3057\u3044\u3067\u3059","\u8863\u670D"],["\u6E0B\u6EDE","\u3058\u3085\u3046\u305F\u3044","traffic jam","\u9AD8\u901F\u9053\u8DEF\u304C\u6E0B\u6EDE\u3057\u3066\u3044\u307E\u3059\u3002","\u4EA4\u901A"],["\u9244\u9053","\u3066\u3064\u3069\u3046","railway","\u65E5\u672C\u306E\u9244\u9053\u306F\u3068\u3066\u3082\u4FBF\u5229\u3067\u3059\u3002","\u4EA4\u901A"],["\u7247\u9053","\u304B\u305F\u307F\u3061","one-way trip","\u6771\u4EAC\u307E\u3067\u7247\u9053\u3044\u304F\u3089\u3067\u3059\u304B\u3002","\u4EA4\u901A"],["\u5EA7\u5E2D","\u3056\u305B\u304D","seat","\u6307\u5B9A\u5E2D\u3092\u4E88\u7D04\u3057\u307E\u3057\u305F\u3002","\u4EA4\u901A"],["\u4E57\u308A\u7D99\u304E","\u306E\u308A\u3064\u304E","transfer (changing trains/buses)","\u6771\u4EAC\u3067\u96FB\u8ECA\u3092\u4E57\u308A\u7D99\u304E\u307E\u3059","\u4EA4\u901A"]],N="myflashcard_v1",o=e=>document.getElementById(e);let le=!1;function j(e,t){try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:e,title:t,event:!0})}catch{}}const u=e=>String(e==null?"":e).replace(/[&<>"]/g,t=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[t]);let l=null,F=!1,Q=!1,D=null,E=null,$=!1,ee=!1,O="study",h={setId:null},v=null,S=!1,g=new Set,R=null;const k={t:null,x:0,y:0,fired:!1};try{const e=localStorage.getItem(N);e&&(l=JSON.parse(e))}catch{}if(!l){l={p:{},thr:2,deck:"",cat:"",d:[{id:"starter",name:"N2 Starter",rows:ke}],t:0};try{const e=JSON.parse(localStorage.getItem("n2cards_v1")||"null");e&&(l.p=e.p||{},l.thr=e.thr||2,e.c&&e.c.length&&l.d.push({id:"my-words",name:"My words",rows:e.c.map(t=>[t[1],t[2],t[3],t[4],t[0]])}))}catch{}}l.cat===void 0&&(l.cat="");function ye(){try{return localStorage.setItem("_t","1"),localStorage.removeItem("_t"),!0}catch{return!1}}function ie(e){try{const t=indexedDB.open("n2db",1);t.onupgradeneeded=()=>t.result.createObjectStore("k"),t.onsuccess=()=>{Q=!0,e(t.result)},t.onerror=()=>e(null),t.onblocked=()=>e(null)}catch{e(null)}}function Se(e){ie(t=>{if(t)try{t.transaction("k","readwrite").objectStore("k").put(e,N)}catch{Q=!1}})}function xe(e){ie(t=>{if(!t)return e(null);try{const n=t.transaction("k").objectStore("k").get(N);n.onsuccess=()=>{try{e(n.result?JSON.parse(n.result):null)}catch{e(null)}},n.onerror=()=>e(null)}catch{e(null)}})}function w(){l.t=Date.now();const e=JSON.stringify(l);try{localStorage.setItem(N,e),F=localStorage.getItem(N)===e}catch{F=!1}Se(e),setTimeout(te,300)}function te(){const e=o("sv"),t=F||Q;e.textContent=t?"\u{1F4BE} Auto-saved":"\u26A0\uFE0F Can't save here \u2014 use Backup, or open via a web link",e.classList.toggle("bad",!t)}function q(){const e=new Set,t=[];return l.d.forEach(n=>n.rows.forEach(a=>{e.has(a[0])||(e.add(a[0]),t.push([n.id,...a]))})),t}const y=e=>l.d.find(t=>t.id===e),P=e=>l.p[e]||(l.p[e]={k:0,s:0}),W=()=>q().filter(e=>(!l.deck||e[0]===l.deck)&&(!l.cat||e[5]===l.cat)),Ce=()=>W().filter(e=>P(e[1]).k<l.thr);function X(){const e=new Set(q().map(t=>t[1]));for(const t in l.p)e.has(t)||delete l.p[t]}function U(e){const t={};let n=0;return e.forEach(a=>{a[4]?t[a[4]]=(t[a[4]]||0)+1:n++}),{c:t,none:n}}function Ee(){let e=Ce();if(!e.length)return null;e.length>1&&(e=e.filter(a=>a[1]!==E));const t=e.map(a=>{const s=P(a[1]);return s.k>0?1/Math.pow(2,s.k-1):s.s?4:3});let n=Math.random()*t.reduce((a,s)=>a+s,0);for(let a=0;a<e.length;a++)if(n-=t[a],n<=0)return e[a];return e[e.length-1]}function Le(){const e=W(),t=e.length;let n=0,a=0,s=0,d=0;for(const f of e){const r=l.p[f[1]]||{k:0,s:0};r.k>=l.thr?(n++,d+=l.thr):r.k>0?(a++,d+=r.k):r.s>0&&s++}if(!o("st"))return;const c=t?d/(t*l.thr):0;o("st").textContent="Mastered "+n+" / "+t,o("pc").textContent=Math.round(c*100)+"%",o("rp").style.strokeDashoffset=String(144.5*(1-c)),o("dt").textContent="Learning "+a+" \xB7 Not yet "+s+" \xB7 New "+(t-n-a-s)}function I(e){o("dlgBody").innerHTML=e,o("ov").dataset.sticky=e.indexOf('id="mCancel"')>-1?"1":"",o("ov").classList.remove("hid")}function m(){o("ov").classList.add("hid")}o("ov").addEventListener("click",e=>{e.target===o("ov")&&!o("ov").dataset.sticky&&m()}),document.addEventListener("keydown",e=>{e.key==="Escape"&&!o("ov").dataset.sticky&&m()});function _(e){const t=document.createElement("div");t.className="toast",t.textContent=e,document.body.appendChild(t),setTimeout(()=>t.remove(),3200)}function B(e,t){I((e?'<div class="mtitle">'+u(e)+"</div>":"")+t.map((n,a)=>'<button class="mitem'+(n.dg?" dg":"")+'" data-mi="'+a+'">'+n.t+"</button>").join("")),o("dlgBody").querySelectorAll("[data-mi]").forEach(n=>n.onclick=()=>{m(),t[+n.dataset.mi].f()})}function ce(e,t,n){I("<p>"+e+' Type <b>confirm</b> to continue.</p><input class="fld" id="mIn" placeholder="confirm" autocomplete="off" autocapitalize="off" spellcheck="false"><div class="row"><button id="mCancel">Cancel</button><button id="mYes" class="no" disabled>'+t+"</button></div>"),o("mIn").oninput=()=>{o("mYes").disabled=o("mIn").value.trim().toLowerCase()!=="confirm"},o("mCancel").onclick=m,o("mYes").onclick=()=>{o("mIn").value.trim().toLowerCase()==="confirm"&&(m(),n())}}function ne(e){O=e,S=!1,g.clear(),document.querySelectorAll(".tabbtn").forEach(t=>t.classList.toggle("on",t.dataset.tab===e)),H(),window.scrollTo(0,0)}function H(){o("sv").classList.toggle("hid",O!=="study"),O==="study"?re():O==="words"?x():Je()}function re(){l.deck&&!y(l.deck)&&(l.deck="",l.cat="");const e=l.deck?y(l.deck):null;let t=[];if(e){const n=U(e.rows);t=Object.keys(n.c).map(a=>[a,n.c[a]])}l.cat&&!t.some(n=>n[0]===l.cat)&&(l.cat=""),o("view").innerHTML='<div class="stats"><div class="ring"><svg viewBox="0 0 60 60"><circle class="rb" cx="30" cy="30" r="23"/><circle id="rp" class="rf" cx="30" cy="30" r="23" stroke-dasharray="144.5" stroke-dashoffset="144.5"/></svg><span id="pc"></span></div><div class="stxt"><b id="st"></b><small id="dt"></small></div></div><div id="cardArea"></div><p class="hint">Hold: reveal \xB7 Double-tap: got it \xB7 Swipe down: not yet</p><label class="lbl">Set</label><select id="deckSel"><option value="">All words</option>'+l.d.map(n=>'<option value="'+u(n.id)+'"'+(n.id===l.deck?" selected":"")+">"+u(n.name)+"</option>").join("")+"</select>"+(t.length?'<label class="lbl">Category</label><select id="catSel"><option value="">All categories</option>'+t.map(n=>'<option value="'+u(n[0])+'"'+(n[0]===l.cat?" selected":"")+">"+u(n[0])+" ("+n[1]+")</option>").join("")+"</select>":"")+'<label class="lbl">Hide a word after remembering it in a row</label><select id="thrSel"><option value="1">1 time</option><option value="2">2 times</option><option value="3">3 times</option></select>',o("deckSel").onchange=n=>{l.deck=n.target.value,l.cat="",w(),E=null,re()},o("catSel")&&(o("catSel").onchange=n=>{l.cat=n.target.value,w(),E=null,Y()}),o("thrSel").value=l.thr,o("thrSel").onchange=n=>{l.thr=+n.target.value,w(),E=null,Y()},Y()}function Y(){Le(),D=Ee(),$=!1;const e=o("cardArea");if(!e)return;if(!q().length){e.innerHTML='<div class="done"><div style="font-size:44px">\u{1F338}</div><h3>No words yet</h3><p>Go to the Words tab to add or import words.</p><button class="big" id="goWords">Go to Words</button></div>',o("goWords").onclick=()=>ne("words");return}if(!D){const f=W().length,r=W().reduce((i,p)=>i+P(p[1]).s,0);e.innerHTML='<div class="done"><div style="font-size:52px">\u{1F389}</div><h2>You mastered all '+f+" "+(f===1?"word":"words")+'!</h2><p class="sub">'+r+' answers along the way \u2014 wonderful work \u2728</p><div class="row" style="max-width:330px;margin:16px auto 0"><button class="big" id="again">Review again</button><button id="more">Add more words</button></div></div>',o("again").onclick=()=>{W().forEach(i=>{P(i[1]).k=0}),w(),Y()},o("more").onclick=()=>ne("words"),ee||(ee=!0,it(),j("completed","Mastered all words"));return}ee=!1;const t=D[1],n=D[2],a=D[3],s=D[4],d=D[5],c=(y(D[0])||{}).name||"";e.innerHTML='<div class="card" id="card"><button class="spk" id="spk">\u{1F50A}</button><div class="chip">'+u(d||c)+'</div><div class="word">'+u(t)+'</div><div class="rev">'+(n?'<div class="rd">'+u(n)+"</div>":"")+(a?'<div class="mn">'+u(a)+"</div>":"")+(s?'<div class="ex">'+u(s)+"</div>":"")+'</div></div><div class="row" style="max-width:330px;margin:0 auto"><button class="no" id="bn">Not yet</button><button class="ok" id="by">Got it</button></div>',o("spk").onclick=()=>{try{const f=new SpeechSynthesisUtterance(n||t);f.lang="ja-JP",speechSynthesis.cancel(),speechSynthesis.speak(f)}catch{}},o("by").onclick=()=>G(!0),o("bn").onclick=()=>G(!1),Ie(o("card"))}function G(e){if($||!D)return;$=!0;const t=o("card");t.classList.remove("show"),t.classList.add(e?"yes":"no"),setTimeout(()=>{const n=P(D[1]);n.s++,n.k=e?n.k+1:0,E=D[1],w(),le||(le=!0,j("played","Answered a card")),Y()},260)}function Ie(e){let t=null,n,a,s=!1,d=!1,c=0,f=0;e.oncontextmenu=r=>r.preventDefault(),e.addEventListener("touchend",r=>{const i=Date.now();i-f<350&&r.cancelable&&r.preventDefault(),f=i},{passive:!1}),e.onpointerdown=r=>{if(!($||r.target.closest(".spk"))){t=r.clientX,n=r.clientY,d=!1,s=!1;try{e.setPointerCapture(r.pointerId)}catch{}a=setTimeout(()=>{s=!0,e.classList.add("show")},350)}},e.onpointermove=r=>{if(t===null||d)return;const i=r.clientX-t,p=r.clientY-n;!s&&(Math.abs(i)>12||Math.abs(p)>12)&&clearTimeout(a),p>100&&Math.abs(i)<90&&(d=!0,clearTimeout(a),t=null,G(!1))},e.onpointerup=r=>{if(t===null)return;clearTimeout(a);const i=Math.hypot(r.clientX-t,r.clientY-n)>12;if(t=null,s){e.classList.remove("show");return}if(d||i)return;const p=Date.now();p-c<320?(c=0,G(!0)):c=p},e.onpointercancel=()=>{clearTimeout(a),e.classList.remove("show"),t=null}}function x(){const e=h.setId?y(h.setId):null;h.setId&&!e&&(h.setId=null),e?Me(e):De()}function de(){return'<div class="whead"><h2 id="selTitle">Select</h2><span class="hbtns"><button class="txtbtn" data-act="selall">All</button><button class="txtbtn" data-act="done">Done</button></span></div>'}function ue(){return'<span class="grip"><span class="circ"></span></span>'}function De(){let e=S?de():'<div class="whead"><h2>Word sets</h2><button class="ico" data-act="wmenu" aria-label="Menu">\u2022\u2022\u2022</button></div>';l.d.length||(e+='<p class="sub" style="margin-top:34px">No sets yet. Tap \u2022\u2022\u2022 to add a set or import a file.</p>'),e+=l.d.map(t=>{const n=U(t.rows),a=Object.keys(n.c),s=t.rows.length+" words"+(a.length?" \xB7 "+a.slice(0,3).join(", ")+(a.length>3?"\u2026":""):"");return'<div class="item'+(g.has(t.id)?" on":"")+'" data-k="'+u(t.id)+'" data-lp="set" data-open="set">'+(S?ue():"")+'<div class="itxt"><b>'+u(t.name)+"</b><small>"+u(s)+"</small></div>"+(S?"":'<span class="chev">\u203A</span>')+"</div>"}).join(""),S&&(e+='<div style="height:70px"></div><div class="selbar"><div class="row"><button data-act="bshare" id="bShare">Share</button><button data-act="bdel" id="bDel" class="no">Delete</button></div></div>'),o("view").innerHTML=e,J()}function Te(e){return e.rows.map((t,n)=>({r:t,i:n})).filter(t=>v===null||(t.r[4]||"")===v)}function Me(e){const t=U(e.rows);v!==null&&v!==""&&!t.c[v]&&(v=null),v===""&&!t.none&&(v=null);let n=S?de():'<div class="whead"><button class="txtbtn" data-act="back" style="padding-left:0">\u2039 Sets</button><button class="ico" data-act="wmenu" aria-label="Menu">\u2022\u2022\u2022</button></div><h2 class="stitle">'+u(e.name)+"</h2>",a='<button class="cb'+(v===null?" on":"")+'" data-act="chip" data-all="1">All ('+e.rows.length+")</button>";Object.keys(t.c).forEach(d=>{a+='<button class="cb'+(v===d?" on":"")+'" data-act="chip" data-c="'+u(d)+'" data-lp="cat">'+u(d)+" ("+t.c[d]+")</button>"}),t.none&&(a+='<button class="cb'+(v===""?" on":"")+'" data-act="chip" data-c="">No category ('+t.none+")</button>"),n+='<div class="chips">'+a+"</div>";const s=Te(e);n+=s.map(d=>'<div class="item wd'+(g.has(String(d.i))?" on":"")+'" data-k="'+d.i+'" data-lp="word" data-open="word">'+(S?ue():"")+'<div class="itxt"><b>'+u(d.r[0])+"</b><small>"+u(d.r[1])+"</small></div></div>").join("")||'<p class="sub" style="margin-top:26px">No words here yet. Tap \u2022\u2022\u2022 \u2192 Add word.</p>',S&&(n+='<div style="height:70px"></div><div class="selbar"><div class="row"><button data-act="bmove" id="bMove">Move</button><button data-act="bdel" id="bDel" class="no">Delete</button></div></div>'),o("view").innerHTML=n,J()}function J(){if(!S)return;const e=o("selTitle");e&&(e.textContent=g.size?g.size+" selected":h.setId?"Select words":"Select sets"),["bShare","bDel","bMove"].forEach(t=>{const n=o(t);n&&(n.disabled=!g.size)})}function ae(e,t){t?g.add(e):g.delete(e);const n=[...document.querySelectorAll(".item")].find(a=>a.dataset.k===e);n&&n.classList.toggle("on",t),J()}function fe(){if(h.setId?!(y(h.setId)||{rows:[]}).rows.length:!l.d.length){_("Nothing to select yet");return}S=!0,g.clear(),x()}function Ae(){S=!1,g.clear(),x()}function Ne(){h.setId?B("",[{t:"\u2611\uFE0F Select",f:fe},{t:"\uFF0B Add word",f:()=>oe(h.setId,null,v||"")}]):B("",[{t:"\u2611\uFE0F Select",f:fe},{t:"\uFF0B Add set",f:We},{t:"\u{1F4C4} Import file",f:()=>o("fx").click()}])}function Oe(e,t){if(e==="wmenu")return Ne();if(e==="done")return Ae();if(e==="back")return h.setId=null,v=null,S=!1,g.clear(),x();if(e==="selall")return document.querySelectorAll(".item").forEach(n=>{g.add(n.dataset.k),n.classList.add("on")}),J();if(e==="chip")return v=t.hasAttribute("data-all")?null:t.dataset.c,g.clear(),x();if(e==="bshare")return ge([...g]);if(e==="bmove")return Ye();if(e==="bdel")return h.setId?He():me([...g])}o("view").addEventListener("click",e=>{if(O!=="words")return;if(k.fired){k.fired=!1,e.stopPropagation(),e.preventDefault();return}const t=e.target.closest("[data-act]");if(t){Oe(t.dataset.act,t);return}const n=e.target.closest(".item");if(n){if(S){if(e.target.closest(".grip"))return;ae(n.dataset.k,!g.has(n.dataset.k));return}n.dataset.open==="set"?(h.setId=n.dataset.k,v=null,x(),window.scrollTo(0,0)):n.dataset.open==="word"&&oe(h.setId,+n.dataset.k)}},!0),o("view").addEventListener("pointerdown",e=>{if(!S)return;const t=e.target.closest(".grip");if(!t)return;const n=t.closest(".item"),a=n.dataset.k,s=!g.has(a);ae(a,s),R={val:s,last:a},e.preventDefault()}),o("view").addEventListener("pointermove",e=>{if(!R)return;const t=document.elementFromPoint(e.clientX,e.clientY),n=t&&t.closest&&t.closest(".item");!n||n.dataset.k===R.last||(R.last=n.dataset.k,ae(n.dataset.k,R.val))});const pe=()=>{R=null};o("view").addEventListener("pointerup",pe),o("view").addEventListener("pointercancel",pe),o("view").addEventListener("pointerdown",e=>{if(O!=="words"||S)return;const t=e.target.closest("[data-lp]");t&&(k.fired=!1,k.x=e.clientX,k.y=e.clientY,clearTimeout(k.t),k.t=setTimeout(()=>{k.t=null,k.fired=!0;const n=t.dataset.lp;n==="set"?Re(t.dataset.k):n==="word"?je(+t.dataset.k):n==="cat"&&Pe(t.dataset.c)},480))}),o("view").addEventListener("pointermove",e=>{k.t&&Math.hypot(e.clientX-k.x,e.clientY-k.y)>10&&(clearTimeout(k.t),k.t=null)}),["pointerup","pointercancel"].forEach(e=>o("view").addEventListener(e,()=>{clearTimeout(k.t),k.t=null})),["pointerup","pointercancel"].forEach(e=>document.addEventListener(e,()=>{k.fired&&setTimeout(()=>{k.fired=!1},300)},!0)),o("view").addEventListener("contextmenu",e=>{e.target.closest("[data-lp]")&&e.preventDefault()});function Re(e){const t=y(e);t&&B(t.name,[{t:"\u270E Rename",f:()=>_e(e)},{t:"\u2B06\uFE0F Share",f:()=>ge([e])},{t:"\u{1F5D1} Delete",dg:1,f:()=>me([e])}])}function je(e){const t=y(h.setId);!t||!t.rows[e]||B(t.rows[e][0],[{t:"\u270E Edit",f:()=>oe(h.setId,e)},{t:"\u{1F5D1} Delete",dg:1,f:()=>Be(e)}])}function Pe(e){B(e,[{t:"\u270E Edit",f:()=>ze(e)},{t:"\u{1F5D1} Delete",dg:1,f:()=>Fe(e)}])}function We(){I('<p>New set</p><input class="fld" id="mIn" placeholder="e.g. N3" autocomplete="off"><div class="row"><button id="mCancel">Cancel</button><button id="mOk" class="ok">Create</button></div>'),o("mIn").focus(),o("mCancel").onclick=m,o("mOk").onclick=()=>{const e=o("mIn").value.trim();e&&(l.d.some(t=>t.name.toLowerCase()===e.toLowerCase())||l.d.push({id:"u_"+Date.now().toString(36),name:e,rows:[]}),m(),w(),x())}}function _e(e){const t=y(e);I('<p>Rename set</p><input class="fld" id="mIn" value="'+u(t.name)+'"><div class="row"><button id="mCancel">Cancel</button><button id="mOk" class="ok">Save</button></div>'),o("mCancel").onclick=m,o("mOk").onclick=()=>{const n=o("mIn").value.trim();n&&(t.name=n,m(),w(),x())}}function me(e){const t=e.map(y).filter(Boolean);if(!t.length)return;const n=t.reduce((s,d)=>s+d.rows.length,0),a=t.length===1?'Delete "'+u(t[0].name)+'" ('+n+" words) and its progress?":"Delete "+t.length+" sets ("+n+" words) and their progress?";ce(a,"Delete",()=>{l.d=l.d.filter(s=>!e.includes(s.id)),X(),e.includes(h.setId)&&(h.setId=null),S=!1,g.clear(),E=null,w(),x()})}function he(e,t){return'<option value="">(no category)</option>'+Object.keys(U(e.rows).c).map(a=>'<option value="'+u(a)+'"'+(a===t?" selected":"")+">"+u(a)+"</option>").join("")+'<option value="__new">\uFF0B New category\u2026</option>'}function oe(e,t,n){const a=y(e);if(!a)return;const s=t==null?["","","","",n||""]:a.rows[t];if(!s)return;const d=t!=null;I("<p><b>"+(d?"Edit word":"Add word to "+u(a.name))+'</b></p><input class="fld" id="mW" value="'+u(s[0])+'" placeholder="Word *  e.g. \u732B" autocomplete="off"><input class="fld" id="mR" value="'+u(s[1])+'" placeholder="Reading *  e.g. \u306D\u3053" autocomplete="off"><input class="fld" id="mM" value="'+u(s[2]||"")+'" placeholder="Meaning (optional)" autocomplete="off"><input class="fld" id="mE" value="'+u(s[3]||"")+'" placeholder="Example (optional)" autocomplete="off"><label class="lbl" style="margin-top:0">Category</label><select id="mC">'+he(a,s[4]||"")+'</select><input class="fld hid" id="mNc" placeholder="New category name" autocomplete="off"><div class="msg" id="mMsg"></div><div class="row"><button id="mCancel">Cancel</button><button class="big" id="mOk">'+(d?"Save":"Add word")+"</button></div>"),o("mCancel").onclick=m,o("mC").onchange=()=>{o("mNc").classList.toggle("hid",o("mC").value!=="__new")},o("mOk").onclick=()=>{const c=o("mW").value.trim(),f=o("mR").value.trim(),r=o("mM").value.trim(),i=o("mE").value.trim();let p=o("mC").value;if(p==="__new"&&(p=o("mNc").value.trim()),!c||!f){o("mMsg").textContent="Please fill in Word and Reading.";return}if(!d||c!==s[0]){const C=q().find(b=>b[1]===c);if(C){o("mMsg").textContent='"'+c+'" already exists in "'+((y(C[0])||{}).name||"")+'".';return}}d?(c!==s[0]&&l.p[s[0]]&&(l.p[c]=l.p[s[0]],delete l.p[s[0]]),a.rows[t]=[c,f,r,i,p]):a.rows.push([c,f,r,i,p]),m(),w(),E=null,x()}}function Be(e){const t=y(h.setId),n=t.rows[e][0];I('<p>Delete "'+u(n)+'"?</p><div class="row"><button id="mCancel">Cancel</button><button id="mYes" class="no">Delete</button></div>'),o("mCancel").onclick=m,o("mYes").onclick=()=>{t.rows.splice(e,1),X(),m(),w(),E=null,x()}}function He(){const e=y(h.setId),t=g.size;I("<p>Delete "+t+" word"+(t===1?"":"s")+`? This can't be undone.</p><div class="row"><button id="mCancel">Cancel</button><button id="mYes" class="no">Delete</button></div>`),o("mCancel").onclick=m,o("mYes").onclick=()=>{[...g].map(Number).sort((n,a)=>a-n).forEach(n=>e.rows.splice(n,1)),X(),g.clear(),m(),w(),E=null,x()}}function Ye(){const e=y(h.setId),t=g.size;I("<p>Move "+t+" word"+(t===1?"":"s")+' to\u2026</p><select id="mC">'+he(e,"")+'</select><input class="fld hid" id="mNc" placeholder="New category name"><div class="row"><button id="mCancel">Cancel</button><button id="mOk" class="ok">Move</button></div>'),o("mC").onchange=()=>{o("mNc").classList.toggle("hid",o("mC").value!=="__new")},o("mCancel").onclick=m,o("mOk").onclick=()=>{let n=o("mC").value;n==="__new"&&(n=o("mNc").value.trim(),!n)||(g.forEach(a=>{e.rows[+a][4]=n}),g.clear(),m(),w(),x())}}function ze(e){const t=y(h.setId);I('<p>Rename category</p><input class="fld" id="mIn" value="'+u(e)+'"><div class="row"><button id="mCancel">Cancel</button><button id="mOk" class="ok">Save</button></div>'),o("mCancel").onclick=m,o("mOk").onclick=()=>{const n=o("mIn").value.trim();n&&(t.rows.forEach(a=>{a[4]===e&&(a[4]=n)}),v===e&&(v=n),m(),w(),x())}}function Fe(e){const t=y(h.setId);I('<p>Delete category "'+u(e)+'"?</p><button class="ok full" id="mKeep">Keep words (remove category only)</button><button class="no full" id="mAll">Delete words too</button><button class="full" id="mCancel">Cancel</button>'),o("mCancel").onclick=m,o("mKeep").onclick=()=>{t.rows.forEach(n=>{n[4]===e&&(n[4]="")}),v===e&&(v=null),m(),w(),x()},o("mAll").onclick=()=>{t.rows=t.rows.filter(n=>n[4]!==e),X(),v===e&&(v=null),m(),w(),E=null,x()}}const $e=e=>String(e||"words").replace(/[\\\/:*?"<>|]/g,"_").trim()||"words";function qe(e){return e=String(e==null?"":e),/[",\n\r]/.test(e)&&(e='"'+e.replace(/"/g,'""')+'"'),e}function Xe(e,t){let n=`Category,Word,Reading,Meaning,Example\r
-`;t.forEach(s=>{n+=[s[4],s[0],s[1],s[2],s[3]].map(qe).join(",")+`\r
-`});const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\uFEFF"+n],{type:"text/csv;charset=utf-8"})),a.download=$e(e)+".csv",document.body.appendChild(a),a.click(),a.remove()}function ge(e){const t=e.map(y).filter(Boolean);if(!t.length)return;const n=t.length;I("<p>Share "+(n===1?'"'+u(t[0].name)+'"':n+" sets")+' as\u2026</p><button class="mitem" id="shX">\u{1F4CA} Excel (.csv)'+(n>1?" \xB7 "+n+" files":"")+'</button><button class="mitem" id="shP">\u{1F5A8}\uFE0F PDF</button><div class="note" style="padding:0 10px 4px">The CSV can be imported back as a set (Words \u2192 \u2022\u2022\u2022 \u2192 Import file).</div>'),o("shX").onclick=()=>{m(),t.forEach((a,s)=>setTimeout(()=>Xe(a.name,a.rows),s*450)),j("export-csv","Exported CSV")},o("shP").onclick=()=>{m(),Ue(t.map(a=>({name:a.name,rows:a.rows}))),j("export-pdf","Exported PDF")}}function Ue(e){let t="";e.forEach((s,d)=>{const c={},f=[];s.rows.forEach(r=>{const i=r[4]||"(no category)";c[i]||(c[i]=[],f.push(i)),c[i].push(r)}),t+="<section"+(d?' class="pb"':"")+"><h1>"+u(s.name)+"</h1>",f.forEach(r=>{t+="<h2>"+u(r)+'</h2><div class="pgrid">'+c[r].map(i=>'<div class="pcard"><div class="pw">'+u(i[0])+"</div>"+(i[1]?'<div class="pr">'+u(i[1])+"</div>":"")+(i[2]?'<div class="pm">'+u(i[2])+"</div>":"")+(i[3]?'<div class="pe">'+u(i[3])+"</div>":"")+"</div>").join("")+"</div>"}),t+="</section>"});const n='<!DOCTYPE html><html><head><meta charset="utf-8"><title>'+u(e.length===1?e[0].name:"My Flashcard")+'</title><style>body{font-family:"Zen Maru Gothic","Nunito",system-ui,"Hiragino Maru Gothic ProN",sans-serif;color:#3d3438;margin:24px}h1{color:#e8788f;font-size:22px;margin:0 0 4px}.pb{break-before:page}h2{font-size:14px;color:#9a8e93;border-bottom:1px solid #f0e3e3;padding-bottom:4px;margin-top:22px;break-after:avoid}.pgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:10px}.pcard{border:1px solid #f0e3e3;border-radius:12px;padding:10px 12px;break-inside:avoid}.pw{font-size:20px;font-weight:700}.pr{color:#e8788f;font-size:14px}.pm{font-size:13px;margin-top:2px}.pe{font-size:12px;color:#9a8e93;margin-top:4px}</style></head><body>'+t+"</body></html>",a=document.createElement("iframe");a.style.cssText="position:fixed;right:0;bottom:0;width:0;height:0;border:0",document.body.appendChild(a),a.onload=()=>{try{a.contentWindow.focus(),a.contentWindow.print()}catch{}setTimeout(()=>{a.parentNode&&a.remove()},6e4)},a.srcdoc=n}const Ge=[["sakura","Sakura","#e8788f"],["matcha","Matcha","#5f9b72"],["lavender","Lavender","#8b7bd8"],["peach","Peach","#f2955f"],["sky","Sky","#5aa9e6"],["mono","Mono","#3d3d3d"]];function K(){try{document.documentElement.setAttribute("data-theme",l.theme||"sakura")}catch{}}function ve(){o("sw").innerHTML=Ge.map(e=>'<div class="sq"><button data-t="'+e[0]+'" aria-label="'+e[1]+'" class="'+((l.theme||"sakura")===e[0]?"on":"")+'" style="background:'+e[2]+'"></button>'+e[1]+"</div>").join(""),o("sw").onclick=e=>{const t=e.target.closest("button");t&&(l.theme=t.dataset.t,w(),K(),ve())}}function Je(){o("view").innerHTML='<h3>Theme</h3><div class="sw" id="sw"></div><h3>Backup &amp; Restore</h3><div class="note" style="margin-bottom:6px">A full copy of all your sets and study progress. Use it to keep a safe copy or move to another device.</div><button class="full" id="bk">\u2B07\uFE0F Backup</button><button class="full" id="rt">\u2B06\uFE0F Restore</button><div class="note">To restore: tap Restore and choose a backup file (.json) you saved earlier. Restoring replaces what is in the app now. To add words from a spreadsheet instead, use Words \u2192 \u2022\u2022\u2022 \u2192 Import file.</div><h3>Help</h3><a class="btn full" data-goatcounter-click="feedback" href="https://docs.google.com/forms/d/e/1FAIpQLSd1GIy5AcP1K6a0G2gvDicOAr3ARrYDHA6ORUa1Xua5YfXCRQ/viewform?usp=header" target="_blank" rel="noopener">\u{1F4AC} Report a problem / Share an idea</a><button class="full dng" id="rs" style="margin-top:22px">Reset progress</button><p class="brand">Made with \u{1F338} by <a href="https://www.instagram.com/genkonbaa?gwpx=aGJ3ZnphcnNqNmN6&utm_source=qr" target="_blank" rel="noopener">GENKONBAA</a></p>',ve(),o("bk").onclick=Ke,o("rt").onclick=()=>{I('<p>Restore from a backup file? This replaces your current sets and progress.</p><div class="row"><button id="mCancel">Cancel</button><button id="mOk" class="big">Choose file</button></div>'),o("mCancel").onclick=m,o("mOk").onclick=()=>{m(),o("fi").click()}},o("rs").onclick=()=>ce("Reset all progress? Your word sets are kept.","Reset",()=>{l.p={},w(),E=null,_("Progress reset")})}function Ke(){const e=document.createElement("a");e.href=URL.createObjectURL(new Blob([JSON.stringify(l)],{type:"application/json"})),e.download="myflashcard-backup-"+new Date().toISOString().slice(0,10)+".json",document.body.appendChild(e),e.click(),e.remove()}o("fi").onchange=e=>{const t=e.target.files[0];if(!t)return;const n=new FileReader;n.onload=()=>{try{const a=JSON.parse(n.result);if(!a.p||!a.d)throw 0;l=Object.assign({p:{},thr:2,deck:"",cat:"",d:[],t:0},a),h.setId=null,v=null,w(),K(),E=null,H(),_("Restored \u2713")}catch{_("That doesn't look like a backup file")}},n.readAsText(t),e.target.value=""};const A=(e,t)=>e[t]|e[t+1]<<8,V=(e,t)=>(e[t]|e[t+1]<<8|e[t+2]<<16|e[t+3]<<24)>>>0;async function Ve(e){return new Uint8Array(await new Response(new Blob([e]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).arrayBuffer())}async function Ze(e){const t=new Uint8Array(e),n=new TextDecoder,a={};let s=t.length-22;for(;s>=0&&V(t,s)!==101010256;)s--;if(s<0)throw Error("Not a valid .xlsx file");let d=A(t,s+10),c=V(t,s+16);for(;d--;){const f=A(t,c+10),r=V(t,c+20),i=A(t,c+28),p=A(t,c+30),C=A(t,c+32),b=V(t,c+42),M=n.decode(t.subarray(c+46,c+46+i)),T=b+30+A(t,b+26)+A(t,b+28),L=t.subarray(T,T+r);a[M]={m:f,raw:L},c+=46+i+p+C}return async f=>{const r=a[f];return r?n.decode(r.m===0?r.raw:await Ve(r.raw)):null}}const se=e=>e.replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&apos;/g,"'").replace(/&#(\d+);/g,(t,n)=>String.fromCodePoint(+n)).replace(/&amp;/g,"&"),be=e=>[...e.replace(/<rPh\b[\s\S]*?<\/rPh>/g,"").matchAll(/<t[^>]*>([\s\S]*?)<\/t>/g)].map(t=>se(t[1])).join(""),we=e=>[...e.matchAll(/<rPh\b[^>]*>([\s\S]*?)<\/rPh>/g)].map(t=>[...t[1].matchAll(/<t[^>]*>([\s\S]*?)<\/t>/g)].map(n=>se(n[1])).join("")).join(""),Qe=e=>String(e||"").replace(/[\u30a1-\u30f6]/g,t=>String.fromCharCode(t.charCodeAt(0)-96)).replace(/\s+/g,""),z=e=>String(e==null?"":e).replace(/\s+/g," ").trim();async function et(e){if(typeof DecompressionStream=="undefined")throw Error("This browser can't read .xlsx \u2014 save as .csv and import that");const t=await Ze(e),n=await t("xl/sharedStrings.xml"),a=n?[...n.matchAll(/<si[^>]*>([\s\S]*?)<\/si>/g)].map(r=>be(r[1])):[],s=n?[...n.matchAll(/<si[^>]*>([\s\S]*?)<\/si>/g)].map(r=>we(r[1])):[];let d="xl/worksheets/sheet1.xml";try{const r=await t("xl/workbook.xml"),i=await t("xl/_rels/workbook.xml.rels"),p=r.match(/<sheet\b[^>]*r:id="([^"]+)"/)[1],C=[...i.matchAll(/<Relationship\b[^>]*>/g)].map(b=>b[0]).find(b=>b.includes('Id="'+p+'"')).match(/Target="([^"]+)"/)[1];d=C.startsWith("/")?C.slice(1):"xl/"+C}catch{}const c=await t(d);if(!c)throw Error("Sheet not found");const f=[];for(const r of c.matchAll(/<row\b[^>]*>([\s\S]*?)<\/row>/g)){const i=[];for(const p of r[1].matchAll(/<c\b([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g)){const C=p[1],b=p[2]||"",M=(C.match(/\br="([A-Z]+)\d+"/)||[])[1];if(!M)continue;let T=0;for(const ct of M)T=T*26+ct.charCodeAt(0)-64;T--;const L=(C.match(/\bt="(\w+)"/)||[])[1],Z=(b.match(/<v>([\s\S]*?)<\/v>/)||[])[1];i[T]=L==="s"?a[+Z]:L==="inlineStr"?be(b):Z===void 0?"":se(Z),(i.ph=i.ph||[])[T]=L==="s"?s[+Z]:L==="inlineStr"?we(b):""}f.push(i)}return f}function tt(e){e=e.replace(/^\uFEFF/,"");const t=e.split(`
-`)[0].includes("	")?"	":",",n=[];let a=[],s="",d=!1;for(let c=0;c<e.length;c++){const f=e[c];d?f==='"'?e[c+1]==='"'?(s+='"',c++):d=!1:s+=f:f==='"'?d=!0:f===t?(a.push(s),s=""):f===`
-`||f==="\r"?(f==="\r"&&e[c+1]===`
-`&&c++,a.push(s),n.push(a),a=[],s=""):s+=f}return(s||a.length)&&(a.push(s),n.push(a)),n}const nt={w:/^(word|words|vocab\w*|term|คำ|คำศัพท์|単語|言葉)$/,r:/^(reading|pronunciation|คำอ่าน|อ่าน|読み|よみ|ふりがな)$/,m:/^(meaning|meanings|translation|definition|คำแปล|ความหมาย|แปล|意味)$/,e:/^(example|examples|sentence|ตัวอย่าง|ประโยค|ตัวอย่างประโยค|例文|例)$/,c:/^(category|categories|type|หมวด|หมวดหมู่|カテゴリ|カテゴリー|分類)$/};function at(e){e=String(e||"").trim();let t=e.match(/^(.*?[\u3400-\u9fff々ヶ].*?)\s*[（(]\s*([\u3040-\u30ffー・]+)\s*[)）]\s*$/);return t?[t[1].trim(),t[2]]:(t=e.match(/^(.*?[\u3400-\u9fff々ヶ])\s+([\u3040-\u30ffー・]+)$/),t?[t[1].trim(),t[2]]:(t=e.match(/^([\u3400-\u9fff々ヶ]+)([\u30a0-\u30ffー・]+)$/),t?[t[1],t[2]]:[e,""]))}function ot(e){if(e=e.filter(i=>i&&i.some(p=>String(p==null?"":p).trim())),!e.length)return[];const t=["w","r","m","e","c"],n=["c","w","r","m","e"],a={};e[0].forEach((i,p)=>{const C=String(i==null?"":i).trim().toLowerCase().replace(/[:：*]+$/,"").trim();for(const b of t)a[b]===void 0&&nt[b].test(C)&&(a[b]=p)});const s=Object.keys(a).length>0,d=new Set(Object.values(a)),c={};n.forEach((i,p)=>{c[i]=a[i]!==void 0?a[i]:s&&d.has(p)?-1:p});const f=new Set,r=[];return e.slice(s?1:0).forEach(i=>{const p=L=>c[L]<0?"":String(i[c[L]]==null?"":i[c[L]]).trim(),C=L=>c[L]<0?"":i.ph&&i.ph[c[L]]||"",b=at(p("w")),M=z(b[0]);if(!M||f.has(M))return;f.add(M);const T=Qe(z(p("r")||b[1]||C("w")));r.push([M,T,z(p("m")),z(p("e")),z(p("c"))])}),r}async function st(e){const t=e.name.replace(/\.[^.]+$/,"");try{const n=ot(/\.xlsx$/i.test(e.name)?await et(await e.arrayBuffer()):tt(await e.text()));if(!n.length)throw Error("no words found (need a Word column \u2014 headers: Category | Word | Reading | Meaning | Example)");const a={id:"f_"+t,name:t,rows:n},s=l.d.findIndex(d=>d.id===a.id);return s>=0?l.d[s]=a:l.d.push(a),t+": "+n.length+" words"}catch(n){return t+": "+n.message}}async function lt(e){const t=[];for(const n of e)t.push(await st(n));w(),E=null,h.setId=null,H(),_(t.join(" \xB7 ")),j("import-file","Imported a file")}o("fx").onchange=e=>{lt([...e.target.files]),e.target.value=""};function it(){try{const e=["\u{1F338}","\u2728","\u{1F389}","\u{1F496}","\u2B50"];for(let t=0;t<28;t++){const n=document.createElement("span");n.className="pt",n.textContent=e[t%5],n.style.left=Math.random()*100+"vw",n.style.animationDelay=Math.random()*1.2+"s",n.style.fontSize=14+Math.random()*16+"px",document.body.appendChild(n),setTimeout(()=>n.remove(),4800)}}catch{}}o("tabbar").addEventListener("click",e=>{const t=e.target.closest("button[data-tab]");t&&ne(t.dataset.tab)}),["gesturestart","gesturechange","gestureend"].forEach(e=>document.addEventListener(e,t=>t.preventDefault())),document.addEventListener("touchmove",e=>{e.scale&&e.scale!==1&&e.cancelable&&e.preventDefault()},{passive:!1}),document.addEventListener("dblclick",e=>e.preventDefault()),F=ye();try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch{}K(),H(),te(),xe(e=>{if(e&&e.p&&e.d&&(e.t||0)>(l.t||0)){l=Object.assign({p:{},thr:2,deck:"",cat:"",d:[],t:0},e);try{localStorage.setItem(N,JSON.stringify(l))}catch{}K(),E=null,H()}te()})})();
+<script>
+const STARTER=[["貯金","ちょきん","savings","豚が毎日、貯金箱にちょきんと入れます。","銀行"],["口座","こうざ","bank account","カエルが口座を作って、大喜びです。","銀行"],["判子","はんこ","personal seal (hanko)","口座を作るとき、判子が必要です。","銀行"],["襟","えり","collar","襟に、ラーメンの汁がついてしまいました。","衣服"],["袖","そで","sleeve","袖が長いです","衣服"],["針","はり","needle","針に糸を通すのが難しいです","衣服"],["渋滞","じゅうたい","traffic jam","高速道路が渋滞しています。","交通"],["鉄道","てつどう","railway","日本の鉄道はとても便利です。","交通"],["片道","かたみち","one-way trip","東京まで片道いくらですか。","交通"],["座席","ざせき","seat","指定席を予約しました。","交通"],["乗り継ぎ","のりつぎ","transfer (changing trains/buses)","東京で電車を乗り継ぎます","交通"]];
+const KEY="myflashcard_v1",$=id=>document.getElementById(id);
+let played=false;
+function track(n,t){try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:n,title:t,event:true})}catch(e){}}
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let S=null,okL=false,okD=false,cur=null,last=null,busy=false,celeb=false;
+let tab="study",wNav={setId:null},wCat=null,selMode=false,sel=new Set(),dragState=null;
+const lp={t:null,x:0,y:0,fired:false};
+try{const t=localStorage.getItem(KEY);if(t)S=JSON.parse(t)}catch(e){}
+if(!S){
+  S={p:{},thr:2,deck:"",cat:"",d:[{id:"starter",name:"N2 Starter",rows:STARTER}],t:0};
+  try{const o=JSON.parse(localStorage.getItem("n2cards_v1")||"null");if(o){S.p=o.p||{};S.thr=o.thr||2;if(o.c&&o.c.length)S.d.push({id:"my-words",name:"My words",rows:o.c.map(x=>[x[1],x[2],x[3],x[4],x[0]])})}}catch(e){}
+}
+if(S.cat===undefined)S.cat="";
+/* ---- storage ---- */
+function probeLS(){try{localStorage.setItem("_t","1");localStorage.removeItem("_t");return true}catch(e){return false}}
+function openDB(cb){try{const r=indexedDB.open("n2db",1);r.onupgradeneeded=()=>r.result.createObjectStore("k");r.onsuccess=()=>{okD=true;cb(r.result)};r.onerror=()=>cb(null);r.onblocked=()=>cb(null)}catch(e){cb(null)}}
+function writeDB(t){openDB(db=>{if(!db)return;try{db.transaction("k","readwrite").objectStore("k").put(t,KEY)}catch(e){okD=false}})}
+function readDB(cb){openDB(db=>{if(!db)return cb(null);try{const q=db.transaction("k").objectStore("k").get(KEY);q.onsuccess=()=>{try{cb(q.result?JSON.parse(q.result):null)}catch(e){cb(null)}};q.onerror=()=>cb(null)}catch(e){cb(null)}})}
+function save(){
+  S.t=Date.now();const t=JSON.stringify(S);
+  try{localStorage.setItem(KEY,t);okL=localStorage.getItem(KEY)===t}catch(e){okL=false}
+  writeDB(t);setTimeout(setSv,300);
+}
+function setSv(){const e=$("sv"),ok=okL||okD;e.textContent=ok?"💾 Auto-saved":"⚠️ Can't save here — use Backup, or open via a web link";e.classList.toggle("bad",!ok)}
+/* ---- data helpers ---- */
+function ALL(){const seen=new Set(),o=[];S.d.forEach(d=>d.rows.forEach(r=>{if(!seen.has(r[0])){seen.add(r[0]);o.push([d.id,...r])}}));return o}
+const getSet=id=>S.d.find(d=>d.id===id);
+const P=w=>S.p[w]||(S.p[w]={k:0,s:0});
+const pool=()=>ALL().filter(x=>(!S.deck||x[0]===S.deck)&&(!S.cat||x[5]===S.cat));
+const active=()=>pool().filter(x=>P(x[1]).k<S.thr);
+function cleanProgress(){const keep=new Set(ALL().map(x=>x[1]));for(const w in S.p)if(!keep.has(w))delete S.p[w]}
+function catCounts(rows){const c={};let none=0;rows.forEach(r=>{if(r[4])c[r[4]]=(c[r[4]]||0)+1;else none++});return{c,none}}
+function pick(){
+  let a=active();if(!a.length)return null;
+  if(a.length>1)a=a.filter(x=>x[1]!==last);
+  const ws=a.map(x=>{const p=P(x[1]);return p.k>0?1/Math.pow(2,p.k-1):(p.s?4:3)});
+  let r=Math.random()*ws.reduce((s,v)=>s+v,0);
+  for(let i=0;i<a.length;i++){r-=ws[i];if(r<=0)return a[i]}
+  return a[a.length-1];
+}
+function stats(){
+  const all=pool(),n=all.length;let m=0,g=0,u=0,sum=0;
+  for(const x of all){const p=S.p[x[1]]||{k:0,s:0};if(p.k>=S.thr){m++;sum+=S.thr}else if(p.k>0){g++;sum+=p.k}else if(p.s>0)u++}
+  if(!$("st"))return;
+  const f=n?sum/(n*S.thr):0;
+  $("st").textContent="Mastered "+m+" / "+n;
+  $("pc").textContent=Math.round(f*100)+"%";
+  $("rp").style.strokeDashoffset=String(144.5*(1-f));
+  $("dt").textContent="Learning "+g+" · Not yet "+u+" · New "+(n-m-g-u);
+}
+/* ---- modal ---- */
+/* Dialogs that contain a Cancel button (forms, confirmations) do NOT close on outside tap; simple menus still do */
+function modal(html){$("dlgBody").innerHTML=html;$("ov").dataset.sticky=html.indexOf('id="mCancel"')>-1?"1":"";$("ov").classList.remove("hid")}
+function closeModal(){$("ov").classList.add("hid")}
+$("ov").addEventListener("click",e=>{if(e.target===$("ov")&&!$("ov").dataset.sticky)closeModal()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("ov").dataset.sticky)closeModal()});
+function showToast(msg){const t=document.createElement("div");t.className="toast";t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),3200)}
+function menu(title,items){
+  modal((title?'<div class="mtitle">'+esc(title)+'</div>':"")+items.map((it,i)=>'<button class="mitem'+(it.dg?" dg":"")+'" data-mi="'+i+'">'+it.t+'</button>').join(""));
+  $("dlgBody").querySelectorAll("[data-mi]").forEach(b=>b.onclick=()=>{closeModal();items[+b.dataset.mi].f()});
+}
+function confirmType(msg,label,fn){
+  modal('<p>'+msg+' Type <b>confirm</b> to continue.</p><input class="fld" id="mIn" placeholder="confirm" autocomplete="off" autocapitalize="off" spellcheck="false"><div class="row"><button id="mCancel">Cancel</button><button id="mYes" class="no" disabled>'+label+'</button></div>');
+  $("mIn").oninput=()=>{$("mYes").disabled=$("mIn").value.trim().toLowerCase()!=="confirm"};
+  $("mCancel").onclick=closeModal;
+  $("mYes").onclick=()=>{if($("mIn").value.trim().toLowerCase()!=="confirm")return;closeModal();fn()};
+}
+/* ---- tabs ---- */
+function switchTab(name){
+  tab=name;selMode=false;sel.clear();
+  document.querySelectorAll(".tabbtn").forEach(b=>b.classList.toggle("on",b.dataset.tab===name));
+  render();window.scrollTo(0,0);
+}
+function render(){
+  $("sv").classList.toggle("hid",tab!=="study");
+  if(tab==="study")renderStudy();else if(tab==="words")renderWords();else renderSettings();
+}
+/* ================= STUDY ================= */
+function renderStudy(){
+  if(S.deck&&!getSet(S.deck)){S.deck="";S.cat=""}
+  const d=S.deck?getSet(S.deck):null;
+  let cats=[];if(d){const cc=catCounts(d.rows);cats=Object.keys(cc.c).map(k=>[k,cc.c[k]])}
+  if(S.cat&&!cats.some(c=>c[0]===S.cat))S.cat="";
+  $("view").innerHTML=
+    '<div class="stats"><div class="ring"><svg viewBox="0 0 60 60"><circle class="rb" cx="30" cy="30" r="23"/><circle id="rp" class="rf" cx="30" cy="30" r="23" stroke-dasharray="144.5" stroke-dashoffset="144.5"/></svg><span id="pc"></span></div><div class="stxt"><b id="st"></b><small id="dt"></small></div></div>'+
+    '<div id="cardArea"></div>'+
+    '<p class="hint">Hold: reveal · Double-tap: got it · Swipe down: not yet</p>'+
+    '<label class="lbl">Set</label><select id="deckSel"><option value="">All words</option>'+S.d.map(x=>'<option value="'+esc(x.id)+'"'+(x.id===S.deck?" selected":"")+'>'+esc(x.name)+'</option>').join("")+'</select>'+
+    (cats.length?'<label class="lbl">Category</label><select id="catSel"><option value="">All categories</option>'+cats.map(c=>'<option value="'+esc(c[0])+'"'+(c[0]===S.cat?" selected":"")+'>'+esc(c[0])+' ('+c[1]+')</option>').join("")+'</select>':"")+
+    '<label class="lbl">Hide a word after remembering it in a row</label><select id="thrSel"><option value="1">1 time</option><option value="2">2 times</option><option value="3">3 times</option></select>';
+  $("deckSel").onchange=e=>{S.deck=e.target.value;S.cat="";save();last=null;renderStudy()};
+  if($("catSel"))$("catSel").onchange=e=>{S.cat=e.target.value;save();last=null;refreshCard()};
+  $("thrSel").value=S.thr;
+  $("thrSel").onchange=e=>{S.thr=+e.target.value;save();last=null;refreshCard()};
+  refreshCard();
+}
+function refreshCard(){
+  stats();cur=pick();busy=false;
+  const area=$("cardArea");if(!area)return;
+  if(!ALL().length){
+    area.innerHTML='<div class="done"><div style="font-size:44px">🌸</div><h3>No words yet</h3><p>Go to the Words tab to add or import words.</p><button class="big" id="goWords">Go to Words</button></div>';
+    $("goWords").onclick=()=>switchTab("words");return;
+  }
+  if(!cur){
+    const n=pool().length,tot=pool().reduce((t,x)=>t+P(x[1]).s,0);
+    area.innerHTML='<div class="done"><div style="font-size:52px">🎉</div><h2>You mastered all '+n+' '+(n===1?"word":"words")+'!</h2><p class="sub">'+tot+' answers along the way — wonderful work ✨</p><div class="row" style="max-width:330px;margin:16px auto 0"><button class="big" id="again">Review again</button><button id="more">Add more words</button></div></div>';
+    $("again").onclick=()=>{pool().forEach(x=>{P(x[1]).k=0});save();refreshCard()};
+    $("more").onclick=()=>switchTab("words");
+    if(!celeb){celeb=true;confetti();track("completed","Mastered all words")}
+    return;
+  }
+  celeb=false;
+  const w=cur[1],r=cur[2],m=cur[3],e=cur[4],c=cur[5],dn=(getSet(cur[0])||{}).name||"";
+  area.innerHTML='<div class="card" id="card"><button class="spk" id="spk">🔊</button><div class="chip">'+esc(c||dn)+'</div><div class="word">'+esc(w)+'</div><div class="rev">'+(r?'<div class="rd">'+esc(r)+'</div>':"")+(m?'<div class="mn">'+esc(m)+'</div>':"")+(e?'<div class="ex">'+esc(e)+'</div>':"")+'</div></div>'+
+  '<div class="row" style="max-width:330px;margin:0 auto"><button class="no" id="bn">Not yet</button><button class="ok" id="by">Got it</button></div>';
+  $("spk").onclick=()=>{try{const u=new SpeechSynthesisUtterance(r||w);u.lang="ja-JP";speechSynthesis.cancel();speechSynthesis.speak(u)}catch(x){}};
+  $("by").onclick=()=>decide(true);$("bn").onclick=()=>decide(false);
+  gestures($("card"));
+}
+function decide(ok){
+  if(busy||!cur)return;busy=true;
+  const c=$("card");c.classList.remove("show");c.classList.add(ok?"yes":"no");
+  setTimeout(()=>{const p=P(cur[1]);p.s++;p.k=ok?p.k+1:0;last=cur[1];save();if(!played){played=true;track("played","Answered a card")}refreshCard()},260);
+}
+function gestures(card){
+  let sx=null,sy,hold,rev=false,fired=false,lastTap=0,lastEnd=0;
+  card.oncontextmenu=e=>e.preventDefault();
+  card.addEventListener("touchend",e=>{const n=Date.now();if(n-lastEnd<350&&e.cancelable)e.preventDefault();lastEnd=n},{passive:false});
+  card.onpointerdown=e=>{
+    if(busy||e.target.closest(".spk"))return;
+    sx=e.clientX;sy=e.clientY;fired=false;rev=false;
+    try{card.setPointerCapture(e.pointerId)}catch(x){}
+    hold=setTimeout(()=>{rev=true;card.classList.add("show")},350);
+  };
+  card.onpointermove=e=>{
+    if(sx===null||fired)return;
+    const dx=e.clientX-sx,dy=e.clientY-sy;
+    if(!rev&&(Math.abs(dx)>12||Math.abs(dy)>12))clearTimeout(hold);
+    if(dy>100&&Math.abs(dx)<90){fired=true;clearTimeout(hold);sx=null;decide(false)}
+  };
+  card.onpointerup=e=>{
+    if(sx===null)return;clearTimeout(hold);
+    const moved=Math.hypot(e.clientX-sx,e.clientY-sy)>12;sx=null;
+    if(rev){card.classList.remove("show");return}
+    if(fired||moved)return;
+    const n=Date.now();
+    if(n-lastTap<320){lastTap=0;decide(true)}else lastTap=n;
+  };
+  card.onpointercancel=()=>{clearTimeout(hold);card.classList.remove("show");sx=null};
+}
+/* ================= WORDS ================= */
+function renderWords(){
+  const d=wNav.setId?getSet(wNav.setId):null;
+  if(wNav.setId&&!d)wNav.setId=null;
+  d?renderLevel2(d):renderLevel1();
+}
+function selHeader(){
+  return '<div class="whead"><h2 id="selTitle">Select</h2><span class="hbtns"><button class="txtbtn" data-act="selall">All</button><button class="txtbtn" data-act="done">Done</button></span></div>';
+}
+function gripHtml(){return '<span class="grip"><span class="circ"></span></span>'}
+function renderLevel1(){
+  let h=selMode?selHeader():'<div class="whead"><h2>Word sets</h2><button class="ico" data-act="wmenu" aria-label="Menu">•••</button></div>';
+  if(!S.d.length)h+='<p class="sub" style="margin-top:34px">No sets yet. Tap ••• to add a set or import a file.</p>';
+  h+=S.d.map(d=>{
+    const cc=catCounts(d.rows),names=Object.keys(cc.c);
+    const line=d.rows.length+" words"+(names.length?" · "+names.slice(0,3).join(", ")+(names.length>3?"…":""):"");
+    return '<div class="item'+(sel.has(d.id)?" on":"")+'" data-k="'+esc(d.id)+'" data-lp="set" data-open="set">'+(selMode?gripHtml():"")+'<div class="itxt"><b>'+esc(d.name)+'</b><small>'+esc(line)+'</small></div>'+(selMode?"":'<span class="chev">›</span>')+'</div>';
+  }).join("");
+  if(selMode)h+='<div style="height:70px"></div><div class="selbar"><div class="row"><button data-act="bshare" id="bShare">Share</button><button data-act="bdel" id="bDel" class="no">Delete</button></div></div>';
+  $("view").innerHTML=h;updateSelUI();
+}
+function visibleRows(d){
+  return d.rows.map((r,i)=>({r,i})).filter(x=>wCat===null||(x.r[4]||"")===wCat);
+}
+function renderLevel2(d){
+  const cc=catCounts(d.rows);
+  if(wCat!==null&&wCat!==""&&!cc.c[wCat])wCat=null;
+  if(wCat===""&&!cc.none)wCat=null;
+  let h=selMode?selHeader():'<div class="whead"><button class="txtbtn" data-act="back" style="padding-left:0">‹ Sets</button><button class="ico" data-act="wmenu" aria-label="Menu">•••</button></div><h2 class="stitle">'+esc(d.name)+'</h2>';
+  let chips='<button class="cb'+(wCat===null?" on":"")+'" data-act="chip" data-all="1">All ('+d.rows.length+')</button>';
+  Object.keys(cc.c).forEach(k=>{chips+='<button class="cb'+(wCat===k?" on":"")+'" data-act="chip" data-c="'+esc(k)+'" data-lp="cat">'+esc(k)+' ('+cc.c[k]+')</button>'});
+  if(cc.none)chips+='<button class="cb'+(wCat===""?" on":"")+'" data-act="chip" data-c="">No category ('+cc.none+')</button>';
+  h+='<div class="chips">'+chips+'</div>';
+  const rows=visibleRows(d);
+  h+=rows.map(x=>'<div class="item wd'+(sel.has(String(x.i))?" on":"")+'" data-k="'+x.i+'" data-lp="word" data-open="word">'+(selMode?gripHtml():"")+'<div class="itxt"><b>'+esc(x.r[0])+'</b><small>'+esc(x.r[1])+'</small></div></div>').join("")||'<p class="sub" style="margin-top:26px">No words here yet. Tap ••• → Add word.</p>';
+  if(selMode)h+='<div style="height:70px"></div><div class="selbar"><div class="row"><button data-act="bmove" id="bMove">Move</button><button data-act="bdel" id="bDel" class="no">Delete</button></div></div>';
+  const oc=document.querySelector(".chips"),sl=oc?oc.scrollLeft:0;
+  $("view").innerHTML=h;updateSelUI();
+  const nc=document.querySelector(".chips");if(nc)nc.scrollLeft=sl;
+}
+function updateSelUI(){
+  if(!selMode)return;
+  const t=$("selTitle");if(t)t.textContent=sel.size?sel.size+" selected":(wNav.setId?"Select words":"Select sets");
+  ["bShare","bDel","bMove"].forEach(id=>{const b=$(id);if(b)b.disabled=!sel.size});
+}
+function applySel(k,val){
+  if(val)sel.add(k);else sel.delete(k);
+  const el=[...document.querySelectorAll(".item")].find(x=>x.dataset.k===k);
+  if(el)el.classList.toggle("on",val);
+  updateSelUI();
+}
+function enterSelect(){
+  const empty=wNav.setId?!(getSet(wNav.setId)||{rows:[]}).rows.length:!S.d.length;
+  if(empty){showToast("Nothing to select yet");return}
+  selMode=true;sel.clear();renderWords();
+}
+function exitSelect(){selMode=false;sel.clear();renderWords()}
+/* ---- actions ---- */
+function wmenu(){
+  if(wNav.setId)menu("",[{t:"☑️ Select",f:enterSelect},{t:"＋ Add word",f:()=>askWord(wNav.setId,null,wCat||"")}]);
+  else menu("",[{t:"☑️ Select",f:enterSelect},{t:"＋ Add set",f:askNewSet},{t:"📄 Import file",f:()=>$("fx").click()}]);
+}
+function act(a,el){
+  if(a==="wmenu")return wmenu();
+  if(a==="done")return exitSelect();
+  if(a==="back"){wNav.setId=null;wCat=null;selMode=false;sel.clear();return renderWords()}
+  if(a==="selall"){document.querySelectorAll(".item").forEach(x=>{sel.add(x.dataset.k);x.classList.add("on")});return updateSelUI()}
+  if(a==="chip"){wCat=el.hasAttribute("data-all")?null:el.dataset.c;sel.clear();return renderWords()}
+  if(a==="bshare")return shareSets([...sel]);
+  if(a==="bmove")return askMoveWords();
+  if(a==="bdel")return wNav.setId?askDeleteWords():askDeleteSets([...sel]);
+}
+$("view").addEventListener("click",e=>{
+  if(tab!=="words")return;
+  if(lp.fired){lp.fired=false;e.stopPropagation();e.preventDefault();return}
+  const a=e.target.closest("[data-act]");
+  if(a){act(a.dataset.act,a);return}
+  const it=e.target.closest(".item");
+  if(!it)return;
+  if(selMode){if(e.target.closest(".grip"))return;applySel(it.dataset.k,!sel.has(it.dataset.k));return}
+  if(it.dataset.open==="set"){wNav.setId=it.dataset.k;wCat=null;renderWords();window.scrollTo(0,0)}
+  else if(it.dataset.open==="word")askWord(wNav.setId,+it.dataset.k);
+},true);
+/* drag-select from the circle zone */
+$("view").addEventListener("pointerdown",e=>{
+  if(!selMode)return;
+  const g=e.target.closest(".grip");if(!g)return;
+  const it=g.closest(".item"),k=it.dataset.k,val=!sel.has(k);
+  applySel(k,val);dragState={val,last:k};
+  e.preventDefault();
+});
+$("view").addEventListener("pointermove",e=>{
+  if(!dragState)return;
+  const el=document.elementFromPoint(e.clientX,e.clientY),it=el&&el.closest&&el.closest(".item");
+  if(!it||it.dataset.k===dragState.last)return;
+  dragState.last=it.dataset.k;applySel(it.dataset.k,dragState.val);
+});
+const endDrag=()=>{dragState=null};
+$("view").addEventListener("pointerup",endDrag);
+$("view").addEventListener("pointercancel",endDrag);
+/* long-press: set card / word row / category chip */
+$("view").addEventListener("pointerdown",e=>{
+  if(tab!=="words"||selMode)return;
+  const el=e.target.closest("[data-lp]");if(!el)return;
+  lp.fired=false;lp.x=e.clientX;lp.y=e.clientY;clearTimeout(lp.t);
+  lp.t=setTimeout(()=>{
+    lp.t=null;lp.fired=true;
+    const ty=el.dataset.lp;
+    if(ty==="set")setMenu(el.dataset.k);
+    else if(ty==="word")wordMenu(+el.dataset.k);
+    else if(ty==="cat")catMenu(el.dataset.c);
+  },480);
+});
+$("view").addEventListener("pointermove",e=>{if(lp.t&&Math.hypot(e.clientX-lp.x,e.clientY-lp.y)>10){clearTimeout(lp.t);lp.t=null}});
+["pointerup","pointercancel"].forEach(t=>$("view").addEventListener(t,()=>{clearTimeout(lp.t);lp.t=null}));
+["pointerup","pointercancel"].forEach(t=>document.addEventListener(t,()=>{if(lp.fired)setTimeout(()=>{lp.fired=false},300)},true));
+$("view").addEventListener("contextmenu",e=>{if(e.target.closest("[data-lp]"))e.preventDefault()});
+/* menus */
+function setMenu(id){
+  const d=getSet(id);if(!d)return;
+  menu(d.name,[{t:"✎ Rename",f:()=>askRenameSet(id)},{t:"⬆️ Share",f:()=>shareSets([id])},{t:"🗑 Delete",dg:1,f:()=>askDeleteSets([id])}]);
+}
+function wordMenu(ri){
+  const d=getSet(wNav.setId);if(!d||!d.rows[ri])return;
+  menu(d.rows[ri][0],[{t:"✎ Edit",f:()=>askWord(wNav.setId,ri)},{t:"🗑 Delete",dg:1,f:()=>askDeleteOne(ri)}]);
+}
+function catMenu(c){
+  menu(c,[{t:"✎ Edit",f:()=>askRenameCat(c)},{t:"🗑 Delete",dg:1,f:()=>askDeleteCat(c)}]);
+}
+/* set dialogs */
+function askNewSet(){
+  modal('<p>New set</p><input class="fld" id="mIn" placeholder="e.g. N3" autocomplete="off"><div class="row"><button id="mCancel">Cancel</button><button id="mOk" class="ok">Create</button></div>');
+  $("mIn").focus();$("mCancel").onclick=closeModal;
+  $("mOk").onclick=()=>{
+    const nm=$("mIn").value.trim();if(!nm)return;
+    if(!S.d.some(x=>x.name.toLowerCase()===nm.toLowerCase()))S.d.push({id:"u_"+Date.now().toString(36),name:nm,rows:[]});
+    closeModal();save();renderWords();
+  };
+}
+function askRenameSet(id){
+  const d=getSet(id);
+  modal('<p>Rename set</p><input class="fld" id="mIn" value="'+esc(d.name)+'"><div class="row"><button id="mCancel">Cancel</button><button id="mOk" class="ok">Save</button></div>');
+  $("mCancel").onclick=closeModal;
+  $("mOk").onclick=()=>{const v=$("mIn").value.trim();if(!v)return;d.name=v;closeModal();save();renderWords()};
+}
+function askDeleteSets(ids){
+  const ds=ids.map(getSet).filter(Boolean);if(!ds.length)return;
+  const n=ds.reduce((t,d)=>t+d.rows.length,0);
+  const msg=ds.length===1?'Delete "'+esc(ds[0].name)+'" ('+n+' words) and its progress?':'Delete '+ds.length+' sets ('+n+' words) and their progress?';
+  confirmType(msg,"Delete",()=>{
+    S.d=S.d.filter(d=>!ids.includes(d.id));cleanProgress();
+    if(ids.includes(wNav.setId))wNav.setId=null;
+    selMode=false;sel.clear();last=null;save();renderWords();
+  });
+}
+/* word dialogs */
+function catOptions(d,selected){
+  const cats=Object.keys(catCounts(d.rows).c);
+  return '<option value="">(no category)</option>'+cats.map(c=>'<option value="'+esc(c)+'"'+(c===selected?" selected":"")+'>'+esc(c)+'</option>').join("")+'<option value="__new">＋ New category…</option>';
+}
+function askWord(setId,ri,presetCat){
+  const d=getSet(setId);if(!d)return;
+  const row=ri==null?["","","","",presetCat||""]:d.rows[ri];if(!row)return;
+  const edit=ri!=null;
+  modal('<p><b>'+(edit?"Edit word":"Add word to "+esc(d.name))+'</b></p>'+
+    '<input class="fld" id="mW" value="'+esc(row[0])+'" placeholder="Word *  e.g. 猫" autocomplete="off">'+
+    '<input class="fld" id="mR" value="'+esc(row[1])+'" placeholder="Reading *  e.g. ねこ" autocomplete="off">'+
+    '<input class="fld" id="mM" value="'+esc(row[2]||"")+'" placeholder="Meaning (optional)" autocomplete="off">'+
+    '<input class="fld" id="mE" value="'+esc(row[3]||"")+'" placeholder="Example (optional)" autocomplete="off">'+
+    '<label class="lbl" style="margin-top:0">Category</label><select id="mC">'+catOptions(d,row[4]||"")+'</select>'+
+    '<input class="fld hid" id="mNc" placeholder="New category name" autocomplete="off">'+
+    '<div class="msg" id="mMsg"></div><div class="row"><button id="mCancel">Cancel</button><button class="big" id="mOk">'+(edit?"Save":"Add word")+'</button></div>');
+  $("mCancel").onclick=closeModal;
+  $("mC").onchange=()=>{$("mNc").classList.toggle("hid",$("mC").value!=="__new")};
+  $("mOk").onclick=()=>{
+    const w=$("mW").value.trim(),r=$("mR").value.trim(),m=$("mM").value.trim(),e=$("mE").value.trim();
+    let c=$("mC").value;if(c==="__new")c=$("mNc").value.trim();
+    if(!w||!r){$("mMsg").textContent="Please fill in Word and Reading.";return}
+    if(!edit||w!==row[0]){
+      const dup=ALL().find(x=>x[1]===w);
+      if(dup){$("mMsg").textContent='"'+w+'" already exists in "'+((getSet(dup[0])||{}).name||"")+'".';return}
+    }
+    if(edit){
+      if(w!==row[0]&&S.p[row[0]]){S.p[w]=S.p[row[0]];delete S.p[row[0]]}
+      d.rows[ri]=[w,r,m,e,c];
+    }else d.rows.push([w,r,m,e,c]);
+    closeModal();save();last=null;renderWords();
+  };
+}
+function askDeleteOne(ri){
+  const d=getSet(wNav.setId),w=d.rows[ri][0];
+  modal('<p>Delete "'+esc(w)+'"?</p><div class="row"><button id="mCancel">Cancel</button><button id="mYes" class="no">Delete</button></div>');
+  $("mCancel").onclick=closeModal;
+  $("mYes").onclick=()=>{d.rows.splice(ri,1);cleanProgress();closeModal();save();last=null;renderWords()};
+}
+function askDeleteWords(){
+  const d=getSet(wNav.setId),n=sel.size;
+  modal('<p>Delete '+n+' word'+(n===1?"":"s")+'? This can\'t be undone.</p><div class="row"><button id="mCancel">Cancel</button><button id="mYes" class="no">Delete</button></div>');
+  $("mCancel").onclick=closeModal;
+  $("mYes").onclick=()=>{
+    [...sel].map(Number).sort((a,b)=>b-a).forEach(i=>d.rows.splice(i,1));
+    cleanProgress();sel.clear();closeModal();save();last=null;renderWords();
+  };
+}
+function askMoveWords(){
+  const d=getSet(wNav.setId),n=sel.size;
+  modal('<p>Move '+n+' word'+(n===1?"":"s")+' to…</p><select id="mC">'+catOptions(d,"")+'</select><input class="fld hid" id="mNc" placeholder="New category name"><div class="row"><button id="mCancel">Cancel</button><button id="mOk" class="ok">Move</button></div>');
+  $("mC").onchange=()=>{$("mNc").classList.toggle("hid",$("mC").value!=="__new")};
+  $("mCancel").onclick=closeModal;
+  $("mOk").onclick=()=>{
+    let c=$("mC").value;if(c==="__new"){c=$("mNc").value.trim();if(!c)return}
+    sel.forEach(k=>{d.rows[+k][4]=c});
+    sel.clear();closeModal();save();renderWords();
+  };
+}
+/* category dialogs */
+function askRenameCat(c){
+  const d=getSet(wNav.setId);
+  modal('<p>Rename category</p><input class="fld" id="mIn" value="'+esc(c)+'"><div class="row"><button id="mCancel">Cancel</button><button id="mOk" class="ok">Save</button></div>');
+  $("mCancel").onclick=closeModal;
+  $("mOk").onclick=()=>{
+    const v=$("mIn").value.trim();if(!v)return;
+    d.rows.forEach(r=>{if(r[4]===c)r[4]=v});
+    if(wCat===c)wCat=v;closeModal();save();renderWords();
+  };
+}
+function askDeleteCat(c){
+  const d=getSet(wNav.setId);
+  modal('<p>Delete category "'+esc(c)+'"?</p><button class="ok full" id="mKeep">Keep words (remove category only)</button><button class="no full" id="mAll">Delete words too</button><button class="full" id="mCancel">Cancel</button>');
+  $("mCancel").onclick=closeModal;
+  $("mKeep").onclick=()=>{d.rows.forEach(r=>{if(r[4]===c)r[4]=""});if(wCat===c)wCat=null;closeModal();save();renderWords()};
+  $("mAll").onclick=()=>{d.rows=d.rows.filter(r=>r[4]!==c);cleanProgress();if(wCat===c)wCat=null;closeModal();save();last=null;renderWords()};
+}
+/* ---- sharing / export ---- */
+const safeName=s=>String(s||"words").replace(/[\\\/:*?"<>|]/g,"_").trim()||"words";
+function csvEscape(s){s=String(s==null?"":s);if(/[",\n\r]/.test(s))s='"'+s.replace(/"/g,'""')+'"';return s}
+function downloadCSV(name,rows){
+  let csv="Category,Word,Reading,Meaning,Example\r\n";
+  rows.forEach(r=>{csv+=[r[4],r[0],r[1],r[2],r[3]].map(csvEscape).join(",")+"\r\n"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8"}));
+  a.download=safeName(name)+".csv";document.body.appendChild(a);a.click();a.remove();
+}
+function shareSets(ids){
+  const ds=ids.map(getSet).filter(Boolean);if(!ds.length)return;
+  const n=ds.length;
+  modal('<p>Share '+(n===1?'"'+esc(ds[0].name)+'"':n+' sets')+' as…</p>'+
+    '<button class="mitem" id="shX">📊 Excel (.csv)'+(n>1?" · "+n+" files":"")+'</button>'+
+    '<button class="mitem" id="shP">🖨️ PDF</button>'+
+    '<div class="note" style="padding:0 10px 4px">The CSV can be imported back as a set (Words → ••• → Import file).</div>');
+  $("shX").onclick=()=>{closeModal();ds.forEach((d,i)=>setTimeout(()=>downloadCSV(d.name,d.rows),i*450));track("export-csv","Exported CSV")};
+  $("shP").onclick=()=>{closeModal();printPDF(ds.map(d=>({name:d.name,rows:d.rows})));track("export-pdf","Exported PDF")};
+}
+function printPDF(items){
+  let body="";
+  items.forEach((it,idx)=>{
+    const groups={},order=[];
+    it.rows.forEach(r=>{const c=r[4]||"(no category)";if(!groups[c]){groups[c]=[];order.push(c)}groups[c].push(r)});
+    body+='<section'+(idx?' class="pb"':"")+'><h1>'+esc(it.name)+'</h1>';
+    order.forEach(cat=>{
+      body+='<h2>'+esc(cat)+'</h2><div class="pgrid">'+groups[cat].map(r=>'<div class="pcard"><div class="pw">'+esc(r[0])+'</div>'+(r[1]?'<div class="pr">'+esc(r[1])+'</div>':"")+(r[2]?'<div class="pm">'+esc(r[2])+'</div>':"")+(r[3]?'<div class="pe">'+esc(r[3])+'</div>':"")+'</div>').join("")+'</div>';
+    });
+    body+='</section>';
+  });
+  const html='<!DOCTYPE html><html><head><meta charset="utf-8"><title>'+esc(items.length===1?items[0].name:"My Flashcard")+'</title><style>'+
+    'body{font-family:"Zen Maru Gothic","Nunito",system-ui,"Hiragino Maru Gothic ProN",sans-serif;color:#3d3438;margin:24px}'+
+    'h1{color:#e8788f;font-size:22px;margin:0 0 4px}.pb{break-before:page}'+
+    'h2{font-size:14px;color:#9a8e93;border-bottom:1px solid #f0e3e3;padding-bottom:4px;margin-top:22px;break-after:avoid}'+
+    '.pgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:10px}'+
+    '.pcard{border:1px solid #f0e3e3;border-radius:12px;padding:10px 12px;break-inside:avoid}'+
+    '.pw{font-size:20px;font-weight:700}.pr{color:#e8788f;font-size:14px}.pm{font-size:13px;margin-top:2px}.pe{font-size:12px;color:#9a8e93;margin-top:4px}'+
+    '</style></head><body>'+body+'</body></html>';
+  const ifr=document.createElement("iframe");
+  ifr.style.cssText="position:fixed;right:0;bottom:0;width:0;height:0;border:0";
+  document.body.appendChild(ifr);
+  ifr.onload=()=>{
+    try{ifr.contentWindow.focus();ifr.contentWindow.print()}catch(e){}
+    setTimeout(()=>{if(ifr.parentNode)ifr.remove()},60000);
+  };
+  ifr.srcdoc=html;
+}
+/* ================= SETTINGS ================= */
+const THEMES=[["sakura","Sakura","#e8788f"],["matcha","Matcha","#5f9b72"],["lavender","Lavender","#8b7bd8"],["peach","Peach","#f2955f"],["sky","Sky","#5aa9e6"],["mono","Mono","#3d3d3d"]];
+function applyTheme(){try{document.documentElement.setAttribute("data-theme",S.theme||"sakura")}catch(e){}}
+function fillSw(){
+  $("sw").innerHTML=THEMES.map(t=>'<div class="sq"><button data-t="'+t[0]+'" aria-label="'+t[1]+'" class="'+((S.theme||"sakura")===t[0]?"on":"")+'" style="background:'+t[2]+'"></button>'+t[1]+'</div>').join("");
+  $("sw").onclick=e=>{const b=e.target.closest("button");if(!b)return;S.theme=b.dataset.t;save();applyTheme();fillSw()};
+}
+function renderSettings(){
+  $("view").innerHTML=
+    '<h3>Theme</h3><div class="sw" id="sw"></div>'+
+    '<h3>Backup &amp; Restore</h3>'+
+    '<div class="note" style="margin-bottom:6px">A full copy of all your sets and study progress. Use it to keep a safe copy or move to another device.</div>'+
+    '<button class="full" id="bk">⬇️ Backup</button>'+
+    '<button class="full" id="rt">⬆️ Restore</button>'+
+    '<div class="note">To restore: tap Restore and choose a backup file (.json) you saved earlier. Restoring replaces what is in the app now. To add words from a spreadsheet instead, use Words → ••• → Import file.</div>'+
+    '<h3>Help</h3>'+
+    '<a class="btn full" data-goatcounter-click="feedback" href="https://docs.google.com/forms/d/e/1FAIpQLSd1GIy5AcP1K6a0G2gvDicOAr3ARrYDHA6ORUa1Xua5YfXCRQ/viewform?usp=header" target="_blank" rel="noopener">💬 Report a problem / Share an idea</a>'+
+    '<button class="full dng" id="rs" style="margin-top:22px">Reset progress</button>'+
+    '<p class="brand">Made with 🌸 by <a href="https://www.instagram.com/genkonbaa?gwpx=aGJ3ZnphcnNqNmN6&utm_source=qr" target="_blank" rel="noopener">GENKONBAA</a></p>';
+  fillSw();
+  $("bk").onclick=doBackup;
+  $("rt").onclick=()=>{
+    modal('<p>Restore from a backup file? This replaces your current sets and progress.</p><div class="row"><button id="mCancel">Cancel</button><button id="mOk" class="big">Choose file</button></div>');
+    $("mCancel").onclick=closeModal;
+    $("mOk").onclick=()=>{closeModal();$("fi").click()};
+  };
+  $("rs").onclick=()=>confirmType("Reset all progress? Your word sets are kept.","Reset",()=>{S.p={};save();last=null;showToast("Progress reset")});
+}
+function doBackup(){
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:"application/json"}));
+  a.download="myflashcard-backup-"+new Date().toISOString().slice(0,10)+".json";document.body.appendChild(a);a.click();a.remove();
+}
+$("fi").onchange=e=>{
+  const f=e.target.files[0];if(!f)return;const rd=new FileReader();
+  rd.onload=()=>{
+    try{
+      const o=JSON.parse(rd.result);if(!o.p||!o.d)throw 0;
+      S=Object.assign({p:{},thr:2,deck:"",cat:"",d:[],t:0},o);
+      wNav.setId=null;wCat=null;save();applyTheme();last=null;render();showToast("Restored ✓");
+    }catch(x){showToast("That doesn't look like a backup file")}
+  };
+  rd.readAsText(f);e.target.value="";
+};
+/* ---- file import (xlsx/csv) ---- */
+const u16=(b,o)=>b[o]|b[o+1]<<8,u32=(b,o)=>(b[o]|b[o+1]<<8|b[o+2]<<16|b[o+3]<<24)>>>0;
+async function inflate(b){return new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).arrayBuffer())}
+async function unzip(buf){
+  const b=new Uint8Array(buf),td=new TextDecoder(),files={};
+  let e=b.length-22;while(e>=0&&u32(b,e)!==0x06054b50)e--;
+  if(e<0)throw Error("Not a valid .xlsx file");
+  let n=u16(b,e+10),p=u32(b,e+16);
+  while(n--){
+    const m=u16(b,p+10),cs=u32(b,p+20),nl=u16(b,p+28),xl=u16(b,p+30),cl=u16(b,p+32),lo=u32(b,p+42);
+    const name=td.decode(b.subarray(p+46,p+46+nl));
+    const ds=lo+30+u16(b,lo+26)+u16(b,lo+28),raw=b.subarray(ds,ds+cs);
+    files[name]={m,raw};p+=46+nl+xl+cl;
+  }
+  return async nm=>{const f=files[nm];if(!f)return null;return td.decode(f.m===0?f.raw:await inflate(f.raw))};
+}
+const dec=s=>s.replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&apos;/g,"'").replace(/&#(\d+);/g,(_,n)=>String.fromCodePoint(+n)).replace(/&amp;/g,"&");
+const tx=s=>[...s.replace(/<rPh\b[\s\S]*?<\/rPh>/g,"").matchAll(/<t[^>]*>([\s\S]*?)<\/t>/g)].map(m=>dec(m[1])).join("");
+// phonetic guide (furigana) text stored in <rPh>, e.g. カイシャ for 会社
+const phon=s=>[...s.matchAll(/<rPh\b[^>]*>([\s\S]*?)<\/rPh>/g)].map(m=>[...m[1].matchAll(/<t[^>]*>([\s\S]*?)<\/t>/g)].map(x=>dec(x[1])).join("")).join("");
+const toHira=s=>String(s||"").replace(/[\u30a1-\u30f6]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60)).replace(/\s+/g,"");
+const tidy=s=>String(s==null?"":s).replace(/\s+/g," ").trim();
+async function readXlsx(buf){
+  if(typeof DecompressionStream==="undefined")throw Error("This browser can't read .xlsx — save as .csv and import that");
+  const get=await unzip(buf);
+  const ss=await get("xl/sharedStrings.xml"),sh=ss?[...ss.matchAll(/<si[^>]*>([\s\S]*?)<\/si>/g)].map(m=>tx(m[1])):[],shp=ss?[...ss.matchAll(/<si[^>]*>([\s\S]*?)<\/si>/g)].map(m=>phon(m[1])):[];
+  let path="xl/worksheets/sheet1.xml";
+  try{
+    const wb=await get("xl/workbook.xml"),rl=await get("xl/_rels/workbook.xml.rels");
+    const rid=wb.match(/<sheet\b[^>]*r:id="([^"]+)"/)[1];
+    const rt=[...rl.matchAll(/<Relationship\b[^>]*>/g)].map(m=>m[0]).find(t=>t.includes('Id="'+rid+'"')).match(/Target="([^"]+)"/)[1];
+    path=rt.startsWith("/")?rt.slice(1):"xl/"+rt;
+  }catch(e){}
+  const x=await get(path);if(!x)throw Error("Sheet not found");
+  const rows=[];
+  for(const r of x.matchAll(/<row\b[^>]*>([\s\S]*?)<\/row>/g)){
+    const row=[];
+    for(const c of r[1].matchAll(/<c\b([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g)){
+      const at=c[1],body=c[2]||"",ref=(at.match(/\br="([A-Z]+)\d+"/)||[])[1];if(!ref)continue;
+      let ci=0;for(const ch of ref)ci=ci*26+ch.charCodeAt(0)-64;ci--;
+      const t=(at.match(/\bt="(\w+)"/)||[])[1],v=(body.match(/<v>([\s\S]*?)<\/v>/)||[])[1];
+      row[ci]=t==="s"?sh[+v]:t==="inlineStr"?tx(body):v===undefined?"":dec(v);
+      (row.ph=row.ph||[])[ci]=t==="s"?shp[+v]:t==="inlineStr"?phon(body):"";
+    }
+    rows.push(row);
+  }
+  return rows;
+}
+function parseCSV(t){
+  t=t.replace(/^\uFEFF/,"");const d=t.split("\n")[0].includes("\t")?"\t":",",rows=[];let row=[],f="",q=false;
+  for(let i=0;i<t.length;i++){const c=t[i];
+    if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
+    else if(c==='"')q=true;else if(c===d){row.push(f);f=""}
+    else if(c==="\n"||c==="\r"){if(c==="\r"&&t[i+1]==="\n")i++;row.push(f);rows.push(row);row=[];f=""}else f+=c}
+  if(f||row.length){row.push(f);rows.push(row)}return rows;
+}
+const HD={
+  w:/^(word|words|vocab\w*|term|คำ|คำศัพท์|単語|言葉)$/,
+  r:/^(reading|pronunciation|คำอ่าน|อ่าน|読み|よみ|ふりがな)$/,
+  m:/^(meaning|meanings|translation|definition|คำแปล|ความหมาย|แปล|意味)$/,
+  e:/^(example|examples|sentence|ตัวอย่าง|ประโยค|ตัวอย่างประโยค|例文|例)$/,
+  c:/^(category|categories|type|หมวด|หมวดหมู่|カテゴリ|カテゴリー|分類)$/};
+function splitWordReading(v){
+  v=String(v||"").trim();
+  // 会社(かいしゃ) / 会社（かいしゃ） / 会社 カイシャ  -> bracketed or space-separated reading
+  let m=v.match(/^(.*?[\u3400-\u9fff々ヶ].*?)\s*[（(]\s*([\u3040-\u30ffー・]+)\s*[)）]\s*$/);
+  if(m)return [m[1].trim(),m[2]];
+  m=v.match(/^(.*?[\u3400-\u9fff々ヶ])\s+([\u3040-\u30ffー・]+)$/);
+  if(m)return [m[1].trim(),m[2]];
+  // 会社カイシャ -> kanji followed directly by katakana (katakana is almost always a reading here)
+  m=v.match(/^([\u3400-\u9fff々ヶ]+)([\u30a0-\u30ffー・]+)$/);
+  if(m)return [m[1],m[2]];
+  return [v,""];
+}
+function cleanRows(rows){
+  rows=rows.filter(r=>r&&r.some(c=>String(c==null?"":c).trim()));
+  if(!rows.length)return [];
+  const keys=["w","r","m","e","c"],POS=["c","w","r","m","e"],map={};
+  rows[0].forEach((c,j)=>{const t=String(c==null?"":c).trim().toLowerCase().replace(/[:：*]+$/,"").trim();for(const k of keys)if(map[k]===undefined&&HD[k].test(t))map[k]=j});
+  const header=Object.keys(map).length>0,used=new Set(Object.values(map)),ix={};
+  POS.forEach((k,i)=>{ix[k]=map[k]!==undefined?map[k]:(header&&used.has(i)?-1:i)});
+  const seen=new Set(),o=[];
+  rows.slice(header?1:0).forEach(r=>{
+    const g=k=>ix[k]<0?"":String(r[ix[k]]==null?"":r[ix[k]]).trim();
+    const gp=k=>ix[k]<0?"":(r.ph&&r.ph[ix[k]])||"";
+    const sp=splitWordReading(g("w"));
+    const w=tidy(sp[0]);if(!w||seen.has(w))return;seen.add(w);
+    const reading=toHira(tidy(g("r")||sp[1]||gp("w")));
+    o.push([w,reading,tidy(g("m")),tidy(g("e")),tidy(g("c"))]);
+  });
+  return o;
+}
+async function addFile(f){
+  const n=f.name.replace(/\.[^.]+$/,"");
+  try{
+    const rows=cleanRows(/\.xlsx$/i.test(f.name)?await readXlsx(await f.arrayBuffer()):parseCSV(await f.text()));
+    if(!rows.length)throw Error("no words found (need a Word column — headers: Category | Word | Reading | Meaning | Example)");
+    const d={id:"f_"+n,name:n,rows},i=S.d.findIndex(x=>x.id===d.id);
+    if(i>=0)S.d[i]=d;else S.d.push(d);
+    return n+": "+rows.length+" words";
+  }catch(e){return n+": "+e.message}
+}
+async function addFiles(fs){
+  const out=[];for(const f of fs)out.push(await addFile(f));
+  save();last=null;wNav.setId=null;render();showToast(out.join(" · "));track("import-file","Imported a file");
+}
+$("fx").onchange=e=>{addFiles([...e.target.files]);e.target.value=""};
+/* ---- confetti ---- */
+function confetti(){
+  try{const em=["🌸","✨","🎉","💖","⭐"];
+  for(let i=0;i<28;i++){const x=document.createElement("span");x.className="pt";x.textContent=em[i%5];
+    x.style.left=Math.random()*100+"vw";x.style.animationDelay=Math.random()*1.2+"s";x.style.fontSize=14+Math.random()*16+"px";
+    document.body.appendChild(x);setTimeout(()=>x.remove(),4800)}}catch(e){}
+}
+/* ---- tabbar + zoom blocking ---- */
+$("tabbar").addEventListener("click",e=>{const b=e.target.closest("button[data-tab]");if(b)switchTab(b.dataset.tab)});
+["gesturestart","gesturechange","gestureend"].forEach(t=>document.addEventListener(t,e=>e.preventDefault()));
+document.addEventListener("touchmove",e=>{if(e.scale&&e.scale!==1&&e.cancelable)e.preventDefault()},{passive:false});
+document.addEventListener("dblclick",e=>e.preventDefault());
+/* ---- init ---- */
+okL=probeLS();
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+applyTheme();render();setSv();
+readDB(o=>{
+  if(o&&o.p&&o.d&&(o.t||0)>(S.t||0)){
+    S=Object.assign({p:{},thr:2,deck:"",cat:"",d:[],t:0},o);
+    try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+    applyTheme();last=null;render();
+  }
+  setSv();
+});
 </script>
 </body>
 </html>
