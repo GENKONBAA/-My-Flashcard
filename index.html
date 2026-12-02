@@ -1,354 +1,150 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!--
+  © 2026 GENKONBAA. All rights reserved.
+  The code and content of this website are protected by copyright.
+  Copying, modifying, or redistributing them without prior written
+  permission is prohibited.
+-->
+<script data-goatcounter="https://genkonbaa.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>  
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-title" content="My Flashcard">
 <title>My Flashcard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Sarabun:wght@400;600&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+
 <style>
-:root{--bg:#fdf6f1;--card:#fff;--tx:#3d3438;--mu:#9a8e93;--bd:#f0e3e3;--ac:#e8788f;--soft:#ffe3e8;--ok:#5fbfa0;--no:#ef8a8a;--oa:#fff;--sh:0 12px 32px rgba(232,120,143,.18)}
-@media(prefers-color-scheme:dark){:root{--bg:#1f1b1d;--card:#2b2629;--tx:#f5ecef;--mu:#a99ca1;--bd:#3d3538;--ac:#f4a0b3;--soft:#3b2b30;--ok:#6fd0b0;--no:#f29a9a;--oa:#2a1f22;--sh:0 12px 32px rgba(0,0,0,.4)}}
+:root{--bg:#fdf6f1;--card:#fff;--tx:#3d3438;--mu:#9a8e93;--bd:#f0e3e3;--ac:#e8788f;--soft:#ffe3e8;--ok:#5fbfa0;--no:#ef8a8a;--oa:#fff;--sh:0 6px 20px rgba(232,120,143,.12);--fb:"Nunito","Zen Maru Gothic","Sarabun",ui-rounded,"SF Pro Rounded","Hiragino Maru Gothic ProN",system-ui,sans-serif;--fj:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Nunito",system-ui,sans-serif}
+@media(prefers-color-scheme:dark){:root{--bg:#1f1b1d;--card:#2b2629;--tx:#f5ecef;--mu:#a99ca1;--bd:#3d3538;--ac:#f4a0b3;--soft:#3b2b30;--ok:#6fd0b0;--no:#f29a9a;--oa:#2a1f22;--sh:0 6px 20px rgba(0,0,0,.35)}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 ui-rounded,"SF Pro Rounded","Hiragino Maru Gothic ProN",system-ui,"Noto Sans Thai",sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 var(--fb);padding:env(safe-area-inset-top) 0 0}
 html,body{touch-action:manipulation;-webkit-text-size-adjust:100%}
-.w{max-width:480px;margin:0 auto;padding:16px}
-header{display:flex;justify-content:space-between;align-items:center}
-h1{font-size:22px;margin:0;color:var(--ac)}
-.sv{font-size:11px;color:var(--mu)}.sv.bad{color:var(--no);font-weight:600}
-.stat{display:flex;justify-content:space-between;font-size:14px;color:var(--mu);margin-top:12px}
-.bar{height:8px;background:var(--bd);border-radius:4px;margin:6px 0;overflow:hidden}
-.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ac),var(--ok));border-radius:4px;transition:width .3s}
+.w{max-width:480px;margin:0 auto;padding:16px;padding-bottom:96px}
+header.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+h1{font-size:22px;margin:0;color:var(--ac);font-weight:800;letter-spacing:.01em}
+h2{font-size:20px;margin:0;font-weight:800}
+h3{font-size:13px;margin:20px 0 6px;color:var(--mu);font-weight:700;letter-spacing:.03em}
+.sv{font-size:11px;color:var(--mu)}.sv.bad{color:var(--no);font-weight:700}
 .sub{font-size:12px;color:var(--mu);text-align:center}
-.card{position:relative;width:min(84vw,330px);aspect-ratio:3/4;margin:18px auto 10px;background:var(--card);border-radius:28px;box-shadow:var(--sh);padding:22px 18px;display:flex;flex-direction:column;align-items:center;text-align:center;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab}
-.chip{font-size:11px;color:var(--ac);background:var(--soft);padding:2px 10px;border-radius:20px}
-.word{font-size:52px;font-weight:700;line-height:1.2;margin:auto 0 12px;word-break:break-all}
-.rev{opacity:0;transition:opacity .15s;margin-bottom:auto;min-height:150px}
+.hid{display:none!important}
+/* stats */
+.stats{display:flex;align-items:center;gap:14px;margin-top:10px}
+.ring{position:relative;width:60px;height:60px;flex:none}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:6}
+.ring .rb{stroke:var(--bd)}.ring .rf{stroke:var(--ac);stroke-linecap:round;transition:stroke-dashoffset .35s}
+.ring span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:var(--ac)}
+.stxt b{display:block;font-size:16px;font-weight:800}
+.stxt small{color:var(--mu);font-size:12px}
+/* card */
+.card{position:relative;width:min(84vw,330px);aspect-ratio:3/4;margin:16px auto 12px;background:var(--card);border:1px solid var(--bd);border-radius:24px;box-shadow:var(--sh);padding:22px 18px;display:flex;flex-direction:column;align-items:center;text-align:center;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab}
+.chip{font-size:11px;font-weight:700;color:var(--ac);background:var(--soft);padding:3px 12px;border-radius:20px;max-width:70%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.word{font-family:var(--fj);font-size:52px;font-weight:700;line-height:1.2;margin:auto 0 12px;word-break:break-all}
+.rev{opacity:0;transition:opacity .15s;margin-bottom:auto;min-height:150px;width:100%}
 .card.show .rev{opacity:1}
-.rd{font-size:26px;color:var(--ac)}.mn{font-size:22px;margin-top:4px}.ex{font-size:16px;color:var(--mu);margin-top:10px}
+.rd{font-family:var(--fj);font-size:24px;color:var(--ac);font-weight:500}.mn{font-size:20px;margin-top:4px;font-weight:600}
+.ex{font-family:var(--fj);font-size:14px;color:var(--mu);margin-top:12px;background:var(--bg);border-radius:14px;padding:8px 12px}
 .spk{position:absolute;top:10px;right:10px;background:none;border:0;font-size:20px;padding:6px;cursor:pointer}
 .card.yes{animation:pop .26s forwards}.card.no{animation:drop .26s forwards}
 @keyframes pop{50%{transform:scale(1.05);box-shadow:0 0 0 6px var(--ok)}to{transform:scale(.9);opacity:0}}
 @keyframes drop{to{transform:translateY(90px);opacity:0;box-shadow:0 0 0 6px var(--no)}}
-.hint{text-align:center;font-size:12px;color:var(--mu);margin:0 0 10px}
+.hint{text-align:center;font-size:12px;color:var(--mu);margin:0 0 6px}
 button,.btn{font:inherit;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:14px;padding:10px 14px;cursor:pointer;text-decoration:none;display:inline-block;text-align:center}
 .row{display:flex;gap:10px}.row>*{flex:1}
-.ok{background:var(--ok);border-color:var(--ok);color:var(--oa)}.no{background:var(--no);border-color:var(--no);color:var(--oa)}
-.big{background:var(--ac);border-color:var(--ac);color:var(--oa);font-weight:600}
-.set{margin-top:26px;font-size:14px}.set h3{font-size:14px;margin:18px 0 6px;color:var(--mu)}
-select{font:inherit;padding:8px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);width:100%}
-.dz{border:2px dashed var(--bd);border-radius:18px;padding:18px;text-align:center;color:var(--mu);margin:8px 0}.dz.on{border-color:var(--ac);background:var(--soft)}
-.dr{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--bd)}.dr button{padding:4px 10px}
-.msg{font-size:13px;margin-top:6px;color:var(--ac)}
-.hid{display:none!important}
-.ov{position:fixed;inset:0;background:rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;padding:20px}
-.dlg{background:var(--card);border-radius:20px;padding:20px;width:100%;max-width:340px}.dlg input{width:100%;font:inherit;padding:10px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);margin:8px 0 12px}
-.done{text-align:center;padding:40px 10px}
-html[data-theme=matcha]{--bg:#f3f7f1;--ac:#5f9b72;--soft:#e0efe3;--bd:#e0e9de;--sh:0 12px 32px rgba(95,155,114,.18)}
-html[data-theme=lavender]{--bg:#f6f4fc;--ac:#8b7bd8;--soft:#e9e4fa;--bd:#e6e1f4;--sh:0 12px 32px rgba(139,123,216,.2)}
-html[data-theme=peach]{--bg:#fff5ee;--ac:#f2955f;--soft:#ffe4d1;--bd:#f3e3d6;--sh:0 12px 32px rgba(242,149,95,.2)}
-html[data-theme=sky]{--bg:#f0f7fd;--ac:#5aa9e6;--soft:#dcecfa;--bd:#dde9f3;--sh:0 12px 32px rgba(90,169,230,.2)}
-html[data-theme=mono]{--bg:#f5f5f5;--ac:#2b2b2b;--soft:#e6e6e6;--bd:#e2e2e2;--sh:0 12px 32px rgba(0,0,0,.1)}
-@media(prefers-color-scheme:dark){
-html[data-theme=matcha]{--bg:#181d19;--ac:#8fcfa3;--soft:#26332a;--bd:#344038;--sh:0 12px 32px rgba(0,0,0,.4)}
-html[data-theme=lavender]{--bg:#1b1a22;--ac:#b4a7f0;--soft:#2c2a3d;--bd:#3a3850;--sh:0 12px 32px rgba(0,0,0,.4)}
-html[data-theme=peach]{--bg:#201a17;--ac:#f7b184;--soft:#3a2c24;--bd:#433630;--sh:0 12px 32px rgba(0,0,0,.4)}
-html[data-theme=sky]{--bg:#161c22;--ac:#86c1f0;--soft:#22313e;--bd:#2f3d4a;--sh:0 12px 32px rgba(0,0,0,.4)}
-html[data-theme=mono]{--bg:#141414;--ac:#e8e8e8;--soft:#2a2a2a;--bd:#363636;--oa:#141414;--sh:0 12px 32px rgba(0,0,0,.5)}}
-.cfg{margin-top:22px;border-top:1px solid var(--bd)}
-.cfg summary{cursor:pointer;color:var(--ac);font-weight:600;padding:14px 0;list-style:none}.cfg summary::-webkit-details-marker{display:none}
-.cfg[open] summary{padding-bottom:4px}
+.ok{background:var(--ok);border-color:var(--ok);color:var(--oa);font-weight:700}.no{background:var(--no);border-color:var(--no);color:var(--oa);font-weight:700}
+.big{background:var(--ac);border-color:var(--ac);color:var(--oa);font-weight:700}
 .full{display:block;width:100%;margin-top:8px}
 .dng{color:var(--no);border-color:var(--no);background:transparent}
+select,input.fld{font:inherit;padding:10px;border-radius:12px;border:1px solid var(--bd);background:var(--card);color:var(--tx);width:100%}
+.lbl{display:block;font-size:12px;color:var(--mu);margin:12px 0 4px;font-weight:700}
+.msg{font-size:13px;margin-top:6px;color:var(--ac)}
+.done{text-align:center;padding:30px 10px}
+/* overlay / dialog */
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;padding:20px;z-index:30}
+.dlg{background:var(--card);border-radius:22px;padding:18px;width:100%;max-width:340px;max-height:82vh;overflow:auto}
+.dlg p{margin:0 0 10px}
+.dlg input.fld,.dlg select{background:var(--bg);margin:0 0 10px}
+.mitem{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;background:none;border-radius:12px;padding:13px 10px;font-weight:600}
+.mitem:active{background:var(--soft)}
+.mitem.dg{color:var(--no)}
+.mtitle{font-size:13px;color:var(--mu);font-weight:700;padding:2px 10px 6px}
+/* words */
+.whead{display:flex;align-items:center;justify-content:space-between;min-height:44px;margin-top:6px}
+.hbtns{display:flex;gap:4px}
+.ico{background:none;border:0;padding:6px 10px;font-size:20px;color:var(--mu);letter-spacing:1px;font-weight:800}
+.txtbtn{background:none;border:0;padding:8px 10px;color:var(--ac);font-weight:700}
+.stitle{margin:2px 0 10px}
+.item{position:relative;display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:14px;margin-bottom:10px;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.item .itxt{flex:1;min-width:0}
+.item b{display:block;font-size:16px;font-weight:800}
+.item small{display:block;color:var(--mu);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chev{color:var(--mu);font-size:22px;line-height:1}
+.item.wd{border-radius:14px;padding:10px 14px;margin-bottom:8px;font-family:var(--fj)}
+.item.wd .itxt{display:flex;justify-content:space-between;gap:10px}
+.item.wd b{font-size:17px}.item.wd small{display:inline;font-size:13px;flex:none}
+.grip{align-self:stretch;display:flex;align-items:center;justify-content:center;width:46px;margin:-14px 0 -14px -14px;touch-action:none;flex:none}
+.item.wd .grip{margin:-10px 0 -10px -14px}
+.circ{width:22px;height:22px;border-radius:50%;border:2px solid var(--bd);background:var(--card);transition:background .1s,border-color .1s;position:relative}
+.item.on .circ{background:var(--ac);border-color:var(--ac)}
+.item.on .circ::after{content:"";position:absolute;left:6px;top:2px;width:5px;height:10px;border:solid var(--oa);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.item.on{border-color:var(--ac);background:var(--soft)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;margin-bottom:4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.chips::-webkit-scrollbar{display:none}
+.cb{flex:none;font-size:13px;font-weight:700;padding:7px 14px;border-radius:20px;background:var(--card);border:1px solid var(--bd);color:var(--mu);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.cb.on{background:var(--soft);color:var(--ac);border-color:var(--ac)}
+.selbar{position:fixed;left:0;right:0;bottom:calc(60px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--bd);padding:10px 16px;z-index:15;box-shadow:0 -6px 16px rgba(0,0,0,.06)}
+.selbar .row{max-width:448px;margin:0 auto}
+.selbar button:disabled{opacity:.4}
+/* settings */
+.brand{text-align:center;font-size:12px;color:var(--mu);margin:28px 0 6px;letter-spacing:.06em}
+.brand a{color:var(--ac);font-weight:800;letter-spacing:.12em;text-decoration:none}
+.note{font-size:12px;color:var(--mu);margin:4px 2px 0;line-height:1.5}
 .sw{display:flex;flex-wrap:wrap;gap:14px 16px}.sq{text-align:center;font-size:12px;color:var(--mu)}
 .sq button{width:44px;height:44px;border-radius:50%;padding:0;border:3px solid var(--bd);display:block;margin:0 auto 4px}.sq button.on{border-color:var(--tx)}
 .pt{position:fixed;top:-30px;pointer-events:none;z-index:9;animation:fall 3.2s linear forwards}
 @keyframes fall{to{transform:translateY(112vh) rotate(380deg)}}
+/* tabbar */
+.tabbar{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom);z-index:6}
+.tabbtn{flex:1;background:none;border:0;border-radius:0;padding:9px 4px 7px;font-size:11px;font-weight:700;color:var(--mu);display:flex;flex-direction:column;align-items:center;gap:2px}
+.tabbtn .ic{font-size:20px}
+.tabbtn.on{color:var(--ac)}
+.toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:13px;z-index:40;max-width:86vw;text-align:center}
+html[data-theme=matcha]{--bg:#f3f7f1;--ac:#5f9b72;--soft:#e0efe3;--bd:#e0e9de;--sh:0 6px 20px rgba(95,155,114,.14)}
+html[data-theme=lavender]{--bg:#f6f4fc;--ac:#8b7bd8;--soft:#e9e4fa;--bd:#e6e1f4;--sh:0 6px 20px rgba(139,123,216,.15)}
+html[data-theme=peach]{--bg:#fff5ee;--ac:#f2955f;--soft:#ffe4d1;--bd:#f3e3d6;--sh:0 6px 20px rgba(242,149,95,.15)}
+html[data-theme=sky]{--bg:#f0f7fd;--ac:#5aa9e6;--soft:#dcecfa;--bd:#dde9f3;--sh:0 6px 20px rgba(90,169,230,.15)}
+html[data-theme=mono]{--bg:#f5f5f5;--ac:#2b2b2b;--soft:#e6e6e6;--bd:#e2e2e2;--sh:0 6px 20px rgba(0,0,0,.08)}
+@media(prefers-color-scheme:dark){
+html[data-theme=matcha]{--bg:#181d19;--ac:#8fcfa3;--soft:#26332a;--bd:#344038;--sh:0 6px 20px rgba(0,0,0,.35)}
+html[data-theme=lavender]{--bg:#1b1a22;--ac:#b4a7f0;--soft:#2c2a3d;--bd:#3a3850;--sh:0 6px 20px rgba(0,0,0,.35)}
+html[data-theme=peach]{--bg:#201a17;--ac:#f7b184;--soft:#3a2c24;--bd:#433630;--sh:0 6px 20px rgba(0,0,0,.35)}
+html[data-theme=sky]{--bg:#161c22;--ac:#86c1f0;--soft:#22313e;--bd:#2f3d4a;--sh:0 6px 20px rgba(0,0,0,.35)}
+html[data-theme=mono]{--bg:#141414;--ac:#e8e8e8;--soft:#2a2a2a;--bd:#363636;--oa:#141414;--sh:0 6px 20px rgba(0,0,0,.45)}}
 </style>
 </head>
 <body>
 <div class="w">
-  <header><h1>My Flashcard</h1><span id="sv" class="sv"></span></header>
-  <div class="stat"><span id="st"></span><span id="pc"></span></div>
-  <div class="bar"><i id="pb"></i></div>
-  <div class="sub" id="dt"></div>
-  <div id="main"></div>
-  <p class="hint">Hold: reveal · Double-tap: got it · Swipe down: not yet</p>
-  <section class="set">
-    <h3>Play</h3>
-    <select id="dk"></select>
-    <select id="ck" class="hid" style="margin-top:8px"></select>
-    <h3>Hide a word after remembering it in a row</h3>
-    <select id="thr"><option value="1">1 time</option><option value="2">2 times</option><option value="3">3 times</option></select>
-    <h3>Word sets</h3>
-    <div id="dl"></div>
-    <div class="dz" id="dz">Drop .xlsx / .csv files here<br><small>Columns: Word | Reading | Meaning | Example | Category (optional)</small><br><br><button class="big" id="pk">Choose files</button></div>
-    <input type="file" id="fx" accept=".xlsx,.csv,.tsv,.txt" multiple class="hid">
-    <div class="msg" id="am"></div>
-    <details class="cfg"><summary>⚙️ Settings</summary>
-      <h3>Theme</h3>
-      <div class="sw" id="sw"></div>
-      <h3>Backup &amp; support</h3>
-      <button class="full" id="ex">Export</button>
-      <button class="full" id="im">Import</button>
-      <a class="btn full" href="https://docs.google.com/forms/d/e/1FAIpQLSd1GIy5AcP1K6a0G2gvDicOAr3ARrYDHA6ORUa1Xua5YfXCRQ/viewform?usp=header" target="_blank" rel="noopener">💬 Send feedback</a>
-      <button class="full dng" id="rs" style="margin-top:22px">Reset progress</button>
-      <input type="file" id="fi" accept=".json" class="hid">
-      <p class="brand">Made with 🌸 by <b>GENNLAB TEAM</b></p>
-    </details>
-  </section>
+  <header class="top"><h1>My Flashcard</h1><span id="sv" class="sv"></span></header>
+  <div id="view"></div>
 </div>
-<div class="ov hid" id="ov"><div class="dlg"><p id="dm"></p><input id="di" placeholder="confirm" autocomplete="off" autocapitalize="off" spellcheck="false"><div class="row"><button id="dc">Cancel</button><button id="dd" class="no" disabled>Delete</button></div></div></div>
-<script>
-const STARTER=[["請求書","せいきゅうしょ","ใบเรียกเก็บเงิน / ใบแจ้งหนี้","","買い物"],["金額","きんがく","จำนวนเงิน","","買い物"],["代金","だいきん","เงินค่าสินค้า","","買い物"],["損をする","そんをする","ขาดทุน / เสียเปรียบ","","買い物"],["小銭","こぜに","เงินเหรียญ / เงินย่อย","","買い物"],["貯金","ちょきん","เงินออม / การเก็บเงิน","毎月、少しずつ貯金しています","銀行"],["借金","しゃっきん","หนี้ / การยืมเงิน","借金は早く返したほうがいいです","銀行"],["口座","こうざ","บัญชีธนาคาร","日本で銀行口座を作りました。","銀行"],["通帳","つうちょう","สมุดธนาคาร","通帳をなくしてしまいました","銀行"],["判子","はんこ","ตราประทับ","口座を作るとき、判子が必要です。","銀行"],["渋滞","じゅうたい","รถติด","高速道路が渋滞しています","交通"],["乗り継ぎ","のりつぎ","ต่อรถ ต่อเรือ ต่อเครื่อง","東京で電車を乗り継ぎます","交通"],["経由","けいゆ","(รถ)ผ่าน","このバスは名古屋経由東京行きです","交通"],["直行便","ちょっこうびん","(บิน)ตรง","直行便のほうが楽です","交通"],["片道","かたみち","ขาไปอย่างเดียว","東京まで片道いくらですか。","移動"],["鉄道","てつどう","รถไฟ / ระบบรถไฟ","日本の鉄道はとても便利です","移動"],["快速","かいそく","รถไฟด่วน","この電車は快速です","移動"],["座席","ざせき","ที่นั่ง","指定席を予約しました。","移動"],["衣服","いふく","เสื้อผ้า","衣服を整理する","衣服"],["服装","ふくそう","การแต่งกาย / สไตล์การแต่งตัว","服装に気をつけてください","衣服"],["紳士服","しんしふく","เสื้อผ้าผู้ชาย","紳士服店では新作スーツが並んでいる。","衣服"],["婦人服","ふじんふく","เสื้อผ้าผู้หญิง","婦人服売り場には流行の服が多い。","衣服"],["襟","えり","ปกเสื้อ","シャツのえりを直す","衣服"],["袖","そで","แขนเสื้อ","袖が長いです","衣服"],["模様","もよう","ลวดลาย / แบบ","カーテンには花の模様がある。","衣服"],["柄","がら","ลาย / ดีไซน์","シャツの柄が目立つ。","衣服"],["地味","じみ","เรียบ ๆ ไม่โดดเด่น","地味な色が好きです。","衣服"],["派手","はで","ฉูดฉาด โดดเด่น","派手な服を着る。","衣服"],["布","ぬの","ผ้า (ทั่วไป)","この布はとても柔らかいです。","衣服"],["生地","きじ","เนื้อผ้า / วัสดุผ้า","このシャツは生地がしっかりしています。","衣服"],["木綿","もめん","ผ้าฝ้าย","夏は木綿の服が一番涼しいです。","衣服"],["裁縫","さいほう","การตัดเย็บ","母は裁縫が得意です。","衣服"],["縫う","ぬう","เย็บ","取れたボタンを自分で縫いました。","衣服"],["針","はり","เข็ม","針に糸を通すのが難しいです","衣服"],["博物館","はくぶつかん","พิพิธภัณฑ์","週末に博物館で歴史を学んだ。","町・建物・住宅"],["植物園","しょくぶつえん","สวนพฤกษศาสตร์","植物園で珍しい花を見た。","町・建物・住宅"],["体育館","たいいくかん","โรงยิม","","町・建物・住宅"],["商店街","しょうてんがい","ถนนร้านค้า","商店街はいつもにぎやかだ。","町・建物・住宅"],["住宅街","じゅうたくがい","ย่านที่อยู่อาศัย","住宅街は静かで住みやすい。","町・建物・住宅"],["お墓","おはか","หลุมศพ","祖父のお墓参りに行った。","町・建物・住宅"],["パトカー","パトカー","รถสายตรวจ","夜中にパトカーの音が聞こえた","町・建物・住宅"],["掲示板","けいじばん","กระดานประกาศ","学校の掲示板に試験の結果が出た。","町・建物・住宅"],["地域","ちいき","พื้นที่ / ภูมิภาค","この地域はとても静かだ。","町・建物・住宅"],["設備","せつび","สิ่งอำนวยความสะดวก / ระบบอุปกรณ์","このジムは設備が整っている。","町・建物・住宅"],["居間","いま","ห้องนั่งเล่น","家族は居間でテレビを見ている。","家"],["寝室","しんしつ","ห้องนอน","寝室でぐっすり寝た。","家"],["戸棚","とだな","ตู้","戸棚に皿をしまう。","家"],["蛍光灯","けいこうとう","หลอดไฟฟลูออเรสเซนต์","蛍光灯が切れた。","家"],["話題","わだい","หัวข้อสนทนา / เรื่องที่พูดถึง","昨日のニュースがみんなの話題になっています。","会社・仕事"],["命令","めいれい","คำสั่ง","上司の命令で残業しました。","会社・仕事"],["契約","けいやく","สัญญา","会社と正式に契約しました。","会社・仕事"],["能率","のうりつ","ประสิทธิภาพในการทำงาน","この方法は仕事の能率を上げます。","会社・仕事"],["手間","てま","ความยุ่งยาก / ใช้เวลาแรงงาน","この料理は手間がかかります。","会社・仕事"],["順調","じゅんちょう","ราบรื่น / เป็นไปด้วยดี","仕事は順調に進んでいます。","会社・仕事"],["競争","きょうそう","การแข่งขัน","その会社は激しい競争の中で成長しました。","会社・仕事"],["商売","しょうばい","การค้าขาย / ธุรกิจ","父は小さな店で商売をしています。","会社・仕事"],["稼ぐ","かせぐ","หาเงิน / ทำเงิน","日本でお金を稼ぎたいです。","会社・仕事"],["儲かる","もうかる","ได้กำไร","この店はとても儲かっています。","会社・仕事"],["規則","きそく","กฎ / ระเบียบ","学校の規則を守らなければなりません。","会社・仕事"],["公務員","こうむいん","ข้าราชการ / พนักงานรัฐ","彼は公務員として働いています。","産業"],["役人","やくにん","เจ้าหน้าที่รัฐ","その役人は市民の質問に答えました。","産業"],["国会","こっかい","รัฐสภาญี่ปุ่น","国会で新しい法律が議論されています。","産業"],["政府","せいふ","รัฐบาล","政府は新しい政策を発表しました。","産業"],["政治","せいじ","การเมือง","彼は政治に興味があります。","産業"],["知事","ちじ","ผู้ว่าราชการจังหวัด","知事は災害について会見しました。","産業"],["選挙","せんきょ","การเลือกตั้ง","来月、市長選挙があります。","産業"],["法律","ほうりつ","กฎหมาย","法律を守ることが大切です。","産業"],["義務","ぎむ","หน้าที่","税金を払うのは国民の義務です。","産業"],["権利","けんり","สิทธิ","誰でも教育を受ける権利があります。","産業"],["経済","けいざい","เศรษฐกิจ","日本の経済は大きいです。","産業"],["都市","とし","เมืองใหญ่","東京は大きな都市です。","産業"],["地方","ちほう","ภูมิภาค / ต่างจังหวัด","彼は地方の町で育ちました。","産業"],["警官","けいかん","ตำรวจ","警官が道を案内してくれました。","産業"],["刑事","けいじ","ตำรวจสืบสวน","刑事が事件を調べています。","産業"],["事件","じけん","คดี / เหตุการณ์อาชญากรรม","その事件はニュースになりました。","産業"],["事実","じじつ","ข้อเท็จจริง","それは事実ではありません。","産業"],["情報","じょうほう","ข้อมูล / สารสนเทศ","インターネットで情報を集めます。","産業"],["世間","せけん","สังคม / ผู้คนทั่วไป","そのニュースは世間で話題になりました。","産業"],["災害地","さいがいち","พื้นที่ประสบภัยพิบัติ","災害地に支援物資が送られました。","産業"],["失業者","しつぎょうしゃ","ผู้ว่างงาน","政府は失業者を支援しています。","産業"],["人手","ひとで","กำลังคน / แรงงาน","この店は人手が足りません。","産業"],["普及","ふきゅう","การแพร่หลาย / การใช้อย่างกว้างขวาง","スマートフォンが世界中に普及しました。","産業"],["体操","たいそう","ยิมนาสติก / การบริหารร่างกาย","毎朝、公園で体操をします。","スポーツ・芸術"],["陸上競技","りくじょうきょうぎ","กรีฑา","彼は陸上競技の選手です。","スポーツ・芸術"],["柔道","じゅうどう","ยูโด","兄は学校で柔道を習っています。","スポーツ・芸術"],["剣道","けんどう","เคนโด","日本では剣道が人気です。","スポーツ・芸術"],["競技会","きょうぎかい","การแข่งขัน","来週、大きな競技会があります。","スポーツ・芸術"],["記録","きろく","สถิติ / บันทึก","彼は新しい記録を作りました。","スポーツ・芸術"],["美術","びじゅつ","ศิลปะ","私は美術が好きです。","趣味"],["演劇","えんげき","ละครเวที","大学で演劇を勉強しています。","趣味"],["芸術","げいじゅつ","ศิลปะ","彼は芸術に興味があります。","趣味"],["演奏会","えんそうかい","คอนเสิร์ต / การแสดงดนตรี","昨日、演奏会に行きました。","趣味"],["踊る","おどる","เต้น / รำ","祭りでみんな踊りました。","趣味"],["劇場","げきじょう","โรงละคร","その劇場はとても大きいです。","趣味"],["展覧会","てんらんかい","นิทรรศการ","美術館で展覧会があります。","趣味"],["語学","ごがく","ภาษา","彼は語学を勉強しています。","趣味"],["書道","しょどう","การเขียนพู่กัน","日本の伝統である書道を習っています。","趣味"],["歌舞伎","かぶき","คาบูกิ","観光客が歌舞伎を見に来ます。","趣味"],["植物","しょくぶつ","พืช","庭にいろいろな植物があります。","趣味"],["職人","しょくにん","ช่างฝีมือ","その職人は腕がいいです。","趣味"],["画家","がか","จิตรกร","彼は有名な画家です。","趣味"],["作家","さっか","นักเขียน","その作家は小説を書いています。","趣味"],["俳優","はいゆう","นักแสดง","彼は人気の俳優です。","趣味"],["暮らす","くらす","ใช้ชีวิต / อาศัยอยู่","彼は東京で暮らしています。","生活・学校"],["支度","したく","การเตรียมตัว","出かける支度をしています。","生活・学校"],["留守番","るすばん","เฝ้าบ้าน","弟が家で留守番をしています。","生活・学校"],["ぐっすり寝る","ぐっすりねる","นอนหลับสนิท","昨日はぐっすり寝ました。","生活・学校"],["目が覚める","めがさめる","ตื่นนอน","朝6時に目が覚めました。","生活・学校"],["箒","ほうき","ไม้กวาด","箒で部屋を掃きます。","生活・学校"],["雑巾","ぞうきん","ผ้าถูพื้น","雑巾で机を拭きます。","生活・学校"],["乾かす","かわかす","ตากให้แห้ง","洗濯物を外で乾かします。","生活・学校"],["ほっとする","ほっとする","โล่งใจ","試験が終わってほっとしました。","生活・学校"],["教育","きょういく","การศึกษา","教育はとても大切です。","勉強"],["科目","かもく","วิชาเรียน","好きな科目は数学です。","勉強"],["成績","せいせき","ผลการเรียน","彼の成績はとてもいいです。","勉強"],["教授","きょうじゅ","ศาสตราจารย์","教授が研究を説明しました。","勉強"],["講義","こうぎ","การบรรยาย","大学で講義を受けます。","勉強"],["指導","しどう","การสอน / ชี้แนะ","先生が学生を指導します。","勉強"],["教わる","おそわる","เรียนจาก / ถูกสอน","先生に日本語を教わりました。","勉強"],["過去","かこ","อดีต","過去の出来事を思い出しました。","勉強"],["身長","しんちょう","ส่วนสูง","彼の身長は180センチです。","健康"],["心臓","しんぞう","หัวใจ","心臓の検査(けんさ)を受けました。","健康"],["胃","い","กระเพาะ","胃が痛いです。","健康"],["肌","はだ","ผิว","肌がとてもきれいです。","健康"],["血液","けつえき","เลือด","血液の検査をしました。","健康"],["消化","しょうか","การย่อย","食べ物がよく消化されます。","健康"],["呼吸","こきゅう","การหายใจ","深く呼吸してください。","健康"],["睡眠","すいみん","การนอน","十分な睡眠が必要です。","健康"],["休養","きゅうよう","การพักผ่อน","今日は休養を取ります。","健康"],["涙","なみだ","น้ำตา","映画を見て涙が出ました。","健康"],["怠い","だるい","เพลีย / อ่อนล้า","今日は体が怠いです。","健康"],["めまいがする","めまいがする","เวียนหัว","立ったらめまいがしました。","健康"],["頭痛","ずつう","ปวดหัว","今日は頭痛があります。","健康"],["腹痛","ふくつう","ปวดท้อง","腹痛で学校を休みました。","健康"],["骨折","こっせつ","กระดูกหัก","彼は足を骨折しました。","健康"],["痺れる","しびれる","ชา","長く座って足が痺れました。","健康"],["小児科","しょうにか","หมอเด็ก","子供を小児科に連れて行きました。","病院"],["整形外科","せいけいげか","หมอกระดูก","整形外科で診てもらいました。","病院"],["耳鼻科","じびか","หูคอจมูก","風邪で耳鼻科に行きました。","病院"],["眼科","がんか","หมอตา","目が痛いので眼科に行きます。","病院"],["皮膚科","ひふか","ผิวหนัง","皮膚科で薬をもらいました。","病院"],["診察券","しんさつけん","บัตรโรงพยาบาล","受付で診察券を出してください。","病院"],["看護師","かんごし","พยาบาล","看護師が注射をしました。","病院"],["検査","けんさ","การตรวจ","血液検査を受けました。","病院"],["治療","ちりょう","การรักษา","医者が治療を始めました。","病院"],["注射","ちゅうしゃ","ฉีดยา","注射を打ちました。","病院"],["看病","かんびょう","ดูแลคนป่วย","母が病気の父を看病しました。","病院"],["薬が効く","くすりがきく","ยามีผล","この薬はよく効きます。","病院"],["塗り","ぬり","ทายา","薬を塗りました。","病院"],["湿布を貼る","しっぷをはる","แปะยาบรรเทาปวด","腰に湿布を貼りました。","病院"],["性質","せいしつ","นิสัย / คุณสมบัติ","彼の性質はとても優しいです。","人間関係"],["人柄","ひとがら","บุคลิก / ลักษณะนิสัย","彼の人柄が好きです。","人間関係"],["印象","いんしょう","ความประทับใจ","彼はいい印象を与えました。","人間関係"],["朗らかな人","ほがらかなひと","คนร่าเริง","彼は朗らかな人です。","人間関係"],["利口な人","りこうなひと","คนฉลาด","彼は利口な人です。","人間関係"],["素直な人","すなおなひと","คนซื่อตรง","彼女は素直な人です。","人間関係"],["正直","しょうじき","ซื่อสัตย์","彼は正直な人です。","人間関係"],["上品な人","じょうひんなひと","คนสุภาพ","彼女は上品な人です。","人間関係"],["下品な人","げひんなひと","คนหยาบคาย","下品な人は嫌われます。","人間関係"],["活動的な人","かつどうてきなひと","คนแอคทีฟ","彼は活動的な人です。","人間関係"],["社交的な人","しゃこうてきなひと","คนเข้าสังคมเก่ง","彼女は社交的な人です。","人間関係"],["勝手な人","かってなひと","คนเอาแต่ใจ","勝手な人は困ります。","人間関係"],["乱暴な","らんぼうな","หยาบ / รุนแรง","乱暴な言い方はよくないです。","人間関係"],["のんきな人","のんきなひと","คนสบายๆ","彼はのんきな人です。","人間関係"],["おとなしい","おとなしい","เงียบ / สุภาพ","彼はおとなしい人です。","人間関係"],["才能","さいのう","พรสวรรค์","彼には音楽の才能があります。","人間関係"],["能力","のうりょく","ความสามารถ","彼は高い能力を持っています。","人間関係"],["ベテラン","ベテラン","ผู้มีประสบการณ์","彼はベテランの社員です。","人間関係"],["親しい","したしい","สนิท","彼とは親しい関係です。","人間関係"],["親友","しんゆう","เพื่อนสนิท","彼は私の親友です。","人間関係"],["親戚","しんせき","ญาติ","親戚が集まりました。","人間関係"],["他人","たにん","คนอื่น","他人の問題です。","人間関係"],["知人","ちじん","คนรู้จัก","彼は私の知人です。","人間関係"],["交際","こうさい","คบหาดูใจ","二人は長く交際しています。","人間関係"],["愛する","あいする","รัก (แบบลึกซึ้ง จริงจัง)","家族を愛しています。","気持ち"],["離婚","りこん","หย่า / การหย่าร้าง","彼らは去年離婚した。","気持ち"],["態度","たいど","ท่าที / ทัศนคติที่แสดงออก","彼の態度が悪い。","気持ち"],["行動","こうどう","การกระทำ / พฤติกรรม","言葉より行動が大事だ。","気持ち"],["感情","かんじょう","อารมณ์ / ความรู้สึก","感情をコントロールする。","気持ち"],["表情","ひょうじょう","สีหน้า","彼女の表情が明るい。","気持ち"],["言葉遣い","ことばづかい","การใช้คำพูด / สำนวนการพูด","丁寧な言葉遣いを心がける。","気持ち"],["礼儀","れいぎ","มารยาท","礼儀を守りなさい。","気持ち"],["苦しい","くるしい","ทรมาน / ลำบาก / หายใจไม่ออก","息が苦しい。","気持ち"],["不運","ふうん","โชคร้าย / ดวงไม่ดี","今日は不運な一日だった。","気持ち"],["感動","かんどう","ความประทับใจลึกซึ้ง / ซาบซึ้ง","その映画に感動した。","気持ち"],["感謝","かんしゃ","ความขอบคุณ / ความรู้สึกขอบคุณ","両親に感謝しています","気持ち"],["のんびりする","のんびりする","ทำอะไรสบาย ๆ / ผ่อนคลาย / ชิล ๆ","休みの日は家でのんびりする。","気持ち"]];
-const KEY="myflashcard_v1",$=id=>document.getElementById(id);
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-let S=null,okL=false,okD=false,cur=null,last=null,busy=false,celeb=false;
-try{const t=localStorage.getItem(KEY);if(t)S=JSON.parse(t)}catch(e){}
-if(!S){
-  S={p:{},thr:2,deck:"",d:[{id:"starter",name:"N2 Starter",rows:STARTER}],t:0};
-  try{const o=JSON.parse(localStorage.getItem("n2cards_v1")||"null");if(o){S.p=o.p||{};S.thr=o.thr||2;if(o.c&&o.c.length)S.d.push({id:"my-words",name:"My words",rows:o.c.map(x=>[x[1],x[2],x[3],x[4],x[0]])})}}catch(e){}
-}
-/* ---- storage: localStorage + IndexedDB ---- */
-function probeLS(){try{localStorage.setItem("_t","1");localStorage.removeItem("_t");return true}catch(e){return false}}
-function openDB(cb){try{const r=indexedDB.open("n2db",1);r.onupgradeneeded=()=>r.result.createObjectStore("k");r.onsuccess=()=>{okD=true;cb(r.result)};r.onerror=()=>cb(null);r.onblocked=()=>cb(null)}catch(e){cb(null)}}
-function writeDB(t){openDB(db=>{if(!db)return;try{db.transaction("k","readwrite").objectStore("k").put(t,KEY)}catch(e){okD=false}})}
-function readDB(cb){openDB(db=>{if(!db)return cb(null);try{const q=db.transaction("k").objectStore("k").get(KEY);q.onsuccess=()=>{try{cb(q.result?JSON.parse(q.result):null)}catch(e){cb(null)}};q.onerror=()=>cb(null)}catch(e){cb(null)}})}
-function save(){
-  S.t=Date.now();const t=JSON.stringify(S);
-  try{localStorage.setItem(KEY,t);okL=localStorage.getItem(KEY)===t}catch(e){okL=false}
-  writeDB(t);setTimeout(setSv,300);
-}
-function setSv(){const e=$("sv"),ok=okL||okD;e.textContent=ok?"💾 Auto-saved":"⚠️ Can't save here — use Export, or open via a web link";e.className="sv"+(ok?"":" bad")}
-/* ---- data ---- */
-function ALL(){const seen=new Set(),o=[];S.d.forEach(d=>d.rows.forEach(r=>{if(!seen.has(r[0])){seen.add(r[0]);o.push([d.id,...r])}}));return o}
-const P=w=>S.p[w]||(S.p[w]={k:0,s:0});
-const pool=()=>ALL().filter(x=>(!S.deck||x[0]===S.deck)&&(!S.cat||x[5]===S.cat));
-const active=()=>pool().filter(x=>P(x[1]).k<S.thr);
-function pick(){
-  let a=active();if(!a.length)return null;
-  if(a.length>1)a=a.filter(x=>x[1]!==last);
-  const ws=a.map(x=>{const p=P(x[1]);return p.k>0?1/Math.pow(2,p.k-1):(p.s?4:3)});
-  let r=Math.random()*ws.reduce((s,v)=>s+v,0);
-  for(let i=0;i<a.length;i++){r-=ws[i];if(r<=0)return a[i]}
-  return a[a.length-1];
-}
-function stats(){
-  const all=pool(),n=all.length;let m=0,g=0,u=0,sum=0;
-  for(const x of all){const p=S.p[x[1]]||{k:0,s:0};if(p.k>=S.thr){m++;sum+=S.thr}else if(p.k>0){g++;sum+=p.k}else if(p.s>0)u++}
-  $("st").textContent="Mastered "+m+" / "+n;
-  $("pc").textContent=n?Math.round(sum/(n*S.thr)*100)+"%":"";
-  $("pb").style.width=(n?sum/(n*S.thr)*100:0)+"%";
-  $("dt").textContent="Learning "+g+" · Not yet "+u+" · New "+(n-m-g-u);
-}
-/* ---- card ---- */
-function render(){
-  stats();cur=pick();busy=false;
-  if(!ALL().length){
-    $("main").innerHTML='<div class="done"><div style="font-size:44px">🌸</div><h3>No words yet</h3><p>Add an .xlsx file below to get started.</p></div>';return;
-  }
-  if(!cur){
-    const n=pool().length,tot=pool().reduce((t,x)=>t+P(x[1]).s,0);
-    $("main").innerHTML=`<div class="done"><div style="font-size:52px">🎉</div><h2>You mastered all ${n} ${n===1?"word":"words"}!</h2><p class="sub">${tot} answers along the way — wonderful work ✨</p><div class="row" style="max-width:330px;margin:16px auto 0"><button class="big" id="again">Review again</button><button id="more">Add more words</button></div></div>`;
-    $("again").onclick=()=>{pool().forEach(x=>{P(x[1]).k=0});save();render()};
-    $("more").onclick=()=>{try{$("dz").scrollIntoView({behavior:"smooth"})}catch(x){}};
-    if(!celeb){celeb=true;confetti()}
-    return;
-  }
-  celeb=false;
-  const [,w,r,m,e,c]=cur,dn=(S.d.find(d=>d.id===cur[0])||{}).name||"";
-  $("main").innerHTML=`<div class="card" id="card"><button class="spk" id="spk">🔊</button><div class="chip">${esc(c||dn)}</div><div class="word">${esc(w)}</div><div class="rev"><div class="rd">${esc(r)}</div><div class="mn">${esc(m)}</div>${e?`<div class="ex">${esc(e)}</div>`:""}</div></div>
-  <div class="row" style="max-width:330px;margin:0 auto"><button class="no" id="bn">Not yet</button><button class="ok" id="by">Got it</button></div>`;
-  $("spk").onclick=()=>{try{const u=new SpeechSynthesisUtterance(r||w);u.lang="ja-JP";speechSynthesis.cancel();speechSynthesis.speak(u)}catch(x){}};
-  $("by").onclick=()=>decide(true);$("bn").onclick=()=>decide(false);
-  gestures($("card"));
-}
-function decide(ok){
-  if(busy||!cur)return;busy=true;
-  const c=$("card");c.classList.remove("show");c.classList.add(ok?"yes":"no");
-  setTimeout(()=>{const p=P(cur[1]);p.s++;p.k=ok?p.k+1:0;last=cur[1];save();render()},260);
-}
-function gestures(card){
-  let sx=null,sy,hold,rev=false,fired=false,lastTap=0;
-  card.oncontextmenu=e=>e.preventDefault();
-  let lastEnd=0;
-  card.addEventListener("touchend",e=>{const n=Date.now();if(n-lastEnd<350&&e.cancelable)e.preventDefault();lastEnd=n},{passive:false});
-  card.onpointerdown=e=>{
-    if(busy||e.target.closest(".spk"))return;
-    sx=e.clientX;sy=e.clientY;fired=false;rev=false;
-    try{card.setPointerCapture(e.pointerId)}catch(x){}
-    hold=setTimeout(()=>{rev=true;card.classList.add("show")},350);
-  };
-  card.onpointermove=e=>{
-    if(sx===null||fired)return;
-    const dx=e.clientX-sx,dy=e.clientY-sy;
-    if(!rev&&(Math.abs(dx)>12||Math.abs(dy)>12))clearTimeout(hold);
-    if(dy>70&&Math.abs(dx)<90){fired=true;clearTimeout(hold);sx=null;decide(false)}
-  };
-  card.onpointerup=e=>{
-    if(sx===null)return;clearTimeout(hold);
-    const moved=Math.hypot(e.clientX-sx,e.clientY-sy)>12;sx=null;
-    if(rev){card.classList.remove("show");return}
-    if(fired||moved)return;
-    const n=Date.now();
-    if(n-lastTap<320){lastTap=0;decide(true)}else lastTap=n;
-  };
-  card.onpointercancel=()=>{clearTimeout(hold);card.classList.remove("show");sx=null};
-}
-/* ---- word sets ---- */
-function fillDecks(){
-  if(S.deck&&!S.d.some(d=>d.id===S.deck))S.deck="";
-  $("dk").innerHTML='<option value="">All sets</option>'+S.d.map(d=>`<option value="${esc(d.id)}">${esc(d.name)}</option>`).join("");
-  $("dk").value=S.deck;
-  $("dl").innerHTML=S.d.map((d,i)=>`<div class="dr"><span>${esc(d.name)} · ${d.rows.length} words</span><button data-i="${i}">🗑</button></div>`).join("")||'<div class="sub">No sets yet</div>';
-  fillCats();applyTheme();fillSw();
-}
-function fillCats(){
-  const cnt={};ALL().filter(x=>!S.deck||x[0]===S.deck).forEach(x=>{if(x[5])cnt[x[5]]=(cnt[x[5]]||0)+1});
-  const ks=Object.keys(cnt),ck=$("ck");
-  if(ks.length<2||(S.cat&&!cnt[S.cat]))S.cat="";
-  if(ks.length<2){ck.classList.add("hid");return}
-  ck.innerHTML='<option value="">All categories</option>'+ks.map(k=>`<option value="${esc(k)}">${esc(k)} (${cnt[k]})</option>`).join("");
-  ck.value=S.cat||"";ck.classList.remove("hid");
-}
-let delI=-1,dlg="del";
-$("dl").onclick=e=>{
-  const b=e.target.closest&&e.target.closest("button");if(!b)return;
-  dlg="del";$("dd").textContent="Delete";delI=+b.dataset.i;const d=S.d[delI];
-  $("dm").textContent='Delete "'+d.name+'" ('+d.rows.length+' words) and its progress? Type [confirm] to continue.';
-  $("di").value="";$("dd").disabled=true;$("ov").classList.remove("hid");
-};
-$("di").oninput=()=>{$("dd").disabled=$("di").value.trim().toLowerCase()!=="confirm"};
-$("dc").onclick=()=>$("ov").classList.add("hid");
-$("dd").onclick=()=>{
-  if($("di").value.trim().toLowerCase()!=="confirm")return;
-  if(dlg==="reset"){S.p={};$("ov").classList.add("hid");save();last=null;render();return}
-  if(delI<0)return;
-  S.d.splice(delI,1);delI=-1;
-  const keep=new Set(ALL().map(x=>x[1]));for(const w in S.p)if(!keep.has(w))delete S.p[w];
-  $("ov").classList.add("hid");save();fillDecks();last=null;render();
-};
-$("dk").onchange=e=>{S.deck=e.target.value;S.cat="";fillCats();save();last=null;render()};
-$("ck").onchange=e=>{S.cat=e.target.value;save();last=null;render()};
-$("thr").onchange=e=>{S.thr=+e.target.value;save();render()};
-/* ---- file import ---- */
-const u16=(b,o)=>b[o]|b[o+1]<<8,u32=(b,o)=>(b[o]|b[o+1]<<8|b[o+2]<<16|b[o+3]<<24)>>>0;
-async function inflate(b){return new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).arrayBuffer())}
-async function unzip(buf){
-  const b=new Uint8Array(buf),td=new TextDecoder(),files={};
-  let e=b.length-22;while(e>=0&&u32(b,e)!==0x06054b50)e--;
-  if(e<0)throw Error("Not a valid .xlsx file");
-  let n=u16(b,e+10),p=u32(b,e+16);
-  while(n--){
-    const m=u16(b,p+10),cs=u32(b,p+20),nl=u16(b,p+28),xl=u16(b,p+30),cl=u16(b,p+32),lo=u32(b,p+42);
-    const name=td.decode(b.subarray(p+46,p+46+nl));
-    const ds=lo+30+u16(b,lo+26)+u16(b,lo+28),raw=b.subarray(ds,ds+cs);
-    files[name]={m,raw};p+=46+nl+xl+cl;
-  }
-  return async nm=>{const f=files[nm];if(!f)return null;return td.decode(f.m===0?f.raw:await inflate(f.raw))};
-}
-const dec=s=>s.replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&apos;/g,"'").replace(/&#(\d+);/g,(_,n)=>String.fromCodePoint(+n)).replace(/&amp;/g,"&");
-const tx=s=>[...s.matchAll(/<t[^>]*>([\s\S]*?)<\/t>/g)].map(m=>dec(m[1])).join("");
-async function readXlsx(buf){
-  if(typeof DecompressionStream==="undefined")throw Error("This browser can't read .xlsx — save as .csv and import that");
-  const get=await unzip(buf);
-  const ss=await get("xl/sharedStrings.xml"),sh=ss?[...ss.matchAll(/<si[^>]*>([\s\S]*?)<\/si>/g)].map(m=>tx(m[1])):[];
-  let path="xl/worksheets/sheet1.xml";
-  try{
-    const wb=await get("xl/workbook.xml"),rl=await get("xl/_rels/workbook.xml.rels");
-    const rid=wb.match(/<sheet\b[^>]*r:id="([^"]+)"/)[1];
-    const rt=[...rl.matchAll(/<Relationship\b[^>]*>/g)].map(m=>m[0]).find(t=>t.includes('Id="'+rid+'"')).match(/Target="([^"]+)"/)[1];
-    path=rt.startsWith("/")?rt.slice(1):"xl/"+rt;
-  }catch(e){}
-  const x=await get(path);if(!x)throw Error("Sheet not found");
-  const rows=[];
-  for(const r of x.matchAll(/<row\b[^>]*>([\s\S]*?)<\/row>/g)){
-    const row=[];
-    for(const c of r[1].matchAll(/<c\b([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g)){
-      const at=c[1],body=c[2]||"",ref=(at.match(/\br="([A-Z]+)\d+"/)||[])[1];if(!ref)continue;
-      let ci=0;for(const ch of ref)ci=ci*26+ch.charCodeAt(0)-64;ci--;
-      const t=(at.match(/\bt="(\w+)"/)||[])[1],v=(body.match(/<v>([\s\S]*?)<\/v>/)||[])[1];
-      row[ci]=t==="s"?sh[+v]:t==="inlineStr"?tx(body):v===undefined?"":dec(v);
-    }
-    rows.push(row);
-  }
-  return rows;
-}
-function parseCSV(t){
-  t=t.replace(/^\uFEFF/,"");const d=t.split("\n")[0].includes("\t")?"\t":",",rows=[];let row=[],f="",q=false;
-  for(let i=0;i<t.length;i++){const c=t[i];
-    if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
-    else if(c==='"')q=true;else if(c===d){row.push(f);f=""}
-    else if(c==="\n"||c==="\r"){if(c==="\r"&&t[i+1]==="\n")i++;row.push(f);rows.push(row);row=[];f=""}else f+=c}
-  if(f||row.length){row.push(f);rows.push(row)}return rows;
-}
-function cleanRows(rows){
-  const seen=new Set(),o=[];
-  rows.forEach((r,i)=>{
-    const a=[0,1,2,3,4].map(j=>String(r[j]==null?"":r[j]).trim());
-    if(i===0&&/^(word|words|vocab\w*|คำ|คำศัพท์|単語|言葉)$/i.test(a[0]))return;
-    if(!a[0]||!a[2]||seen.has(a[0]))return;seen.add(a[0]);o.push(a);
-  });
-  return o;
-}
-async function addFile(f){
-  const n=f.name.replace(/\.[^.]+$/,"");
-  try{
-    const rows=cleanRows(/\.xlsx$/i.test(f.name)?await readXlsx(await f.arrayBuffer()):parseCSV(await f.text()));
-    if(!rows.length)throw Error("no words found (need Word + Meaning columns)");
-    const d={id:"f_"+n,name:n,rows},i=S.d.findIndex(x=>x.id===d.id);
-    if(i>=0)S.d[i]=d;else S.d.push(d);
-    return n+": "+rows.length+" words";
-  }catch(e){return n+": "+e.message}
-}
-async function addFiles(fs){
-  const out=[];for(const f of fs)out.push(await addFile(f));
-  save();fillDecks();last=null;render();$("am").textContent=out.join(" · ");
-}
-$("pk").onclick=()=>$("fx").click();
-$("fx").onchange=e=>{addFiles([...e.target.files]);e.target.value=""};
-const dz=$("dz");
-dz.ondragover=e=>{e.preventDefault();dz.classList.add("on")};
-dz.ondragleave=()=>dz.classList.remove("on");
-dz.ondrop=e=>{e.preventDefault();dz.classList.remove("on");addFiles([...e.dataTransfer.files])};
-/* ---- backup ---- */
-$("ex").onclick=()=>{
-  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:"application/json"}));
-  a.download="myflashcard-backup-"+new Date().toISOString().slice(0,10)+".json";a.click();
-};
-$("im").onclick=()=>$("fi").click();
-$("fi").onchange=e=>{
-  const f=e.target.files[0];if(!f)return;const rd=new FileReader();
-  rd.onload=()=>{try{const o=JSON.parse(rd.result);if(!o.p||!o.d)throw 0;S=Object.assign({p:{},thr:2,deck:"",d:[],t:0},o);save();fillDecks();$("thr").value=S.thr;render();alert("Imported")}catch(x){alert("Invalid backup file")}};
-  rd.readAsText(f);e.target.value="";
-};
-$("rs").onclick=()=>{dlg="reset";$("dm").textContent="Reset all progress? Your word sets are kept. Type [confirm] to continue.";$("dd").textContent="Reset";$("di").value="";$("dd").disabled=true;$("ov").classList.remove("hid")};
-/* ---- theme & confetti ---- */
-const THEMES=[["sakura","Sakura","#e8788f"],["matcha","Matcha","#5f9b72"],["lavender","Lavender","#8b7bd8"],["peach","Peach","#f2955f"],["sky","Sky","#5aa9e6"],["mono","Mono","#3d3d3d"]];
-function applyTheme(){try{document.documentElement.setAttribute("data-theme",S.theme||"sakura")}catch(e){}}
-function fillSw(){$("sw").innerHTML=THEMES.map(t=>`<div class="sq"><button data-t="${t[0]}" aria-label="${t[1]}" class="${(S.theme||"sakura")===t[0]?"on":""}" style="background:${t[2]}"></button>${t[1]}</div>`).join("")}
-$("sw").onclick=e=>{const b=e.target.closest&&e.target.closest("button");if(!b)return;S.theme=b.dataset.t;save();applyTheme();fillSw()};
-function confetti(){
-  try{const em=["🌸","✨","🎉","💖","⭐"];
-  for(let i=0;i<28;i++){const x=document.createElement("span");x.className="pt";x.textContent=em[i%5];
-    x.style.left=Math.random()*100+"vw";x.style.animationDelay=Math.random()*1.2+"s";x.style.fontSize=14+Math.random()*16+"px";
-    document.body.appendChild(x);setTimeout(()=>x.remove(),4800)}}catch(e){}
-}
-/* ---- block every kind of zoom ---- */
-["gesturestart","gesturechange","gestureend"].forEach(t=>document.addEventListener(t,e=>e.preventDefault()));
-document.addEventListener("touchmove",e=>{if(e.scale&&e.scale!==1&&e.cancelable)e.preventDefault()},{passive:false});
-document.addEventListener("dblclick",e=>e.preventDefault());
-/* ---- init ---- */
-okL=probeLS();
-try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
-$("thr").value=S.thr;fillDecks();setSv();render();
-readDB(o=>{
-  if(o&&o.p&&o.d&&(o.t||0)>(S.t||0)){
-    S=Object.assign({p:{},thr:2,deck:"",d:[],t:0},o);
-    try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
-    $("thr").value=S.thr;fillDecks();last=null;render();
-  }
-  setSv();
-});
+<nav class="tabbar" id="tabbar">
+  <button class="tabbtn on" data-tab="study"><span class="ic">📘</span>Study</button>
+  <button class="tabbtn" data-tab="words"><span class="ic">🗂️</span>Words</button>
+  <button class="tabbtn" data-tab="settings"><span class="ic">⚙️</span>Settings</button>
+</nav>
+<input type="file" id="fx" accept=".xlsx,.csv,.tsv,.txt" multiple class="hid">
+<input type="file" id="fi" accept=".json" class="hid">
+<div class="ov hid" id="ov"><div class="dlg" id="dlgBody"></div></div>
+<script>(()=>{const be=[["\u8CAF\u91D1","\u3061\u3087\u304D\u3093","savings","\u8C5A\u304C\u6BCE\u65E5\u3001\u8CAF\u91D1\u7BB1\u306B\u3061\u3087\u304D\u3093\u3068\u5165\u308C\u307E\u3059\u3002","\u9280\u884C"],["\u53E3\u5EA7","\u3053\u3046\u3056","bank account","\u30AB\u30A8\u30EB\u304C\u53E3\u5EA7\u3092\u4F5C\u3063\u3066\u3001\u5927\u559C\u3073\u3067\u3059\u3002","\u9280\u884C"],["\u5224\u5B50","\u306F\u3093\u3053","personal seal (hanko)","\u53E3\u5EA7\u3092\u4F5C\u308B\u3068\u304D\u3001\u5224\u5B50\u304C\u5FC5\u8981\u3067\u3059\u3002","\u9280\u884C"],["\u895F","\u3048\u308A","collar","\u895F\u306B\u3001\u30E9\u30FC\u30E1\u30F3\u306E\u6C41\u304C\u3064\u3044\u3066\u3057\u307E\u3044\u307E\u3057\u305F\u3002","\u8863\u670D"],["\u8896","\u305D\u3067","sleeve","\u8896\u304C\u9577\u3044\u3067\u3059","\u8863\u670D"],["\u91DD","\u306F\u308A","needle","\u91DD\u306B\u7CF8\u3092\u901A\u3059\u306E\u304C\u96E3\u3057\u3044\u3067\u3059","\u8863\u670D"],["\u6E0B\u6EDE","\u3058\u3085\u3046\u305F\u3044","traffic jam","\u9AD8\u901F\u9053\u8DEF\u304C\u6E0B\u6EDE\u3057\u3066\u3044\u307E\u3059\u3002","\u4EA4\u901A"],["\u9244\u9053","\u3066\u3064\u3069\u3046","railway","\u65E5\u672C\u306E\u9244\u9053\u306F\u3068\u3066\u3082\u4FBF\u5229\u3067\u3059\u3002","\u4EA4\u901A"],["\u7247\u9053","\u304B\u305F\u307F\u3061","one-way trip","\u6771\u4EAC\u307E\u3067\u7247\u9053\u3044\u304F\u3089\u3067\u3059\u304B\u3002","\u4EA4\u901A"],["\u5EA7\u5E2D","\u3056\u305B\u304D","seat","\u6307\u5B9A\u5E2D\u3092\u4E88\u7D04\u3057\u307E\u3057\u305F\u3002","\u4EA4\u901A"],["\u4E57\u308A\u7D99\u304E","\u306E\u308A\u3064\u304E","transfer (changing trains/buses)","\u6771\u4EAC\u3067\u96FB\u8ECA\u3092\u4E57\u308A\u7D99\u304E\u307E\u3059","\u4EA4\u901A"]],T="myflashcard_v1",o=e=>document.getElementById(e);let ae=!1;function O(e,t){try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:e,title:t,event:!0})}catch{}}const f=e=>String(e==null?"":e).replace(/[&<>"]/g,t=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[t]);let l=null,z=!1,V=!1,I=null,E=null,F=!1,Z=!1,M="study",h={setId:null},b=null,S=!1,v=new Set,A=null;const w={t:null,x:0,y:0,fired:!1};try{const e=localStorage.getItem(T);e&&(l=JSON.parse(e))}catch{}if(!l){l={p:{},thr:2,deck:"",cat:"",d:[{id:"starter",name:"N2 Starter",rows:be}],t:0};try{const e=JSON.parse(localStorage.getItem("n2cards_v1")||"null");e&&(l.p=e.p||{},l.thr=e.thr||2,e.c&&e.c.length&&l.d.push({id:"my-words",name:"My words",rows:e.c.map(t=>[t[1],t[2],t[3],t[4],t[0]])}))}catch{}}l.cat===void 0&&(l.cat="");function ge(){try{return localStorage.setItem("_t","1"),localStorage.removeItem("_t"),!0}catch{return!1}}function oe(e){try{const t=indexedDB.open("n2db",1);t.onupgradeneeded=()=>t.result.createObjectStore("k"),t.onsuccess=()=>{V=!0,e(t.result)},t.onerror=()=>e(null),t.onblocked=()=>e(null)}catch{e(null)}}function we(e){oe(t=>{if(t)try{t.transaction("k","readwrite").objectStore("k").put(e,T)}catch{V=!1}})}function ke(e){oe(t=>{if(!t)return e(null);try{const n=t.transaction("k").objectStore("k").get(T);n.onsuccess=()=>{try{e(n.result?JSON.parse(n.result):null)}catch{e(null)}},n.onerror=()=>e(null)}catch{e(null)}})}function g(){l.t=Date.now();const e=JSON.stringify(l);try{localStorage.setItem(T,e),z=localStorage.getItem(T)===e}catch{z=!1}we(e),setTimeout(Q,300)}function Q(){const e=o("sv"),t=z||V;e.textContent=t?"\u{1F4BE} Auto-saved":"\u26A0\uFE0F Can't save here \u2014 use Backup, or open via a web link",e.classList.toggle("bad",!t)}function q(){const e=new Set,t=[];return l.d.forEach(n=>n.rows.forEach(a=>{e.has(a[0])||(e.add(a[0]),t.push([n.id,...a]))})),t}const y=e=>l.d.find(t=>t.id===e),R=e=>l.p[e]||(l.p[e]={k:0,s:0}),j=()=>q().filter(e=>(!l.deck||e[0]===l.deck)&&(!l.cat||e[5]===l.cat)),ye=()=>j().filter(e=>R(e[1]).k<l.thr);function X(){const e=new Set(q().map(t=>t[1]));for(const t in l.p)e.has(t)||delete l.p[t]}function U(e){const t={};let n=0;return e.forEach(a=>{a[4]?t[a[4]]=(t[a[4]]||0)+1:n++}),{c:t,none:n}}function Se(){let e=ye();if(!e.length)return null;e.length>1&&(e=e.filter(a=>a[1]!==E));const t=e.map(a=>{const s=R(a[1]);return s.k>0?1/Math.pow(2,s.k-1):s.s?4:3});let n=Math.random()*t.reduce((a,s)=>a+s,0);for(let a=0;a<e.length;a++)if(n-=t[a],n<=0)return e[a];return e[e.length-1]}function xe(){const e=j(),t=e.length;let n=0,a=0,s=0,d=0;for(const u of e){const r=l.p[u[1]]||{k:0,s:0};r.k>=l.thr?(n++,d+=l.thr):r.k>0?(a++,d+=r.k):r.s>0&&s++}if(!o("st"))return;const c=t?d/(t*l.thr):0;o("st").textContent="Mastered "+n+" / "+t,o("pc").textContent=Math.round(c*100)+"%",o("rp").style.strokeDashoffset=String(144.5*(1-c)),o("dt").textContent="Learning "+a+" \xB7 Not yet "+s+" \xB7 New "+(t-n-a-s)}function L(e){o("dlgBody").innerHTML=e,o("ov").dataset.sticky=e.indexOf('id="mCancel"')>-1?"1":"",o("ov").classList.remove("hid")}function m(){o("ov").classList.add("hid")}o("ov").addEventListener("click",e=>{e.target===o("ov")&&!o("ov").dataset.sticky&&m()}),document.addEventListener("keydown",e=>{e.key==="Escape"&&!o("ov").dataset.sticky&&m()});function _(e){const t=document.createElement("div");t.className="toast",t.textContent=e,document.body.appendChild(t),setTimeout(()=>t.remove(),3200)}function W(e,t){L((e?'<div class="mtitle">'+f(e)+"</div>":"")+t.map((n,a)=>'<button class="mitem'+(n.dg?" dg":"")+'" data-mi="'+a+'">'+n.t+"</button>").join("")),o("dlgBody").querySelectorAll("[data-mi]").forEach(n=>n.onclick=()=>{m(),t[+n.dataset.mi].f()})}function se(e,t,n){L("<p>"+e+' Type <b>confirm</b> to continue.</p><input class="fld" id="mIn" placeholder="confirm" autocomplete="off" autocapitalize="off" spellcheck="false"><div class="row"><button id="mCancel">Cancel</button><button id="mYes" class="no" disabled>'+t+"</button></div>"),o("mIn").oninput=()=>{o("mYes").disabled=o("mIn").value.trim().toLowerCase()!=="confirm"},o("mCancel").onclick=m,o("mYes").onclick=()=>{o("mIn").value.trim().toLowerCase()==="confirm"&&(m(),n())}}function ee(e){M=e,S=!1,v.clear(),document.querySelectorAll(".tabbtn").forEach(t=>t.classList.toggle("on",t.dataset.tab===e)),B(),window.scrollTo(0,0)}function B(){o("sv").classList.toggle("hid",M!=="study"),M==="study"?le():M==="words"?x():Ue()}function le(){l.deck&&!y(l.deck)&&(l.deck="",l.cat="");const e=l.deck?y(l.deck):null;let t=[];if(e){const n=U(e.rows);t=Object.keys(n.c).map(a=>[a,n.c[a]])}l.cat&&!t.some(n=>n[0]===l.cat)&&(l.cat=""),o("view").innerHTML='<div class="stats"><div class="ring"><svg viewBox="0 0 60 60"><circle class="rb" cx="30" cy="30" r="23"/><circle id="rp" class="rf" cx="30" cy="30" r="23" stroke-dasharray="144.5" stroke-dashoffset="144.5"/></svg><span id="pc"></span></div><div class="stxt"><b id="st"></b><small id="dt"></small></div></div><div id="cardArea"></div><p class="hint">Hold: reveal \xB7 Double-tap: got it \xB7 Swipe down: not yet</p><label class="lbl">Set</label><select id="deckSel"><option value="">All words</option>'+l.d.map(n=>'<option value="'+f(n.id)+'"'+(n.id===l.deck?" selected":"")+">"+f(n.name)+"</option>").join("")+"</select>"+(t.length?'<label class="lbl">Category</label><select id="catSel"><option value="">All categories</option>'+t.map(n=>'<option value="'+f(n[0])+'"'+(n[0]===l.cat?" selected":"")+">"+f(n[0])+" ("+n[1]+")</option>").join("")+"</select>":"")+'<label class="lbl">Hide a word after remembering it in a row</label><select id="thrSel"><option value="1">1 time</option><option value="2">2 times</option><option value="3">3 times</option></select>',o("deckSel").onchange=n=>{l.deck=n.target.value,l.cat="",g(),E=null,le()},o("catSel")&&(o("catSel").onchange=n=>{l.cat=n.target.value,g(),E=null,P()}),o("thrSel").value=l.thr,o("thrSel").onchange=n=>{l.thr=+n.target.value,g(),E=null,P()},P()}function P(){xe(),I=Se(),F=!1;const e=o("cardArea");if(!e)return;if(!q().length){e.innerHTML='<div class="done"><div style="font-size:44px">\u{1F338}</div><h3>No words yet</h3><p>Go to the Words tab to add or import words.</p><button class="big" id="goWords">Go to Words</button></div>',o("goWords").onclick=()=>ee("words");return}if(!I){const u=j().length,r=j().reduce((i,p)=>i+R(p[1]).s,0);e.innerHTML='<div class="done"><div style="font-size:52px">\u{1F389}</div><h2>You mastered all '+u+" "+(u===1?"word":"words")+'!</h2><p class="sub">'+r+' answers along the way \u2014 wonderful work \u2728</p><div class="row" style="max-width:330px;margin:16px auto 0"><button class="big" id="again">Review again</button><button id="more">Add more words</button></div></div>',o("again").onclick=()=>{j().forEach(i=>{R(i[1]).k=0}),g(),P()},o("more").onclick=()=>ee("words"),Z||(Z=!0,nt(),O("completed","Mastered all words"));return}Z=!1;const t=I[1],n=I[2],a=I[3],s=I[4],d=I[5],c=(y(I[0])||{}).name||"";e.innerHTML='<div class="card" id="card"><button class="spk" id="spk">\u{1F50A}</button><div class="chip">'+f(d||c)+'</div><div class="word">'+f(t)+'</div><div class="rev">'+(n?'<div class="rd">'+f(n)+"</div>":"")+(a?'<div class="mn">'+f(a)+"</div>":"")+(s?'<div class="ex">'+f(s)+"</div>":"")+'</div></div><div class="row" style="max-width:330px;margin:0 auto"><button class="no" id="bn">Not yet</button><button class="ok" id="by">Got it</button></div>',o("spk").onclick=()=>{try{const u=new SpeechSynthesisUtterance(n||t);u.lang="ja-JP",speechSynthesis.cancel(),speechSynthesis.speak(u)}catch{}},o("by").onclick=()=>G(!0),o("bn").onclick=()=>G(!1),Ce(o("card"))}function G(e){if(F||!I)return;F=!0;const t=o("card");t.classList.remove("show"),t.classList.add(e?"yes":"no"),setTimeout(()=>{const n=R(I[1]);n.s++,n.k=e?n.k+1:0,E=I[1],g(),ae||(ae=!0,O("played","Answered a card")),P()},260)}function Ce(e){let t=null,n,a,s=!1,d=!1,c=0,u=0;e.oncontextmenu=r=>r.preventDefault(),e.addEventListener("touchend",r=>{const i=Date.now();i-u<350&&r.cancelable&&r.preventDefault(),u=i},{passive:!1}),e.onpointerdown=r=>{if(!(F||r.target.closest(".spk"))){t=r.clientX,n=r.clientY,d=!1,s=!1;try{e.setPointerCapture(r.pointerId)}catch{}a=setTimeout(()=>{s=!0,e.classList.add("show")},350)}},e.onpointermove=r=>{if(t===null||d)return;const i=r.clientX-t,p=r.clientY-n;!s&&(Math.abs(i)>12||Math.abs(p)>12)&&clearTimeout(a),p>100&&Math.abs(i)<90&&(d=!0,clearTimeout(a),t=null,G(!1))},e.onpointerup=r=>{if(t===null)return;clearTimeout(a);const i=Math.hypot(r.clientX-t,r.clientY-n)>12;if(t=null,s){e.classList.remove("show");return}if(d||i)return;const p=Date.now();p-c<320?(c=0,G(!0)):c=p},e.onpointercancel=()=>{clearTimeout(a),e.classList.remove("show"),t=null}}function x(){const e=h.setId?y(h.setId):null;h.setId&&!e&&(h.setId=null),e?Ie(e):Ee()}function ie(){return'<div class="whead"><h2 id="selTitle">Select</h2><span class="hbtns"><button class="txtbtn" data-act="selall">All</button><button class="txtbtn" data-act="done">Done</button></span></div>'}function ce(){return'<span class="grip"><span class="circ"></span></span>'}function Ee(){let e=S?ie():'<div class="whead"><h2>Word sets</h2><button class="ico" data-act="wmenu" aria-label="Menu">\u2022\u2022\u2022</button></div>';l.d.length||(e+='<p class="sub" style="margin-top:34px">No sets yet. Tap \u2022\u2022\u2022 to add a set or import a file.</p>'),e+=l.d.map(t=>{const n=U(t.rows),a=Object.keys(n.c),s=t.rows.length+" words"+(a.length?" \xB7 "+a.slice(0,3).join(", ")+(a.length>3?"\u2026":""):"");return'<div class="item'+(v.has(t.id)?" on":"")+'" data-k="'+f(t.id)+'" data-lp="set" data-open="set">'+(S?ce():"")+'<div class="itxt"><b>'+f(t.name)+"</b><small>"+f(s)+"</small></div>"+(S?"":'<span class="chev">\u203A</span>')+"</div>"}).join(""),S&&(e+='<div style="height:70px"></div><div class="selbar"><div class="row"><button data-act="bshare" id="bShare">Share</button><button data-act="bdel" id="bDel" class="no">Delete</button></div></div>'),o("view").innerHTML=e,J()}function Le(e){return e.rows.map((t,n)=>({r:t,i:n})).filter(t=>b===null||(t.r[4]||"")===b)}function Ie(e){const t=U(e.rows);b!==null&&b!==""&&!t.c[b]&&(b=null),b===""&&!t.none&&(b=null);let n=S?ie():'<div class="whead"><button class="txtbtn" data-act="back" style="padding-left:0">\u2039 Sets</button><button class="ico" data-act="wmenu" aria-label="Menu">\u2022\u2022\u2022</button></div><h2 class="stitle">'+f(e.name)+"</h2>",a='<button class="cb'+(b===null?" on":"")+'" data-act="chip" data-all="1">All ('+e.rows.length+")</button>";Object.keys(t.c).forEach(d=>{a+='<button class="cb'+(b===d?" on":"")+'" data-act="chip" data-c="'+f(d)+'" data-lp="cat">'+f(d)+" ("+t.c[d]+")</button>"}),t.none&&(a+='<button class="cb'+(b===""?" on":"")+'" data-act="chip" data-c="">No category ('+t.none+")</button>"),n+='<div class="chips">'+a+"</div>";const s=Le(e);n+=s.map(d=>'<div class="item wd'+(v.has(String(d.i))?" on":"")+'" data-k="'+d.i+'" data-lp="word" data-open="word">'+(S?ce():"")+'<div class="itxt"><b>'+f(d.r[0])+"</b><small>"+f(d.r[1])+"</small></div></div>").join("")||'<p class="sub" style="margin-top:26px">No words here yet. Tap \u2022\u2022\u2022 \u2192 Add word.</p>',S&&(n+='<div style="height:70px"></div><div class="selbar"><div class="row"><button data-act="bmove" id="bMove">Move</button><button data-act="bdel" id="bDel" class="no">Delete</button></div></div>'),o("view").innerHTML=n,J()}function J(){if(!S)return;const e=o("selTitle");e&&(e.textContent=v.size?v.size+" selected":h.setId?"Select words":"Select sets"),["bShare","bDel","bMove"].forEach(t=>{const n=o(t);n&&(n.disabled=!v.size)})}function te(e,t){t?v.add(e):v.delete(e);const n=[...document.querySelectorAll(".item")].find(a=>a.dataset.k===e);n&&n.classList.toggle("on",t),J()}function re(){if(h.setId?!(y(h.setId)||{rows:[]}).rows.length:!l.d.length){_("Nothing to select yet");return}S=!0,v.clear(),x()}function De(){S=!1,v.clear(),x()}function Te(){h.setId?W("",[{t:"\u2611\uFE0F Select",f:re},{t:"\uFF0B Add word",f:()=>ne(h.setId,null,b||"")}]):W("",[{t:"\u2611\uFE0F Select",f:re},{t:"\uFF0B Add set",f:Re},{t:"\u{1F4C4} Import file",f:()=>o("fx").click()}])}function Me(e,t){if(e==="wmenu")return Te();if(e==="done")return De();if(e==="back")return h.setId=null,b=null,S=!1,v.clear(),x();if(e==="selall")return document.querySelectorAll(".item").forEach(n=>{v.add(n.dataset.k),n.classList.add("on")}),J();if(e==="chip")return b=t.hasAttribute("data-all")?null:t.dataset.c,v.clear(),x();if(e==="bshare")return pe([...v]);if(e==="bmove")return Be();if(e==="bdel")return h.setId?We():ue([...v])}o("view").addEventListener("click",e=>{if(M!=="words")return;if(w.fired){w.fired=!1,e.stopPropagation(),e.preventDefault();return}const t=e.target.closest("[data-act]");if(t){Me(t.dataset.act,t);return}const n=e.target.closest(".item");if(n){if(S){if(e.target.closest(".grip"))return;te(n.dataset.k,!v.has(n.dataset.k));return}n.dataset.open==="set"?(h.setId=n.dataset.k,b=null,x(),window.scrollTo(0,0)):n.dataset.open==="word"&&ne(h.setId,+n.dataset.k)}},!0),o("view").addEventListener("pointerdown",e=>{if(!S)return;const t=e.target.closest(".grip");if(!t)return;const n=t.closest(".item"),a=n.dataset.k,s=!v.has(a);te(a,s),A={val:s,last:a},e.preventDefault()}),o("view").addEventListener("pointermove",e=>{if(!A)return;const t=document.elementFromPoint(e.clientX,e.clientY),n=t&&t.closest&&t.closest(".item");!n||n.dataset.k===A.last||(A.last=n.dataset.k,te(n.dataset.k,A.val))});const de=()=>{A=null};o("view").addEventListener("pointerup",de),o("view").addEventListener("pointercancel",de),o("view").addEventListener("pointerdown",e=>{if(M!=="words"||S)return;const t=e.target.closest("[data-lp]");t&&(w.fired=!1,w.x=e.clientX,w.y=e.clientY,clearTimeout(w.t),w.t=setTimeout(()=>{w.t=null,w.fired=!0;const n=t.dataset.lp;n==="set"?Ae(t.dataset.k):n==="word"?Ne(+t.dataset.k):n==="cat"&&Oe(t.dataset.c)},480))}),o("view").addEventListener("pointermove",e=>{w.t&&Math.hypot(e.clientX-w.x,e.clientY-w.y)>10&&(clearTimeout(w.t),w.t=null)}),["pointerup","pointercancel"].forEach(e=>o("view").addEventListener(e,()=>{clearTimeout(w.t),w.t=null})),["pointerup","pointercancel"].forEach(e=>document.addEventListener(e,()=>{w.fired&&setTimeout(()=>{w.fired=!1},300)},!0)),o("view").addEventListener("contextmenu",e=>{e.target.closest("[data-lp]")&&e.preventDefault()});function Ae(e){const t=y(e);t&&W(t.name,[{t:"\u270E Rename",f:()=>je(e)},{t:"\u2B06\uFE0F Share",f:()=>pe([e])},{t:"\u{1F5D1} Delete",dg:1,f:()=>ue([e])}])}function Ne(e){const t=y(h.setId);!t||!t.rows[e]||W(t.rows[e][0],[{t:"\u270E Edit",f:()=>ne(h.setId,e)},{t:"\u{1F5D1} Delete",dg:1,f:()=>_e(e)}])}function Oe(e){W(e,[{t:"\u270E Edit",f:()=>Pe(e)},{t:"\u{1F5D1} Delete",dg:1,f:()=>Ye(e)}])}function Re(){L('<p>New set</p><input class="fld" id="mIn" placeholder="e.g. N3" autocomplete="off"><div class="row"><button id="mCancel">Cancel</button><button id="mOk" class="ok">Create</button></div>'),o("mIn").focus(),o("mCancel").onclick=m,o("mOk").onclick=()=>{const e=o("mIn").value.trim();e&&(l.d.some(t=>t.name.toLowerCase()===e.toLowerCase())||l.d.push({id:"u_"+Date.now().toString(36),name:e,rows:[]}),m(),g(),x())}}function je(e){const t=y(e);L('<p>Rename set</p><input class="fld" id="mIn" value="'+f(t.name)+'"><div class="row"><button id="mCancel">Cancel</button><button id="mOk" class="ok">Save</button></div>'),o("mCancel").onclick=m,o("mOk").onclick=()=>{const n=o("mIn").value.trim();n&&(t.name=n,m(),g(),x())}}function ue(e){const t=e.map(y).filter(Boolean);if(!t.length)return;const n=t.reduce((s,d)=>s+d.rows.length,0),a=t.length===1?'Delete "'+f(t[0].name)+'" ('+n+" words) and its progress?":"Delete "+t.length+" sets ("+n+" words) and their progress?";se(a,"Delete",()=>{l.d=l.d.filter(s=>!e.includes(s.id)),X(),e.includes(h.setId)&&(h.setId=null),S=!1,v.clear(),E=null,g(),x()})}function fe(e,t){return'<option value="">(no category)</option>'+Object.keys(U(e.rows).c).map(a=>'<option value="'+f(a)+'"'+(a===t?" selected":"")+">"+f(a)+"</option>").join("")+'<option value="__new">\uFF0B New category\u2026</option>'}function ne(e,t,n){const a=y(e);if(!a)return;const s=t==null?["","","","",n||""]:a.rows[t];if(!s)return;const d=t!=null;L("<p><b>"+(d?"Edit word":"Add word to "+f(a.name))+'</b></p><input class="fld" id="mW" value="'+f(s[0])+'" placeholder="Word *  e.g. \u732B" autocomplete="off"><input class="fld" id="mR" value="'+f(s[1])+'" placeholder="Reading *  e.g. \u306D\u3053" autocomplete="off"><input class="fld" id="mM" value="'+f(s[2]||"")+'" placeholder="Meaning (optional)" autocomplete="off"><input class="fld" id="mE" value="'+f(s[3]||"")+'" placeholder="Example (optional)" autocomplete="off"><label class="lbl" style="margin-top:0">Category</label><select id="mC">'+fe(a,s[4]||"")+'</select><input class="fld hid" id="mNc" placeholder="New category name" autocomplete="off"><div class="msg" id="mMsg"></div><div class="row"><button id="mCancel">Cancel</button><button class="big" id="mOk">'+(d?"Save":"Add word")+"</button></div>"),o("mCancel").onclick=m,o("mC").onchange=()=>{o("mNc").classList.toggle("hid",o("mC").value!=="__new")},o("mOk").onclick=()=>{const c=o("mW").value.trim(),u=o("mR").value.trim(),r=o("mM").value.trim(),i=o("mE").value.trim();let p=o("mC").value;if(p==="__new"&&(p=o("mNc").value.trim()),!c||!u){o("mMsg").textContent="Please fill in Word and Reading.";return}if(!d||c!==s[0]){const k=q().find(C=>C[1]===c);if(k){o("mMsg").textContent='"'+c+'" already exists in "'+((y(k[0])||{}).name||"")+'".';return}}d?(c!==s[0]&&l.p[s[0]]&&(l.p[c]=l.p[s[0]],delete l.p[s[0]]),a.rows[t]=[c,u,r,i,p]):a.rows.push([c,u,r,i,p]),m(),g(),E=null,x()}}function _e(e){const t=y(h.setId),n=t.rows[e][0];L('<p>Delete "'+f(n)+'"?</p><div class="row"><button id="mCancel">Cancel</button><button id="mYes" class="no">Delete</button></div>'),o("mCancel").onclick=m,o("mYes").onclick=()=>{t.rows.splice(e,1),X(),m(),g(),E=null,x()}}function We(){const e=y(h.setId),t=v.size;L("<p>Delete "+t+" word"+(t===1?"":"s")+`? This can't be undone.</p><div class="row"><button id="mCancel">Cancel</button><button id="mYes" class="no">Delete</button></div>`),o("mCancel").onclick=m,o("mYes").onclick=()=>{[...v].map(Number).sort((n,a)=>a-n).forEach(n=>e.rows.splice(n,1)),X(),v.clear(),m(),g(),E=null,x()}}function Be(){const e=y(h.setId),t=v.size;L("<p>Move "+t+" word"+(t===1?"":"s")+' to\u2026</p><select id="mC">'+fe(e,"")+'</select><input class="fld hid" id="mNc" placeholder="New category name"><div class="row"><button id="mCancel">Cancel</button><button id="mOk" class="ok">Move</button></div>'),o("mC").onchange=()=>{o("mNc").classList.toggle("hid",o("mC").value!=="__new")},o("mCancel").onclick=m,o("mOk").onclick=()=>{let n=o("mC").value;n==="__new"&&(n=o("mNc").value.trim(),!n)||(v.forEach(a=>{e.rows[+a][4]=n}),v.clear(),m(),g(),x())}}function Pe(e){const t=y(h.setId);L('<p>Rename category</p><input class="fld" id="mIn" value="'+f(e)+'"><div class="row"><button id="mCancel">Cancel</button><button id="mOk" class="ok">Save</button></div>'),o("mCancel").onclick=m,o("mOk").onclick=()=>{const n=o("mIn").value.trim();n&&(t.rows.forEach(a=>{a[4]===e&&(a[4]=n)}),b===e&&(b=n),m(),g(),x())}}function Ye(e){const t=y(h.setId);L('<p>Delete category "'+f(e)+'"?</p><button class="ok full" id="mKeep">Keep words (remove category only)</button><button class="no full" id="mAll">Delete words too</button><button class="full" id="mCancel">Cancel</button>'),o("mCancel").onclick=m,o("mKeep").onclick=()=>{t.rows.forEach(n=>{n[4]===e&&(n[4]="")}),b===e&&(b=null),m(),g(),x()},o("mAll").onclick=()=>{t.rows=t.rows.filter(n=>n[4]!==e),X(),b===e&&(b=null),m(),g(),E=null,x()}}const He=e=>String(e||"words").replace(/[\\\/:*?"<>|]/g,"_").trim()||"words";function ze(e){return e=String(e==null?"":e),/[",\n\r]/.test(e)&&(e='"'+e.replace(/"/g,'""')+'"'),e}function Fe(e,t){let n=`Category,Word,Reading,Meaning,Example\r
+`;t.forEach(s=>{n+=[s[4],s[0],s[1],s[2],s[3]].map(ze).join(",")+`\r
+`});const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\uFEFF"+n],{type:"text/csv;charset=utf-8"})),a.download=He(e)+".csv",document.body.appendChild(a),a.click(),a.remove()}function pe(e){const t=e.map(y).filter(Boolean);if(!t.length)return;const n=t.length;L("<p>Share "+(n===1?'"'+f(t[0].name)+'"':n+" sets")+' as\u2026</p><button class="mitem" id="shX">\u{1F4CA} Excel (.csv)'+(n>1?" \xB7 "+n+" files":"")+'</button><button class="mitem" id="shP">\u{1F5A8}\uFE0F PDF</button><div class="note" style="padding:0 10px 4px">The CSV can be imported back as a set (Words \u2192 \u2022\u2022\u2022 \u2192 Import file).</div>'),o("shX").onclick=()=>{m(),t.forEach((a,s)=>setTimeout(()=>Fe(a.name,a.rows),s*450)),O("export-csv","Exported CSV")},o("shP").onclick=()=>{m(),qe(t.map(a=>({name:a.name,rows:a.rows}))),O("export-pdf","Exported PDF")}}function qe(e){let t="";e.forEach((s,d)=>{const c={},u=[];s.rows.forEach(r=>{const i=r[4]||"(no category)";c[i]||(c[i]=[],u.push(i)),c[i].push(r)}),t+="<section"+(d?' class="pb"':"")+"><h1>"+f(s.name)+"</h1>",u.forEach(r=>{t+="<h2>"+f(r)+'</h2><div class="pgrid">'+c[r].map(i=>'<div class="pcard"><div class="pw">'+f(i[0])+"</div>"+(i[1]?'<div class="pr">'+f(i[1])+"</div>":"")+(i[2]?'<div class="pm">'+f(i[2])+"</div>":"")+(i[3]?'<div class="pe">'+f(i[3])+"</div>":"")+"</div>").join("")+"</div>"}),t+="</section>"});const n='<!DOCTYPE html><html><head><meta charset="utf-8"><title>'+f(e.length===1?e[0].name:"My Flashcard")+'</title><style>body{font-family:"Zen Maru Gothic","Nunito",system-ui,"Hiragino Maru Gothic ProN",sans-serif;color:#3d3438;margin:24px}h1{color:#e8788f;font-size:22px;margin:0 0 4px}.pb{break-before:page}h2{font-size:14px;color:#9a8e93;border-bottom:1px solid #f0e3e3;padding-bottom:4px;margin-top:22px;break-after:avoid}.pgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:10px}.pcard{border:1px solid #f0e3e3;border-radius:12px;padding:10px 12px;break-inside:avoid}.pw{font-size:20px;font-weight:700}.pr{color:#e8788f;font-size:14px}.pm{font-size:13px;margin-top:2px}.pe{font-size:12px;color:#9a8e93;margin-top:4px}</style></head><body>'+t+"</body></html>",a=document.createElement("iframe");a.style.cssText="position:fixed;right:0;bottom:0;width:0;height:0;border:0",document.body.appendChild(a),a.onload=()=>{try{a.contentWindow.focus(),a.contentWindow.print()}catch{}setTimeout(()=>{a.parentNode&&a.remove()},6e4)},a.srcdoc=n}const Xe=[["sakura","Sakura","#e8788f"],["matcha","Matcha","#5f9b72"],["lavender","Lavender","#8b7bd8"],["peach","Peach","#f2955f"],["sky","Sky","#5aa9e6"],["mono","Mono","#3d3d3d"]];function $(){try{document.documentElement.setAttribute("data-theme",l.theme||"sakura")}catch{}}function me(){o("sw").innerHTML=Xe.map(e=>'<div class="sq"><button data-t="'+e[0]+'" aria-label="'+e[1]+'" class="'+((l.theme||"sakura")===e[0]?"on":"")+'" style="background:'+e[2]+'"></button>'+e[1]+"</div>").join(""),o("sw").onclick=e=>{const t=e.target.closest("button");t&&(l.theme=t.dataset.t,g(),$(),me())}}function Ue(){o("view").innerHTML='<h3>Theme</h3><div class="sw" id="sw"></div><h3>Backup &amp; Restore</h3><div class="note" style="margin-bottom:6px">A full copy of all your sets and study progress. Use it to keep a safe copy or move to another device.</div><button class="full" id="bk">\u2B07\uFE0F Backup</button><button class="full" id="rt">\u2B06\uFE0F Restore</button><div class="note">To restore: tap Restore and choose a backup file (.json) you saved earlier. Restoring replaces what is in the app now. To add words from a spreadsheet instead, use Words \u2192 \u2022\u2022\u2022 \u2192 Import file.</div><h3>Help</h3><a class="btn full" data-goatcounter-click="feedback" href="https://docs.google.com/forms/d/e/1FAIpQLSd1GIy5AcP1K6a0G2gvDicOAr3ARrYDHA6ORUa1Xua5YfXCRQ/viewform?usp=header" target="_blank" rel="noopener">\u{1F4AC} Report a problem / Share an idea</a><button class="full dng" id="rs" style="margin-top:22px">Reset progress</button><p class="brand">Made with \u{1F338} by <a href="https://www.instagram.com/genkonbaa?gwpx=aGJ3ZnphcnNqNmN6&utm_source=qr" target="_blank" rel="noopener">GENKONBAA</a></p>',me(),o("bk").onclick=Ge,o("rt").onclick=()=>{L('<p>Restore from a backup file? This replaces your current sets and progress.</p><div class="row"><button id="mCancel">Cancel</button><button id="mOk" class="big">Choose file</button></div>'),o("mCancel").onclick=m,o("mOk").onclick=()=>{m(),o("fi").click()}},o("rs").onclick=()=>se("Reset all progress? Your word sets are kept.","Reset",()=>{l.p={},g(),E=null,_("Progress reset")})}function Ge(){const e=document.createElement("a");e.href=URL.createObjectURL(new Blob([JSON.stringify(l)],{type:"application/json"})),e.download="myflashcard-backup-"+new Date().toISOString().slice(0,10)+".json",document.body.appendChild(e),e.click(),e.remove()}o("fi").onchange=e=>{const t=e.target.files[0];if(!t)return;const n=new FileReader;n.onload=()=>{try{const a=JSON.parse(n.result);if(!a.p||!a.d)throw 0;l=Object.assign({p:{},thr:2,deck:"",cat:"",d:[],t:0},a),h.setId=null,b=null,g(),$(),E=null,B(),_("Restored \u2713")}catch{_("That doesn't look like a backup file")}},n.readAsText(t),e.target.value=""};const D=(e,t)=>e[t]|e[t+1]<<8,K=(e,t)=>(e[t]|e[t+1]<<8|e[t+2]<<16|e[t+3]<<24)>>>0;async function Je(e){return new Uint8Array(await new Response(new Blob([e]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).arrayBuffer())}async function $e(e){const t=new Uint8Array(e),n=new TextDecoder,a={};let s=t.length-22;for(;s>=0&&K(t,s)!==101010256;)s--;if(s<0)throw Error("Not a valid .xlsx file");let d=D(t,s+10),c=K(t,s+16);for(;d--;){const u=D(t,c+10),r=K(t,c+20),i=D(t,c+28),p=D(t,c+30),k=D(t,c+32),C=K(t,c+42),N=n.decode(t.subarray(c+46,c+46+i)),Y=C+30+D(t,C+26)+D(t,C+28),H=t.subarray(Y,Y+r);a[N]={m:u,raw:H},c+=46+i+p+k}return async u=>{const r=a[u];return r?n.decode(r.m===0?r.raw:await Je(r.raw)):null}}const he=e=>e.replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&apos;/g,"'").replace(/&#(\d+);/g,(t,n)=>String.fromCodePoint(+n)).replace(/&amp;/g,"&"),ve=e=>[...e.matchAll(/<t[^>]*>([\s\S]*?)<\/t>/g)].map(t=>he(t[1])).join("");async function Ke(e){if(typeof DecompressionStream=="undefined")throw Error("This browser can't read .xlsx \u2014 save as .csv and import that");const t=await $e(e),n=await t("xl/sharedStrings.xml"),a=n?[...n.matchAll(/<si[^>]*>([\s\S]*?)<\/si>/g)].map(u=>ve(u[1])):[];let s="xl/worksheets/sheet1.xml";try{const u=await t("xl/workbook.xml"),r=await t("xl/_rels/workbook.xml.rels"),i=u.match(/<sheet\b[^>]*r:id="([^"]+)"/)[1],p=[...r.matchAll(/<Relationship\b[^>]*>/g)].map(k=>k[0]).find(k=>k.includes('Id="'+i+'"')).match(/Target="([^"]+)"/)[1];s=p.startsWith("/")?p.slice(1):"xl/"+p}catch{}const d=await t(s);if(!d)throw Error("Sheet not found");const c=[];for(const u of d.matchAll(/<row\b[^>]*>([\s\S]*?)<\/row>/g)){const r=[];for(const i of u[1].matchAll(/<c\b([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g)){const p=i[1],k=i[2]||"",C=(p.match(/\br="([A-Z]+)\d+"/)||[])[1];if(!C)continue;let N=0;for(const at of C)N=N*26+at.charCodeAt(0)-64;N--;const Y=(p.match(/\bt="(\w+)"/)||[])[1],H=(k.match(/<v>([\s\S]*?)<\/v>/)||[])[1];r[N]=Y==="s"?a[+H]:Y==="inlineStr"?ve(k):H===void 0?"":he(H)}c.push(r)}return c}function Ve(e){e=e.replace(/^\uFEFF/,"");const t=e.split(`
+`)[0].includes("	")?"	":",",n=[];let a=[],s="",d=!1;for(let c=0;c<e.length;c++){const u=e[c];d?u==='"'?e[c+1]==='"'?(s+='"',c++):d=!1:s+=u:u==='"'?d=!0:u===t?(a.push(s),s=""):u===`
+`||u==="\r"?(u==="\r"&&e[c+1]===`
+`&&c++,a.push(s),n.push(a),a=[],s=""):s+=u}return(s||a.length)&&(a.push(s),n.push(a)),n}const Ze={w:/^(word|words|vocab\w*|term|คำ|คำศัพท์|単語|言葉)$/,r:/^(reading|pronunciation|คำอ่าน|อ่าน|読み|よみ|ふりがな)$/,m:/^(meaning|meanings|translation|definition|คำแปล|ความหมาย|แปล|意味)$/,e:/^(example|examples|sentence|ตัวอย่าง|ประโยค|ตัวอย่างประโยค|例文|例)$/,c:/^(category|categories|type|หมวด|หมวดหมู่|カテゴリ|カテゴリー|分類)$/};function Qe(e){if(e=e.filter(i=>i&&i.some(p=>String(p==null?"":p).trim())),!e.length)return[];const t=["w","r","m","e","c"],n=["c","w","r","m","e"],a={};e[0].forEach((i,p)=>{const k=String(i==null?"":i).trim().toLowerCase().replace(/[:：*]+$/,"").trim();for(const C of t)a[C]===void 0&&Ze[C].test(k)&&(a[C]=p)});const s=Object.keys(a).length>0,d=new Set(Object.values(a)),c={};n.forEach((i,p)=>{c[i]=a[i]!==void 0?a[i]:s&&d.has(p)?-1:p});const u=new Set,r=[];return e.slice(s?1:0).forEach(i=>{const p=C=>c[C]<0?"":String(i[c[C]]==null?"":i[c[C]]).trim(),k=p("w");!k||u.has(k)||(u.add(k),r.push([k,p("r"),p("m"),p("e"),p("c")]))}),r}async function et(e){const t=e.name.replace(/\.[^.]+$/,"");try{const n=Qe(/\.xlsx$/i.test(e.name)?await Ke(await e.arrayBuffer()):Ve(await e.text()));if(!n.length)throw Error("no words found (need a Word column \u2014 headers: Category | Word | Reading | Meaning | Example)");const a={id:"f_"+t,name:t,rows:n},s=l.d.findIndex(d=>d.id===a.id);return s>=0?l.d[s]=a:l.d.push(a),t+": "+n.length+" words"}catch(n){return t+": "+n.message}}async function tt(e){const t=[];for(const n of e)t.push(await et(n));g(),E=null,h.setId=null,B(),_(t.join(" \xB7 ")),O("import-file","Imported a file")}o("fx").onchange=e=>{tt([...e.target.files]),e.target.value=""};function nt(){try{const e=["\u{1F338}","\u2728","\u{1F389}","\u{1F496}","\u2B50"];for(let t=0;t<28;t++){const n=document.createElement("span");n.className="pt",n.textContent=e[t%5],n.style.left=Math.random()*100+"vw",n.style.animationDelay=Math.random()*1.2+"s",n.style.fontSize=14+Math.random()*16+"px",document.body.appendChild(n),setTimeout(()=>n.remove(),4800)}}catch{}}o("tabbar").addEventListener("click",e=>{const t=e.target.closest("button[data-tab]");t&&ee(t.dataset.tab)}),["gesturestart","gesturechange","gestureend"].forEach(e=>document.addEventListener(e,t=>t.preventDefault())),document.addEventListener("touchmove",e=>{e.scale&&e.scale!==1&&e.cancelable&&e.preventDefault()},{passive:!1}),document.addEventListener("dblclick",e=>e.preventDefault()),z=ge();try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch{}$(),B(),Q(),ke(e=>{if(e&&e.p&&e.d&&(e.t||0)>(l.t||0)){l=Object.assign({p:{},thr:2,deck:"",cat:"",d:[],t:0},e);try{localStorage.setItem(T,JSON.stringify(l))}catch{}$(),E=null,B()}Q()})})();
 </script>
 </body>
 </html>
