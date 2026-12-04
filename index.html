@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
 <!--
-  MF V0.20
   © 2026 GENKONBAA. All rights reserved.
   The code and content of this website are protected by copyright.
   Copying, modifying, or redistributing them without prior written
   permission is prohibited.
+  MF V0.20 
 -->
 <script data-goatcounter="https://genkonbaa.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <meta charset="utf-8">
@@ -238,7 +238,7 @@ function vRoot(){
 function vSet(d){
   const cc=cats(d.rows),ks=Object.keys(cc);
   V.innerHTML=crumb()+ks.map(c=>row("cat",c,c,cc[c]+" words",d.id)).join("")+(ks.length?"":'<p class="sub">Empty. Tap ＋ to add words or import a file.</p>')+
-    bar('<button class="sb" data-a="all">All</button><button class="sb" data-a="move">Move…</button>');
+    bar('<button class="sb" data-a="all">All</button><button class="sb" data-a="move">Move…</button><button class="no sb" data-a="del">Delete</button>');
   upSel();
 }
 function vCat(d){
@@ -338,7 +338,7 @@ function act(a,el){
   if(a==="all"){document.querySelectorAll(".item").forEach(x=>{if(!sel.k.has(x.dataset.k)){sel.k.add(x.dataset.k);x.classList.add("on")}});return upSel()}
   if(a==="move")return moveDlg(selItems(),"move");
   if(a==="share")return share([...sel.k]);
-  if(a==="del")return d?delSel():delSets([...sel.k]);
+  if(a==="del"){if(!nav.s)return delSets([...sel.k]);if(nav.c===null)return delCats([...sel.k]);return delSel()}
 }
 V.addEventListener("click",e=>{
   if(sup){e.preventDefault();e.stopPropagation();return}
@@ -439,6 +439,10 @@ function delCat(c){
   $("mc").onclick=closeM;
   $("k1").onclick=()=>{const b=snapJ();d.rows.forEach(r=>{if(r[4]===c)r[4]="All"});nav.c=null;closeM();save();rWords();undoToast("Folder removed",b)};
   $("k2").onclick=()=>{const b=snapJ();d.rows=d.rows.filter(r=>r[4]!==c);clean();nav.c=null;last=null;closeM();save();rWords();undoToast("Folder and words deleted",b)};
+}
+function delCats(names){
+  const d=getSet(nav.s);if(!names.length)return;
+  form('<p>Delete '+names.length+' folder'+(names.length>1?"s":"")+' and all their words?</p>',"Delete",()=>{const b=snapJ();d.rows=d.rows.filter(r=>!names.includes(r[4]));clean();sel.on=false;sel.k.clear();last=null;save();rWords();undoToast("Folders deleted",b)},"no");
 }
 /* import: at root = new set (or replace same name); inside a set = add to that set (inside a folder = that folder) */
 const imp=()=>$("fx").click();
