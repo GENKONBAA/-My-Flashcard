@@ -29,7 +29,7 @@ body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 var(--fb);paddi
 h1{font-size:22px;margin:0;color:var(--ac);font-weight:800}
 h2{font-size:20px;margin:0;font-weight:800}
 h3{font-size:13px;margin:20px 0 6px;color:var(--mu);font-weight:700}
-.sub,.sv,.note{font-size:12px;color:var(--mu)}.sub{text-align:center}.sv.bad{color:var(--no);font-weight:700}
+.sub,.sv,.note{font-size:12px;color:var(--mu)}.sub{text-align:center;margin-top:24px}.sv.bad{color:var(--no);font-weight:700}
 .hid{display:none!important}
 .stats{display:flex;align-items:center;gap:14px;margin-top:10px}
 .ring{position:relative;width:60px;height:60px;flex:none}.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
@@ -45,7 +45,7 @@ h3{font-size:13px;margin:20px 0 6px;color:var(--mu);font-weight:700}
 .card.ny::after{content:"Not yet";position:absolute;bottom:14px;left:0;right:0;font-weight:800;color:var(--no)}
 .card.gy{animation:pop .26s forwards}.card.gn{animation:drop .26s forwards}
 @keyframes pop{50%{transform:scale(1.05);box-shadow:0 0 0 6px var(--ok)}to{transform:scale(.9);opacity:0}}
-      @keyframes drop{to{transform:translateY(70px);opacity:0;box-shadow:0 0 0 6px var(--no)}}
+@keyframes drop{to{transform:translateY(90px);opacity:0;box-shadow:0 0 0 6px var(--no)}}
 .hint{text-align:center;font-size:12px;color:var(--mu);margin:0 0 6px}
 button,.btn{font:inherit;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:14px;padding:10px 14px;cursor:pointer;text-decoration:none;display:inline-block;text-align:center}
 .row{display:flex;gap:10px}.row>*{flex:1}
@@ -58,26 +58,28 @@ select,.fld{font:inherit;padding:10px;border-radius:12px;border:1px solid var(--
 .ov{position:fixed;inset:0;background:rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;padding:20px;z-index:30}
 .dlg{background:var(--card);border-radius:22px;padding:18px;width:100%;max-width:340px;max-height:82vh;overflow:auto}.dlg p{margin:0 0 10px}.dlg .fld,.dlg select{background:var(--bg);margin:0 0 10px}
 .mi{display:block;width:100%;text-align:left;border:0;background:none;padding:13px 10px;font-weight:600}.mi:active{background:var(--soft)}.mi.dg{color:var(--no)}
-.wh{display:flex;align-items:center;justify-content:space-between;min-height:44px;margin-top:6px}
-.ico,.tx{background:none;border:0;padding:8px 10px;color:var(--ac);font-weight:800}.ico{color:var(--mu);font-size:20px}
-.item{position:relative;display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:14px;margin-bottom:10px;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:pointer}
+.top2{display:flex;align-items:center;gap:6px;min-height:44px;margin-top:6px}
+.top2 h2{flex:1;font-size:18px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hb{display:flex;align-items:center;gap:2px}
+.ico,.tx{background:none;border:0;padding:8px 8px;color:var(--ac);font-weight:800;font-size:15px}.ico{font-size:22px}
+.item{position:relative;display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:14px;margin-bottom:10px;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:pointer;transition:transform .25s cubic-bezier(.2,.8,.2,1);will-change:transform}
+.item.wd{border-radius:14px;padding:10px 14px;font-family:var(--fj)}
 .item.on{border-color:var(--ac);background:var(--soft)}
+.item.armed{border-color:var(--ac)}
 .it{flex:1;min-width:0}.it b{display:block;font-weight:800}.it small{display:block;color:var(--mu);font-size:12px;overflow-wrap:anywhere}
-.chev{background:none;border:0;color:var(--mu);font-size:24px;line-height:1;padding:6px 10px}
-.wd{border-radius:14px;padding:10px 14px;margin-bottom:8px;font-family:var(--fj)}.wd .it{display:flex;justify-content:space-between;gap:10px}.wd .it b{font-size:17px}.wd .it small{display:inline}
-.grip{align-self:stretch;display:flex;align-items:center;justify-content:center;width:46px;margin:-14px 0 -14px -14px;touch-action:none;flex:none}
+.wd .it b{font-size:17px}
+.chev{color:var(--mu);font-size:24px;line-height:1}
+.grip{align-self:stretch;display:flex;align-items:center;justify-content:center;width:40px;margin:-14px 0 -14px -14px;touch-action:none;flex:none}
 .circ{width:22px;height:22px;border-radius:50%;border:2px solid var(--bd);background:var(--card);position:relative}
 .item.on .circ{background:var(--ac);border-color:var(--ac)}
 .item.on .circ::after{content:"";position:absolute;left:6px;top:2px;width:5px;height:10px;border:solid var(--oa);border-width:0 2px 2px 0;transform:rotate(45deg)}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
-.cb{flex:none;font-size:13px;font-weight:700;padding:7px 14px;border-radius:20px;color:var(--mu);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.cb.on{background:var(--soft);color:var(--ac);border-color:var(--ac)}
-.selbar{position:fixed;left:0;right:0;bottom:calc(60px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--bd);padding:10px 16px;z-index:15}.selbar .row{max-width:448px;margin:0 auto}.selbar button:disabled{opacity:.4}
+.selbar{position:fixed;left:0;right:0;bottom:calc(60px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--bd);padding:10px 16px;z-index:15}.selbar .row{max-width:448px;margin:0 auto}.selbar button{padding:10px 6px;font-size:14px}.selbar button:disabled{opacity:.4}
 .brand{text-align:center;font-size:12px;color:var(--mu);margin:28px 0 6px}.brand a{color:var(--ac);font-weight:800;text-decoration:none}
 .sw{display:flex;gap:18px}.sq{text-align:center;font-size:12px;color:var(--mu)}.sq button{width:44px;height:44px;border-radius:50%;padding:0;border:3px solid var(--bd);display:block;margin:0 auto 4px}.sq .on{border-color:var(--tx)}
 .pt{position:fixed;top:-30px;pointer-events:none;z-index:9;animation:fall 3.2s linear forwards}@keyframes fall{to{transform:translateY(112vh) rotate(380deg)}}
 .tabbar{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom);z-index:6}
 .tb{flex:1;background:none;border:0;border-radius:0;padding:9px 4px 7px;font-size:11px;font-weight:700;color:var(--mu)}.tb i{display:block;font-size:20px;font-style:normal}.tb.on{color:var(--ac)}
-.toast{position:fixed;left:50%;bottom:70px;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:13px;z-index:40;max-width:86vw;text-align:center}
+.toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:13px;z-index:40;max-width:86vw;text-align:center}
 </style>
 </head>
 <body>
@@ -91,7 +93,7 @@ const KEY="myflashcard_v1",$=id=>document.getElementById(id),V=$("view"),ov=$("o
 const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const track=(n,t)=>{try{window.goatcounter.count({path:n,title:t,event:true})}catch(e){}};
 const opt=(v,t,s)=>'<option value="'+esc(v)+'"'+(s?" selected":"")+'>'+esc(t)+'</option>';
-let S=null,okL=false,okD=false,cur=null,last=null,busy=false,celeb=false,played=false,tab="study",nav={set:null},wCat=null,sel={on:false,k:new Set()},sup=false;
+let S=null,okL=false,okD=false,cur=null,last=null,busy=false,celeb=false,played=false,tab="study",nav={s:null,c:null},sel={on:false,k:new Set()},sup=false;
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!S)S={p:{},thr:2,deck:"",cat:"",d:[{id:"starter",name:"N2 Starter",rows:STARTER}],t:0};
 /* progress is stored per set: key = setId::word */
@@ -115,6 +117,7 @@ const ALL=()=>S.d.flatMap(d=>d.rows.map(r=>[d.id,...r]));
 const P=(a,w)=>S.p[K(a,w)]||(S.p[K(a,w)]={k:0,s:0});
 const pool=()=>ALL().filter(x=>x[0]===S.deck&&(!S.cat||x[5]===S.cat));
 const cats=rows=>{const c={};rows.forEach(r=>c[r[4]]=(c[r[4]]||0)+1);return c};
+const rowsOf=(d,c)=>d.rows.map((r,i)=>[r,i]).filter(x=>x[0][4]===c);
 function clean(){const keep=new Set(ALL().map(x=>K(x[0],x[1])));for(const k in S.p)if(!keep.has(k))delete S.p[k]}
 function pick(){
   let a=pool().filter(x=>P(x[0],x[1]).k<S.thr);if(!a.length)return null;
@@ -131,16 +134,16 @@ function stats(){
   $("st").textContent="Mastered "+m+" / "+n;$("pc").textContent=Math.round(f*100)+"%";
   $("rp").style.strokeDashoffset=144.5*(1-f);$("dt").textContent="Learning "+g+" · Not yet "+u+" · New "+(n-m-g-u);
 }
-/* dialogs: forms and confirmations (sticky) stay open until Cancel; menus close on outside tap */
+/* dialogs: forms and confirmations stay open until Cancel; menus close on outside tap */
 function modal(h,s){db.innerHTML=h;ov.dataset.s=s?"1":"";ov.classList.remove("hid")}
 const closeM=()=>ov.classList.add("hid");
 ov.onclick=e=>{if(e.target===ov&&!ov.dataset.s)closeM()};
 document.onkeydown=e=>{if(e.key==="Escape"&&!ov.dataset.s)closeM()};
-const toast=m=>{const t=document.createElement("div");t.className="toast";t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),3000)};
+const toast=m=>{const t=document.createElement("div");t.className="toast";t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),3200)};
 function menu(items){modal(items.map((it,i)=>'<button class="mi'+(it[2]?" dg":"")+'" data-i="'+i+'">'+it[0]+'</button>').join(""));db.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{closeM();items[+b.dataset.i][1]()})}
 function form(h,ok,fn,cls){
   modal(h+'<div class="msg" id="mm"></div><div class="row"><button id="mc">Cancel</button><button id="my" class="'+(cls||"big")+'">'+ok+'</button></div>',1);
-  $("mc").onclick=closeM;$("my").onclick=()=>{const e=fn();if(e)$("mm").textContent=e;else closeM()};
+  $("mc").onclick=closeM;$("my").onclick=()=>{const e=fn();if(e===true)return;if(e)$("mm").textContent=e;else closeM()};
 }
 function typed(msg,ok,fn){
   form('<p>'+msg+' Type <b>confirm</b> to continue.</p><input class="fld" id="mi" placeholder="confirm" autocomplete="off" autocapitalize="off">',ok,()=>{if($("mi").value.trim().toLowerCase()!=="confirm")return"Type confirm to continue.";fn()},"no");
@@ -154,13 +157,12 @@ function rStudy(){
   if(!getSet(S.deck)){S.deck=S.d[0]?S.d[0].id:"";S.cat=""}
   const d=getSet(S.deck),cc=d?cats(d.rows):{},ks=Object.keys(cc);
   if(S.cat&&!cc[S.cat])S.cat="";
-  V.innerHTML='<div class="stats"><div class="ring"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="23"/><circle id="rp" class="rf" cx="30" cy="30" r="23" stroke-dasharray="144.5" stroke-dashoffset="144.5"/></svg><span id="pc"></span></div><div class="stxt"><b id="st"></b><small id="dt" class="sub"></small></div></div><div id="ca"></div><p class="hint">Hold: reveal · Double-tap: got it · Swipe down: not yet</p>'+
+  V.innerHTML='<div class="stats"><div class="ring"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="23"/><circle id="rp" class="rf" cx="30" cy="30" r="23" stroke-dasharray="144.5" stroke-dashoffset="144.5"/></svg><span id="pc"></span></div><div class="stxt"><b id="st"></b><small id="dt" class="sub" style="margin:0;text-align:left"></small></div></div><div id="ca"></div><p class="hint">Hold: show answer · Double-tap: got it · Swipe down: not yet</p>'+
     '<label class="lbl">Set</label><select id="sd">'+S.d.map(x=>opt(x.id,x.name,x.id===S.deck)).join("")+'</select>'+
     (ks.length>1?'<label class="lbl">Category</label><select id="sc">'+opt("","All categories",!S.cat)+ks.map(k=>opt(k,k+" ("+cc[k]+")",k===S.cat)).join("")+'</select>':"")+
-    '<label class="lbl">Hide a word after remembering it in a row</label><select id="sh">'+[1,2,3].map(n=>opt(n,n+(n>1?" times":" time"),n===S.thr)).join("")+'</select>';
+    '';
   $("sd").onchange=e=>{S.deck=e.target.value;S.cat="";save();last=null;rStudy()};
   if($("sc"))$("sc").onchange=e=>{S.cat=e.target.value;save();last=null;card()};
-  $("sh").onchange=e=>{S.thr=+e.target.value;save();last=null;card()};
   card();
 }
 function card(){
@@ -183,7 +185,7 @@ function decide(ok){
   c.classList.remove("show","ny");c.style.transform="";c.classList.add(ok?"gy":"gn");
   setTimeout(()=>{const p=P(x[0],x[1]);p.s++;p.k=ok?p.k+1:0;last=K(x[0],x[1]);save();if(!played){played=true;track("played","Answered a card")}card()},260);
 }
-/* hold = reveal · double-tap = got it · swipe down + release = not yet (moving back up cancels) */
+/* hold = reveal · double-tap = got it · swipe down and release = not yet (moving back up cancels) */
 function gest(c){
   const NY=110;let sx=null,sy,h,rev=0,lt=0,le=0;
   const rs=()=>{c.style.transform="";c.classList.remove("ny")};
@@ -205,85 +207,210 @@ function gest(c){
   };
   c.onpointercancel=()=>{clearTimeout(h);c.classList.remove("show");rs();sx=null};
 }
-/* ===== WORDS ===== */
-function rWords(){const d=getSet(nav.set);if(nav.set&&!d)nav.set=null;d?lvl2(d):lvl1()}
-const selHead=()=>'<div class="wh"><h2 id="stt">Select</h2><span><button class="tx" data-a="all">All</button><button class="tx" data-a="done">Done</button></span></div>';
-const grip='<span class="grip"><i class="circ"></i></span>';
-const bar=b=>'<div style="height:70px"></div><div class="selbar"><div class="row">'+b+'</div></div>';
-function lvl1(){
-  let h=sel.on?selHead():'<div class="wh"><h2>Word sets</h2><button class="ico" data-a="menu">•••</button></div>';
-  if(!S.d.length)h+='<p class="sub" style="margin-top:30px">No sets yet. Tap ••• to add one.</p>';
-  h+=S.d.map(d=>{const ks=Object.keys(cats(d.rows));return'<div class="item'+(sel.k.has(d.id)?" on":"")+'" data-g="set" data-k="'+esc(d.id)+'">'+(sel.on?grip:"")+'<div class="it"><b>'+esc(d.name)+'</b><small>'+d.rows.length+' words'+(ks.length?" · "+esc(ks.slice(0,3).join(", "))+(ks.length>3?"…":""):"")+'</small></div>'+(sel.on?"":'<button class="chev" data-a="smenu" data-k="'+esc(d.id)+'">›</button>')+'</div>'}).join("");
-  if(sel.on)h+=bar('<button data-a="share" class="sb">Share</button><button data-a="del" class="no sb">Delete</button>');
-  V.innerHTML=h;upSel();
+/* ===== WORDS (folder view: Sets → Categories → Words) ===== */
+function rWords(){
+  if(nav.s&&!getSet(nav.s)){nav.s=null;nav.c=null}
+  const d=getSet(nav.s);
+  if(!d)return vRoot();
+  nav.c===null?vSet(d):vCat(d);
 }
-function lvl2(d){
-  const cc=cats(d.rows),ks=Object.keys(cc);if(wCat&&!cc[wCat])wCat=null;
-  let h=sel.on?selHead():'<div class="wh"><button class="tx" data-a="back" style="padding-left:0">‹ Sets</button><button class="ico" data-a="menu">•••</button></div><h2 style="margin:2px 0 10px">'+esc(d.name)+'</h2>';
-  h+='<div class="chips"><button class="cb'+(wCat?"":" on")+'" data-a="chip">All ('+d.rows.length+')</button>'+ks.map(k=>'<button class="cb'+(wCat===k?" on":"")+'" data-a="chip" data-c="'+esc(k)+'" data-g="cat">'+esc(k)+' ('+cc[k]+')</button>').join("")+'</div>';
-  h+=d.rows.map((r,i)=>[r,i]).filter(x=>!wCat||x[0][4]===wCat).map(([r,i])=>'<div class="item wd'+(sel.k.has(""+i)?" on":"")+'" data-g="word" data-k="'+i+'">'+(sel.on?grip:"")+'<div class="it"><b>'+esc(r[0])+'</b><small>'+esc(r[1])+'</small></div></div>').join("")||'<p class="sub" style="margin-top:24px">No words here. Tap ••• → Add word.</p>';
-  if(sel.on)h+=bar('<button data-a="move" class="sb">Move</button><button data-a="del" class="no sb">Delete</button>');
-  const o=document.querySelector(".chips"),x=o?o.scrollLeft:0;V.innerHTML=h;upSel();const n=document.querySelector(".chips");if(n)n.scrollLeft=x;
+const selectable=t=>(t==="set"&&!nav.s)||(t==="cat"&&!!nav.s&&nav.c===null)||(t==="word"&&!!nav.s);
+const canSel=()=>true;
+function crumb(){
+  const d=getSet(nav.s),title=nav.c||(d?d.name:"Sets");
+  return '<div class="top2"><button class="tx" data-a="up">'+(nav.s?"‹ Back":"")+'</button><h2>'+esc(title)+'</h2><span class="hb">'+
+    (canSel()?'<button class="tx" data-a="sel">'+(sel.on?"Done":"Select")+'</button>':"")+
+    '<button class="ico" data-a="new">＋</button></span></div>';
 }
-function upSel(){if(!sel.on)return;$("stt").textContent=sel.k.size?sel.k.size+" selected":"Select";document.querySelectorAll(".sb").forEach(b=>b.disabled=!sel.k.size)}
-function pickItem(k,v){v?sel.k.add(k):sel.k.delete(k);const el=[...document.querySelectorAll(".item")].find(x=>x.dataset.k===k);if(el)el.classList.toggle("on",v);upSel()}
-function selectMode(){const n=nav.set?getSet(nav.set).rows.length:S.d.length;if(!n)return toast("Nothing to select");sel.on=true;sel.k.clear();rWords()}
+function row(t,k,name,sub,s){
+  const on=sel.on&&sel.k.has(k);
+  return '<div class="item'+(t==="word"?" wd":"")+(on?" on":"")+'" data-t="'+t+'" data-k="'+esc(k)+'" data-s="'+esc(s)+'">'+
+    (sel.on?'<span class="grip"><i class="circ"></i></span>':"")+
+    '<div class="it"><b>'+esc(name)+'</b><small>'+esc(sub)+'</small></div>'+(t==="word"?"":'<span class="chev">›</span>')+'</div>';
+}
+function bar(html){return sel.on?'<div style="height:72px"></div><div class="selbar"><div class="row">'+html+'</div></div>':""}
+function vRoot(){
+  V.innerHTML=crumb()+(S.d.length?S.d.map(d=>row("set",d.id,d.name,d.rows.length+" words",d.id)).join(""):'<p class="sub">No sets yet. Tap ＋ to add a set or import a file.</p>')+
+    bar('<button class="sb" data-a="all">All</button><button class="sb" data-a="share">Share</button><button class="no sb" data-a="del">Delete</button>');
+  upSel();
+}
+function vSet(d){
+  const cc=cats(d.rows),ks=Object.keys(cc);
+  V.innerHTML=crumb()+ks.map(c=>row("cat",c,c,cc[c]+" words",d.id)).join("")+(ks.length?"":'<p class="sub">Empty. Tap ＋ to add words or import a file.</p>')+
+    bar('<button class="sb" data-a="all">All</button><button class="sb" data-a="move">Move…</button>');
+  upSel();
+}
+function vCat(d){
+  const rs=rowsOf(d,nav.c);
+  V.innerHTML=crumb()+rs.map(([r,i])=>row("word",""+i,r[0],r[1]||"—",d.id)).join("")+(rs.length?"":'<p class="sub">No words here.</p>')+
+    bar('<button class="sb" data-a="all">All</button><button class="sb" data-a="move">Move…</button><button class="no sb" data-a="del">Delete</button>');
+  upSel();
+}
+function upSel(){if(!sel.on)return;document.querySelectorAll(".sb").forEach(b=>{if(b.dataset.a!=="all")b.disabled=!sel.k.size})}
+function pickItem(k,v){
+  v?sel.k.add(k):sel.k.delete(k);
+  const el=[...document.querySelectorAll(".item")].find(x=>x.dataset.k===k);if(el)el.classList.toggle("on",v);
+  upSel();
+}
+function enterSel(k){sel.on=true;sel.k.clear();sel.k.add(k);rWords()}
+const selItems=()=>{
+  const d=getSet(nav.s);if(!d)return[];
+  if(nav.c!==null)return[...sel.k].map(i=>({s:nav.s,w:d.rows[+i][0]}));
+  return d.rows.filter(r=>sel.k.has(r[4])).map(r=>({s:nav.s,w:r[0]}));
+};
+/* undo: snapshot before a change; one undo toast at a time */
+let lastOk=0;
+const snapJ=()=>JSON.stringify(S);
+function undoToast(msg,snap){
+  document.querySelectorAll(".toast.undo").forEach(x=>x.remove());
+  const t=document.createElement("div");t.className="toast undo";
+  t.innerHTML='<span>'+esc(msg)+'</span><button class="tx" style="color:var(--ac);padding:0 0 0 10px">Undo</button>';
+  t.querySelector("button").onclick=()=>{S=JSON.parse(snap);S.t=Date.now();save();sel.on=false;sel.k.clear();last=null;render();t.remove();toast("Undone")};
+  document.body.appendChild(t);setTimeout(()=>t.remove(),5000);
+}
+const report=(msg,b)=>lastOk?undoToast(msg,b):toast(msg);
+/* transfer words between sets/categories.
+   Moving to another set starts progress fresh. Replacing an existing word takes the incoming word's progress. */
+function transfer(items,mode,tS,tC,over){
+  const td=getSet(tS);if(!td)return"No target set";
+  let ok=0,dup=0,dupSame=0,miss=0,same=0,rep=0;
+  items.forEach(it=>{
+    const sd=getSet(it.s),i=sd?sd.rows.findIndex(r=>r[0]===it.w):-1;if(i<0){miss++;return}
+    const row=sd.rows[i];
+    if(sd===td){
+      if(mode==="copy"){dupSame++;return}
+      if(tC&&tC!==row[4]){row[4]=tC;ok++}else same++;
+      return;
+    }
+    const nr=[row[0],row[1],row[2],row[3],tC||row[4]||"All"],j=td.rows.findIndex(r=>r[0]===it.w);
+    if(j>=0){
+      if(!over){dup++;return}
+      td.rows[j]=nr;rep++;
+      S.p[K(td.id,it.w)]={...(S.p[K(sd.id,it.w)]||{k:0,s:0})};
+    }else td.rows.push(nr);
+    if(mode!=="copy"){sd.rows.splice(i,1);delete S.p[K(sd.id,it.w)]}
+    ok++;
+  });
+  clean();save();
+  lastOk=ok;
+  const parts=[(mode==="copy"?"Copied ":"Moved ")+ok];
+  if(rep)parts.push("replaced "+rep);
+  if(same)parts.push("no change: already in that category");
+  if(dupSame)parts.push("already in this set");
+  if(dup)parts.push("skipped "+dup+" (already in target set)");
+  if(miss)parts.push("missing "+miss);
+  return parts.join(" · ");
+}
+/* if any incoming word already exists in another target set, confirm before replacing it */
+function runTransfer(items,mode,tS,tC,done){
+  const td=getSet(tS);
+  const n=td?items.filter(it=>{const sd=getSet(it.s);return sd&&sd!==td&&td.rows.some(r=>r[0]===it.w)}).length:0;
+  const run=over=>{const b=snapJ();done(transfer(items,mode,tS,tC,over),b)};
+  if(!n)return run(false);
+  form('<p>'+n+" word"+(n>1?"s":"")+" already exist in the target set. They will be replaced, and the incoming progress is used.</p>","Replace",()=>{run(true)},"no");
+}
+function moveDlg(items,mode){
+  if(!items.length)return toast("Select words first");
+  const catOpts=d=>opt("","(keep current)",true)+Object.keys(cats(d.rows)).map(k=>opt(k,k,false)).join("")+'<option value="+">＋ New category…</option>';
+  const fill=()=>{const d=getSet($("ts").value);$("tc").innerHTML=catOpts(d);$("tn").classList.add("hid");$("tn").value="";$("warn").classList.toggle("hid",$("ts").value===nav.s)};
+  const label=mode==="copy"?"Copy":"Move";
+  form('<p>'+label+" "+items.length+" word"+(items.length>1?"s":"")+' to…</p><label class="lbl">Set</label><select id="ts">'+S.d.map(d=>opt(d.id,d.name,d.id===nav.s)).join("")+'</select><label class="lbl">Category</label><select id="tc"></select><input class="fld hid" id="tn" placeholder="New category name"><p class="note hid" id="warn">Words moved to another set start with fresh progress.</p>',label,()=>{
+    const v=$("tc").value,tC=v==="+"?$("tn").value.trim():(v||null);
+    if(v==="+"&&!tC)return"Type a new category name.";
+    runTransfer(items,mode,$("ts").value,tC,(msg,b)=>{closeM();sel.on=false;sel.k.clear();rWords();report(msg,b)});
+    return true;
+  },"ok");
+  $("ts").onchange=fill;$("tc").onchange=()=>$("tn").classList.toggle("hid",$("tc").value!=="+");fill();
+}
+/* actions */
 function act(a,el){
-  const d=getSet(nav.set);
-  if(a==="menu")return menu(d?[["☑️ Select",selectMode],["＋ Add word",()=>wordForm(nav.set,null,wCat)],["Cancel",()=>{}]]:[["☑️ Select",selectMode],["＋ Add set",newSet],["📄 Import file",()=>$("fx").click()],["Cancel",()=>{}]]);
-  if(a==="smenu")return setMenu(el.dataset.k);
-  if(a==="done"){sel.on=false;sel.k.clear();return rWords()}
-  if(a==="back"){nav.set=null;wCat=null;sel.on=false;sel.k.clear();return rWords()}
-  if(a==="all"){document.querySelectorAll(".item").forEach(x=>{sel.k.add(x.dataset.k);x.classList.add("on")});return upSel()}
-  if(a==="chip"){wCat=el.dataset.c||null;sel.k.clear();return rWords()}
+  const d=getSet(nav.s);
+  if(a==="up"){if(nav.c!==null)nav.c=null;else nav.s=null;sel.on=false;sel.k.clear();return rWords()}
+  if(a==="new"){
+    if(!nav.s)return menu([["＋ New set",newSet],["📄 Import file",imp],["Cancel",()=>{}]]);
+    const its=[["＋ Add word",()=>wordForm(nav.s,null,nav.c)]];
+    if(nav.c===null)its.push(["📄 Import file",imp]);
+    its.push(["Cancel",()=>{}]);
+    return menu(its);
+  }
+  if(a==="sel"){if(sel.on){sel.on=false;sel.k.clear()}else{if(!canSel())return toast("Open a category to select words");sel.on=true}return rWords()}
+  if(a==="all"){document.querySelectorAll(".item").forEach(x=>{if(!sel.k.has(x.dataset.k)){sel.k.add(x.dataset.k);x.classList.add("on")}});return upSel()}
+  if(a==="move")return moveDlg(selItems(),"move");
   if(a==="share")return share([...sel.k]);
-  if(a==="move")return moveWords();
-  if(a==="del")return d?delWords():delSets([...sel.k]);
+  if(a==="del")return d?delSel():delSets([...sel.k]);
 }
 V.addEventListener("click",e=>{
-  if(sup){e.stopPropagation();e.preventDefault();return}
+  if(sup){e.preventDefault();e.stopPropagation();return}
   if(tab!=="words")return;
   const a=e.target.closest("[data-a]");if(a){act(a.dataset.a,a);return}
-  const it=e.target.closest(".item");if(!it)return;const k=it.dataset.k;
-  if(sel.on){if(!e.target.closest(".grip"))pickItem(k,!sel.k.has(k));return}
-  if(it.dataset.g==="set"){nav.set=k;wCat=null;rWords();scrollTo(0,0)}else wordForm(nav.set,+k);
+  const it=e.target.closest(".item");if(!it)return;
+  const t=it.dataset.t,k=it.dataset.k;
+  if(sel.on){if(selectable(t))pickItem(k,!sel.k.has(k));return}
+  if(t==="set"){nav.s=k;nav.c=null;rWords();scrollTo(0,0)}
+  else if(t==="cat"){nav.c=k;rWords();scrollTo(0,0)}
+  else if(t==="word")wordForm(nav.s,+k);
 },true);
-/* drag across rows from the circle to select several */
-let drag=null;
-V.addEventListener("pointerdown",e=>{if(!sel.on)return;const g=e.target.closest(".grip");if(!g)return;const k=g.closest(".item").dataset.k,v=!sel.k.has(k);pickItem(k,v);drag={v,l:k};e.preventDefault()});
-V.addEventListener("pointermove",e=>{if(!drag)return;const t=document.elementFromPoint(e.clientX,e.clientY),it=t&&t.closest(".item");if(it&&it.dataset.k!==drag.l){drag.l=it.dataset.k;pickItem(it.dataset.k,drag.v)}});
-["pointerup","pointercancel"].forEach(t=>V.addEventListener(t,()=>drag=null));
-/* long-press (menus) and horizontal swipe: set left=rename, right=delete · word right=delete */
-let g=null;
+/* swipe right: row follows the finger (resists past the threshold). Past 18% the row turns accent;
+   releasing there springs it back and opens the options sheet. Otherwise it springs back. Long-press selects. */
+const SW_T=.18;
+let sw=null,raf=0;
+function swPaint(){
+  raf=0;if(!sw||sw.lock!=="h")return;
+  const el=sw.el,w=sw.w,T=w*SW_T,dx=sw.dx;
+  const x=dx<=T?dx:T+(dx-T)*.35;
+  el.style.transform="translate3d("+Math.min(x,w*.6)+"px,0,0)";
+  el.classList.toggle("armed",dx>=T);
+}
+function swBack(el,then){
+  el.style.transition="transform .25s cubic-bezier(.2,.8,.2,1)";el.style.transform="";el.classList.remove("armed");
+  let fired=false;const fin=()=>{if(fired)return;fired=true;el.style.transition="";if(then)then()};
+  el.addEventListener("transitionend",fin,{once:true});setTimeout(fin,300);
+}
 V.addEventListener("pointerdown",e=>{
   if(tab!=="words"||sel.on)return;
-  const el=e.target.closest("[data-g]");if(!el||e.target.closest(".chev"))return;
-  g={el,x:e.clientX,y:e.clientY,dx:0,m:0};g.t=setTimeout(()=>{g.m="p";hold(el)},480);
+  const el=e.target.closest(".item");if(!el||e.target.closest("button"))return;
+  const t=el.dataset.t;
+  sw={el,x:e.clientX,y:e.clientY,dx:0,lock:0,w:el.offsetWidth,
+    lp:setTimeout(()=>{if(sw&&!sw.lock&&selectable(t)){sw.lock="lp";sup=true;enterSel(el.dataset.k)}},450)};
 });
 V.addEventListener("pointermove",e=>{
-  if(!g||g.m==="p")return;const dx=e.clientX-g.x,dy=e.clientY-g.y;
-  if(!g.m&&(Math.abs(dx)>10||Math.abs(dy)>10)){clearTimeout(g.t);g.m=g.el.dataset.g!=="cat"&&Math.abs(dx)>1.5*Math.abs(dy)?"h":"v"}
-  if(g.m==="h"){g.dx=dx;g.el.style.transform="translateX("+Math.max(-110,Math.min(110,dx))+"px)"}
+  if(!sw)return;const dx=e.clientX-sw.x,dy=e.clientY-sw.y;
+  if(!sw.lock&&(Math.abs(dx)>8||Math.abs(dy)>8)){clearTimeout(sw.lp);sw.lock=(dx>0&&Math.abs(dx)>1.3*Math.abs(dy))?"h":"v"}
+  if(sw.lock==="h"){
+    sw.dx=dx;sw.el.style.transition="none";
+    if(!raf)raf=requestAnimationFrame(swPaint);
+  }
 });
-function gEnd(){
-  if(!g)return;clearTimeout(g.t);const s=g;g=null;s.el.style.transform="";
-  if(s.m==="h"||s.m==="p"){sup=true;setTimeout(()=>sup=false,350)}
-  if(s.m!=="h")return;
-  const k=s.el.dataset.k,w=s.el.dataset.g==="word";
-  if(s.dx<=-80&&!w)renameSet(k);else if(s.dx>=80)w?delWord(+k):delSets([k]);
+function swEnd(){
+  if(!sw)return;const s=sw;sw=null;clearTimeout(s.lp);
+  if(raf){cancelAnimationFrame(raf);raf=0}
+  if(s.lock==="h"){
+    sup=true;setTimeout(()=>sup=false,300);
+    const open=s.dx>=s.w*SW_T;
+    swBack(s.el,open?()=>menuFor(s.el):null);
+  }else if(s.lock==="lp"){s.el.style.transform="";setTimeout(()=>sup=false,300)}
 }
-["pointerup","pointercancel"].forEach(t=>V.addEventListener(t,gEnd));
-const hold=el=>{const k=el.dataset.k,t=el.dataset.g;t==="set"?setMenu(k):t==="word"?wordMenu(+k):catMenu(el.dataset.c)};
-V.addEventListener("contextmenu",e=>{if(e.target.closest("[data-g]"))e.preventDefault()});
-/* dialogs */
-const setMenu=id=>menu([["✎ Rename",()=>renameSet(id)],["⬆️ Share",()=>share([id])],["🗑 Delete",()=>delSets([id]),1],["Cancel",()=>{}]]);
-const wordMenu=i=>menu([["✎ Edit",()=>wordForm(nav.set,i)],["↪ Move",()=>moveWords([i])],["🗑 Delete",()=>delWord(i),1],["Cancel",()=>{}]]);
-const catMenu=c=>menu([["✎ Edit",()=>renameCat(c)],["🗑 Delete",()=>delCat(c),1],["Cancel",()=>{}]]);
+["pointerup","pointercancel"].forEach(t=>V.addEventListener(t,swEnd));
+V.addEventListener("contextmenu",e=>{if(e.target.closest(".item"))e.preventDefault()});
+/* options sheets */
+function menuFor(el){
+  const t=el.dataset.t,k=el.dataset.k;
+  if(t==="word")return wordMenu(+k);
+  if(t==="set")return setMenu(k);
+  if(t==="cat")return catMenu(k);
+}
+function setMenu(id){const d=getSet(id);menu([["☑️ Select",()=>enterSel(id)],["✎ Rename",()=>renameSet(id)],["⬆️ Share",()=>share([id])],["🗑 Delete",()=>delSets([id]),1],["Cancel",()=>{}]])}
+function wordMenu(i){
+  const d=getSet(nav.s),w=d.rows[i][0],it=[{s:nav.s,w}];
+  menu([["☑️ Select",()=>enterSel(""+i)],["↪ Move to…",()=>moveDlg(it,"move")],["✎ Edit",()=>wordForm(nav.s,i)],["🗑 Delete",()=>delWord(i),1],["Cancel",()=>{}]]);
+}
+function catMenu(c){menu([["✎ Rename",()=>renameCat(c)],["🗑 Delete",()=>delCat(c),1],["Cancel",()=>{}]])}
+/* set / word dialogs */
 function newSet(){form('<p>New set</p><input class="fld" id="mi" placeholder="e.g. N3" autocomplete="off">',"Create",()=>{const n=$("mi").value.trim();if(!n)return"Type a name.";if(S.d.some(x=>x.name.toLowerCase()===n.toLowerCase()))return"That name is taken.";S.d.push({id:"u_"+Date.now().toString(36),name:n,rows:[]});save();rWords()},"ok")}
 function renameSet(id){const d=getSet(id);form('<p>Rename set</p><input class="fld" id="mi" value="'+esc(d.name)+'">',"Save",()=>{const n=$("mi").value.trim();if(!n)return"Type a name.";d.name=n;save();rWords()},"ok")}
 function delSets(ids){
   const ds=ids.map(getSet).filter(Boolean);if(!ds.length)return;
-  typed("Delete "+(ds.length>1?ds.length+" sets":'"'+esc(ds[0].name)+'"')+" and its progress?","Delete",()=>{S.d=S.d.filter(d=>!ids.includes(d.id));clean();if(ids.includes(nav.set))nav.set=null;sel.on=false;sel.k.clear();last=null;save();rWords()});
+  form('<p>'+"Delete "+(ds.length>1?ds.length+" sets":'"'+esc(ds[0].name)+'"')+" and its progress?</p>","Delete",()=>{const b=snapJ();S.d=S.d.filter(d=>!ids.includes(d.id));clean();if(ids.includes(nav.s))nav.s=null;sel.on=false;sel.k.clear();last=null;save();rWords();undoToast("Set deleted",b)},"no");
 }
 function catSel(d,c){const ks=Object.keys(cats(d.rows));if(!ks.includes(c))c=ks[0]||"+";return'<select id="ms">'+ks.map(k=>opt(k,k,k===c)).join("")+'<option value="+"'+(c==="+"?" selected":"")+'>＋ New category…</option></select><input class="fld hid" id="mn" placeholder="New category name">'}
 function catPick(){const s=$("ms"),n=$("mn"),t=()=>n.classList.toggle("hid",s.value!=="+");s.onchange=t;t()}
@@ -299,18 +426,43 @@ function wordForm(sid,i,pre){
     save();last=null;rWords();
   });catPick();
 }
-function delWord(i){const d=getSet(nav.set);form('<p>Delete "'+esc(d.rows[i][0])+'"?</p>',"Delete",()=>{d.rows.splice(i,1);clean();last=null;save();rWords()},"no")}
-function delWords(){const d=getSet(nav.set),n=sel.k.size;form("<p>Delete "+n+" word"+(n>1?"s":"")+"?</p>","Delete",()=>{[...sel.k].map(Number).sort((a,b)=>b-a).forEach(i=>d.rows.splice(i,1));clean();sel.k.clear();last=null;save();rWords()},"no")}
-function moveWords(l){const d=getSet(nav.set),x=l||[...sel.k];form("<p>Move "+x.length+" word"+(x.length>1?"s":"")+" to…</p>"+catSel(d,""),"Move",()=>{const c=catVal();if(!c)return"Name the category.";x.forEach(k=>d.rows[+k][4]=c);sel.k.clear();save();rWords()},"ok");catPick()}
-function renameCat(c){const d=getSet(nav.set);form('<p>Rename category</p><input class="fld" id="mi" value="'+esc(c)+'">',"Save",()=>{const n=$("mi").value.trim();if(!n)return"Type a name.";d.rows.forEach(r=>{if(r[4]===c)r[4]=n});if(wCat===c)wCat=n;save();rWords()},"ok")}
-function delCat(c){
-  const d=getSet(nav.set);
-  modal('<p>Delete "'+esc(c)+'"?</p><button class="ok full" id="k1">Keep words (move to All)</button><button class="no full" id="k2">Delete words too</button><button class="full" id="mc">Cancel</button>',1);
-  $("mc").onclick=closeM;
-  $("k1").onclick=()=>{d.rows.forEach(r=>{if(r[4]===c)r[4]="All"});wCat=null;closeM();save();rWords()};
-  $("k2").onclick=()=>{d.rows=d.rows.filter(r=>r[4]!==c);clean();wCat=null;last=null;closeM();save();rWords()};
+function delWord(i){const d=getSet(nav.s);form('<p>Delete "'+esc(d.rows[i][0])+'"?</p>',"Delete",()=>{const b=snapJ();d.rows.splice(i,1);clean();last=null;save();rWords();undoToast("Word deleted",b)},"no")}
+function delSel(){
+  const d=getSet(nav.s),n=sel.k.size;if(!n)return;
+  form("<p>Delete "+n+" word"+(n>1?"s":"")+"?</p>","Delete",()=>{const b=snapJ();[...sel.k].map(Number).sort((a,b)=>b-a).forEach(i=>d.rows.splice(i,1));clean();sel.on=false;sel.k.clear();last=null;save();rWords();undoToast("Words deleted",b)},"no");
 }
-/* export */
+function renameCat(c){const d=getSet(nav.s);form('<p>Rename category</p><input class="fld" id="mi" value="'+esc(c)+'">',"Save",()=>{const n=$("mi").value.trim();if(!n)return"Type a name.";d.rows.forEach(r=>{if(r[4]===c)r[4]=n});nav.c=n;save();rWords()},"ok")}
+function delCat(c){
+  const d=getSet(nav.s);
+  modal('<p>Delete folder "'+esc(c)+'"?</p><button class="ok full" id="k1">Keep words (move to All)</button><button class="no full" id="k2">Delete words too</button><button class="full" id="mc">Cancel</button>',1);
+  $("mc").onclick=closeM;
+  $("k1").onclick=()=>{const b=snapJ();d.rows.forEach(r=>{if(r[4]===c)r[4]="All"});nav.c=null;closeM();save();rWords();undoToast("Folder removed",b)};
+  $("k2").onclick=()=>{const b=snapJ();d.rows=d.rows.filter(r=>r[4]!==c);clean();nav.c=null;last=null;closeM();save();rWords();undoToast("Folder and words deleted",b)};
+}
+/* import: at root = new set (or replace same name); inside a set = add to that set (inside a folder = that folder) */
+const imp=()=>$("fx").click();
+async function addFiles(fs){
+  const out=[];
+  for(const f of fs){
+    const n=f.name.replace(/\.[^.]+$/,"");
+    try{
+      const rows=parseRows(/\.xlsx$/i.test(f.name)?await xlsx(await f.arrayBuffer()):csvp(await f.text()));
+      if(!rows.length)throw Error("no words found");
+      if(nav.s){
+        const td=getSet(nav.s);let a=0,dp=0;
+        rows.forEach(r=>{if(td.rows.some(x=>x[0]===r[0])){dp++;return}td.rows.push(r);a++});
+        out.push(n+": +"+a+(dp?" (skipped "+dp+")":""));
+      }else{
+        const d={id:"f_"+n,name:n,rows},i=S.d.findIndex(x=>x.id===d.id);
+        if(i>=0){for(const k in S.p)if(k.startsWith(d.id+"::"))delete S.p[k];S.d[i]=d}else S.d.push(d);
+        out.push(n+": "+rows.length+" words");
+      }
+    }catch(e){out.push(n+": "+e.message)}
+  }
+  clean();save();sel.on=false;sel.k.clear();rWords();toast(out.join(" · "));track("import-file","Imported a file");
+}
+$("fx").onchange=e=>{addFiles([...e.target.files]);e.target.value=""};
+/* ===== export ===== */
 const safe=s=>String(s||"words").replace(/[\\\/:*?"<>|]/g,"_").trim()||"words";
 const q=s=>{s=String(s==null?"":s);return/[",\n\r]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
 function csv(d){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\uFEFFCategory,Word,Reading,Meaning,Example\r\n"+d.rows.map(r=>[r[4],r[0],r[1],r[2],r[3]].map(q).join(",")).join("\r\n")],{type:"text/csv"}));a.download=safe(d.name)+".csv";document.body.appendChild(a);a.click();a.remove()}
@@ -330,9 +482,11 @@ const theme=()=>TH.some(t=>t[0]===S.theme)?S.theme:"sakura";
 const applyTheme=()=>document.documentElement.setAttribute("data-t",theme());
 function rSettings(){
   V.innerHTML='<h3>Theme</h3><div class="sw">'+TH.map(t=>'<div class="sq"><button data-t="'+t[0]+'" class="'+(theme()===t[0]?"on":"")+'" style="background:'+t[2]+'"></button>'+t[1]+'</div>').join("")+'</div>'+
+    '<h3>Study</h3><label class="lbl">Correct answers in a row to master a word</label><select id="sh">'+[1,2,3].map(n=>opt(n,n+(n>1?" times":" time"),n===S.thr)).join("")+'</select>'+
     '<h3>Backup</h3><p class="note">A full copy of your sets and progress. Keep it safe or move it to another device.</p><button class="full" id="bk">⬇️ Backup</button><button class="full" id="rt">⬆️ Restore</button>'+
     '<h3>Help</h3><a class="btn full" data-goatcounter-click="feedback" href="https://docs.google.com/forms/d/e/1FAIpQLSd1GIy5AcP1K6a0G2gvDicOAr3ARrYDHA6ORUa1Xua5YfXCRQ/viewform?usp=header" target="_blank" rel="noopener">💬 Report a problem / Share an idea</a><button class="full dng" id="rs" style="margin-top:22px">Reset progress</button>'+
     '<p class="brand">Made with 🌸 by <a href="https://www.instagram.com/genkonbaa?gwpx=aGJ3ZnphcnNqNmN6&utm_source=qr" target="_blank" rel="noopener">GENKONBAA</a></p>';
+  $("sh").onchange=e=>{S.thr=+e.target.value;save();last=null};
   V.querySelector(".sw").onclick=e=>{const b=e.target.closest("button");if(b){S.theme=b.dataset.t;save();applyTheme();rSettings()}};
   $("bk").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:"application/json"}));a.download="myflashcard-backup-"+new Date().toISOString().slice(0,10)+".json";document.body.appendChild(a);a.click();a.remove()};
   $("rt").onclick=()=>{modal('<p>Restore a backup? This replaces your current sets and progress.</p><div class="row"><button id="mc">Cancel</button><button class="big" id="my">Choose file</button></div>',1);$("mc").onclick=closeM;$("my").onclick=()=>{closeM();$("fi").click()}};
@@ -340,10 +494,10 @@ function rSettings(){
 }
 $("fi").onchange=e=>{
   const f=e.target.files[0];if(!f)return;const r=new FileReader();
-  r.onload=()=>{try{const o=JSON.parse(r.result);if(!o.p||!o.d)throw 0;S={p:{},thr:2,deck:"",cat:"",d:[],t:0,...o};migrate();nav.set=null;wCat=null;save();applyTheme();last=null;render();toast("Restored ✓")}catch(x){toast("Not a backup file")}};
+  r.onload=()=>{try{const o=JSON.parse(r.result);if(!o.p||!o.d)throw 0;S={p:{},thr:2,deck:"",cat:"",d:[],t:0,...o};migrate();nav={s:null,c:null};save();applyTheme();last=null;render();toast("Restored ✓")}catch(x){toast("Not a backup file")}};
   r.readAsText(f);e.target.value="";
 };
-/* ===== IMPORT (.xlsx / .csv) ===== */
+/* ===== import parsing (.xlsx / .csv) ===== */
 const u16=(b,o)=>b[o]|b[o+1]<<8,u32=(b,o)=>(b[o]|b[o+1]<<8|b[o+2]<<16|b[o+3]<<24)>>>0;
 const inf=async b=>new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).arrayBuffer());
 async function unzip(buf){
@@ -383,7 +537,7 @@ function csvp(t){
   if(f||row.length){row.push(f);rows.push(row)}return rows;
 }
 const HD={w:/^(word|words|vocab\w*|term|คำ|คำศัพท์|単語|言葉)$/,r:/^(reading|pronunciation|คำอ่าน|อ่าน|読み|よみ|ふりがな)$/,m:/^(meanings?|translation|definition|คำแปล|ความหมาย|แปล|意味)$/,e:/^(examples?|sentence|ตัวอย่าง|ประโยค|ตัวอย่างประโยค|例文|例)$/,c:/^(categor(y|ies)|type|หมวด|หมวดหมู่|カテゴリー?|分類)$/};
-/* header row is detected by name (any case/order). No header → columns are Category, Word, Reading, Meaning, Example */
+/* header row detected by name (any case/order). No header → Category, Word, Reading, Meaning, Example */
 function parseRows(rows){
   rows=rows.filter(r=>r&&r.some(c=>String(c==null?"":c).trim()));if(!rows.length)return[];
   const map={},t=s=>String(s==null?"":s).replace(/\s+/g," ").trim();
@@ -394,19 +548,6 @@ function parseRows(rows){
   rows.slice(hdr?1:0).forEach(r=>{const x=k=>ix[k]<0?"":t(r[ix[k]]),w=x("w");if(!w||seen.has(w))return;seen.add(w);o.push([w,x("r"),x("m"),x("e"),x("c")||"All"])});
   return o;
 }
-async function addFiles(fs){
-  const out=[];
-  for(const f of fs){
-    const n=f.name.replace(/\.[^.]+$/,"");
-    try{
-      const rows=parseRows(/\.xlsx$/i.test(f.name)?await xlsx(await f.arrayBuffer()):csvp(await f.text()));
-      if(!rows.length)throw Error("no words found");
-      const d={id:"f_"+n,name:n,rows},i=S.d.findIndex(x=>x.id===d.id);i<0?S.d.push(d):S.d[i]=d;out.push(n+": "+rows.length+" words");
-    }catch(e){out.push(n+": "+e.message)}
-  }
-  save();last=null;nav.set=null;go("words");toast(out.join(" · "));track("import-file","Imported a file");
-}
-$("fx").onchange=e=>{addFiles([...e.target.files]);e.target.value=""};
 /* ===== misc ===== */
 function confetti(){try{for(let i=0;i<24;i++){const x=document.createElement("span");x.className="pt";x.textContent="🌸✨🎉💖⭐".match(/./gu)[i%5];x.style.cssText="left:"+Math.random()*100+"vw;animation-delay:"+Math.random()*1.2+"s;font-size:"+(14+Math.random()*16)+"px";document.body.appendChild(x);setTimeout(()=>x.remove(),4800)}}catch(e){}}
 ["gesturestart","gesturechange","gestureend"].forEach(t=>document.addEventListener(t,e=>e.preventDefault()));
